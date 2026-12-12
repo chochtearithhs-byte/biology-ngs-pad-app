@@ -163,7 +163,7 @@
             padding: 16px; margin-top: 14px; margin-bottom: 18px;
         }
         .hw-prompt-card {
-            background: white; border-left: 5px solid #2563eb; border-radius: 10px;
+            background: white; border-left: 5px solid #f1f5f9; border-radius: 10px;
             padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
             border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
         }
@@ -207,7 +207,7 @@
             padding: 14px 18px; margin-bottom: 12px; display: flex; justify-content: space-between;
             align-items: flex-start; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
-        .notif-card.unread { background: #eff6ff; border-left-color: #dc2626; }
+        .notif-card.unread { background: #eff6ff; border-left-color: #eff6ff; }
         .notif-time { font-size: 0.78rem; color: #1d4ed8; margin-top: 6px; }
 
         /* LESSON LIST & VIEWER */
@@ -295,7 +295,7 @@
         .stat-kpi-card .lbl { font-size: 0.85rem; color: #475569; font-weight: 600; }
 
         .stat-class-card {
-            background: #ffffff; border: 1px solid #cbd5e1; border-left: 6px solid #1d4ed8;
+            background: #ffffff; border: 1px solid #cbd5e1; border-left: 6px solid #f8fafc;
             border-radius: 14px; padding: 18px; margin-bottom: 20px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
@@ -663,7 +663,7 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                             <h2 style="margin:0; color:var(--primary);">ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើតាមថ្នាក់ និងមេរៀននីមួយៗ</h2>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="loadStatisticsData()">🔄 ធ្វើបច្ចុប្បន្នភាពស្ថិតិ</button>
+                                <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="loadStatisticsData()">ធ្វើបច្ចុប្បន្នភាពស្ថិតិ</button>
                                 <button type="button" class="btn-sm btn-excel" onclick="exportStatisticsToExcel()">ទាញយកស្ថិតិ (Excel)</button>
                             </div>
                         </div>
@@ -701,7 +701,7 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                             <h2 style="margin:0; color:var(--blue);">សារជូនដំណឹងពីគ្រូ</h2>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button type="button" class="btn-sm" style="background:#dbeafe; color:#1d4ed8;" onclick="enableOneSignalNotifications()">បើកការជូនដំណឹង OneSignal លើទូរសព្ទ/កុំព្យូទ័រ</button>
+                                <button type="button" class="btn-sm" style="background:#dbeafe; color:#1d4ed8;" onclick="enableOneSignalNotifications()">បើកការជូនដំណឹងលើទូរសព្ទ/កុំព្យូទ័រ</button>
                                 <button type="button" class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteAllStudentNotifications()">លុបសារទាំងអស់</button>
                             </div>
                         </div>
@@ -754,7 +754,7 @@
 
     <!-- MODAL លោតបញ្ជាក់សារជូនដំណឹងភ្លាមៗពេលបើក APP -->
     <div class="modal-overlay" id="popupNotifModal" onclick="if(event.target === this) closePopupNotifModal()">
-        <div class="modal-box" style="max-width:500px; border-top: 6px solid #dc2626;">
+        <div class="modal-box" style="max-width:500px; border-top: 6px solid #ffffff;">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
                 <span style="font-size:1.8rem;">ដំណឹង</span>
                 <div>
@@ -996,7 +996,7 @@
                 <div class="form-group"><label>ឯកសារកិច្ចការ (WorkUrl)</label><input type="url" id="elWorkUrl"></div>
                 <div class="form-group"><label>Quiz Script URL (តេស្ត ១០០ សំណួរ)</label><input type="url" id="elQuizUrl"></div>
                 <div style="display:flex; gap:10px; justify-content:flex-end;">
-                    <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="document.getElementById('editLessonModal').style.display='none'">បិទ</button>
+                    <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="document.getElementById('editLessonModal').style.display='none'">ចុចបិទ</button>
                     <button type="submit" class="btn-sm btn-study" id="btnSaveLesson" style="background: #1d4ed8; color: white;">សូមរក្សាទុក</button>
                 </div>
             </form>
@@ -1004,7 +1004,7 @@
     </div>
 
     <script>
-        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxSJSgFaUTAqtarI4edgVNzuD83a5dyMJxIu-9DBz_y4phrc6oPokB_aN4ouvfFNkv/exec";
+        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwi3w-_jRUppDvne1aGUbJUTY6abaEZuk3fsmTxKDDufnY6OKIeP58g9lGSwjSQ94Ig/exec";
         
         // =========================================================================
         // ONESIGNAL APP ID
@@ -1211,7 +1211,7 @@
             let html = "";
             notifsList.slice(0, 5).forEach(n => {
                 html += `
-                    <div style="background:#eff6ff; border-left:4px solid #2563eb; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
+                    <div style="background:#eff6ff; border-left:4px solid #eff6ff; padding:10px 12px; border-radius:8px; margin-bottom:8px;">
                         <strong style="color:#1e3a8a; font-size:0.95rem;">${n.title}</strong>
                         <div style="color:#334155; font-size:0.88rem; margin-top:4px; line-height:1.45; white-space:pre-line;">${n.message}</div>
                         <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">${new Date(n.timestamp).toLocaleString()}</div>
@@ -1268,11 +1268,11 @@
 
             let html = "";
             cachedStudentNotifications.forEach(n => {
-                let typeBadge = `<span style="background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">📊 កែប្រែពិន្ទុតេស្ត ១០០ សំណួរ</span>`;
+                let typeBadge = `<span style="background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">កែប្រែពិន្ទុតេស្ត ១០០ សំណួរ</span>`;
                 if (n.type === 'HOMEWORK_EDIT' || n.type === 'HW_UPDATE' || n.type === 'HW_DELETE') {
-                    typeBadge = `<span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">📝 កែប្រែកិច្ចការផ្ទះ</span>`;
+                    typeBadge = `<span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">កែប្រែកិច្ចការផ្ទះ</span>`;
                 } else if (n.type === 'HW_PROMPT') {
-                    typeBadge = `<span style="background:#f3e8ff; color:#6b21a8; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">✍️ សំណួរកិច្ចការផ្ទះថ្មី</span>`;
+                    typeBadge = `<span style="background:#f3e8ff; color:#6b21a8; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">សំណួរកិច្ចការផ្ទះថ្មី</span>`;
                 }
 
                 html += `
@@ -1285,7 +1285,7 @@
                             <div style="color:#334155; font-size:0.92rem; line-height:1.5; white-space:pre-line;">${n.message}</div>
                             <div class="notif-time">${new Date(n.timestamp).toLocaleString()} | ដោយ៖ ${n.updatedBy || 'គ្រូបន្ទុកថ្នាក់'}</div>
                         </div>
-                        <button type="button" class="btn-sm" style="background:var(--danger); color:white; flex-shrink:0;" onclick="deleteStudentNotification('${n.notifId}')">🗑️ លុបសារ</button>
+                        <button type="button" class="btn-sm" style="background:var(--danger); color:white; flex-shrink:0;" onclick="deleteStudentNotification('${n.notifId}')">ចុចលុបសារ</button>
                     </div>
                 `;
             });
@@ -1402,7 +1402,7 @@
         }
 
         function openReadAnswerModal(studentName, className, lessonTitle, answerText) {
-            document.getElementById('readAnsModalTitle').innerText = `📝 ចម្លើយរបស់សិស្ស៖ ${studentName}`;
+            document.getElementById('readAnsModalTitle').innerText = `ចម្លើយរបស់សិស្ស៖ ${studentName}`;
             document.getElementById('readAnsModalMeta').innerText = `ថ្នាក់៖ ${className} | មេរៀន៖ ${lessonTitle}`;
             document.getElementById('readAnsModalBody').innerText = answerText || "គ្មានអត្ថបទចម្លើយ";
             document.getElementById('readAnswerModal').style.display = 'flex';
@@ -1666,7 +1666,7 @@
             const btn = document.getElementById('btnLoginSubmit');
 
             btn.disabled = true;
-            btn.innerText = "កំពុងផ្ទៀងផ្ទាត់...";
+            btn.innerText = "កំពុងចូលក្នុងប្រព័ន្ធ...";
 
             try {
                 const candidateClasses = selectedLoginRole === 'admin'
@@ -1704,7 +1704,7 @@
                 }
             } catch (err) {
                 console.error("Login Error:", err);
-                alert("កំហុសក្នុងការតភ្ជាប់! សូមពិនិត្យឡើងវិញ(" + err.message + ")");
+                alert("ការចូលប្រព័ន្ធមិនបានសម្រេច! សូមធ្វើការពិនិត្យឡើងវិញ(" + err.message + ")");
             } finally {
                 btn.disabled = false;
                 btn.innerText = "ចូលប្រើប្រាស់ប្រព័ន្ធ →";
@@ -1988,7 +1988,7 @@
         // --- តេស្ត ១០០ សំណួរ រយៈពេល ៩០ នាទី ---
         async function fetchQuizQuestions() {
             const list = document.getElementById('quiz-list');
-            list.innerHTML = "កំពុងទាញយកសំណួរទាំង ១០០...";
+            list.innerHTML = "កំពុងស្វែងរកសំណួរទាំង ១០០...";
             try {
                 const res = await fetch(`${currentLesson.quizScriptUrl}?action=getQuiz`);
                 const qs = await res.json();
@@ -2013,7 +2013,7 @@
                 list.innerHTML = html;
                 startQuizTimer(90);
             } catch (e) {
-                list.innerHTML = "មិនអាចទាញយកសំណួរបានទេ!";
+                list.innerHTML = "រកមិនឃើញសំណួរទាំង១០០នោះទេ!";
             }
         }
 
@@ -2081,7 +2081,7 @@
             const data = await res.json();
 
             if (!data.data || data.data.length === 0) {
-                display.innerHTML = "<p>មិនទាន់មានទិន្នន័យពិន្ទុតេស្តរបស់អ្នកនៅឡើយទេ។</p>";
+                display.innerHTML = "<p>មិនទាន់មានពិន្ទុតេស្តរបស់អ្នកនៅឡើយទេ។</p>";
                 return;
             }
 
