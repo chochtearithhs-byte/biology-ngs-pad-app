@@ -128,23 +128,20 @@
             padding: 20px 14px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;
         }
         .sidebar-title { font-size: 0.8rem; font-weight: 700; color: #1d4ed8; padding: 0 10px; margin-top: 10px; }
-        /* ប៊ូតុងមីនុយទាំងអស់ (ស្ថានភាពធម្មតា) */
         .side-btn {
             width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px;
             background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
             font-size: 0.95rem; font-weight: 600;
             cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: 0.2s;
-}
+        }
         .side-btn:hover { background: #dbeafe; }
 
-        /* ប៊ូតុងណាមួយដែលកំពុងចុចជ្រើសរើស (Active) */
         .side-btn.active { 
             background: #1d4ed8; 
             color: #ffffff; 
             border: 1px solid #1d4ed8;
-}
+        }
 
-        /* ប៊ូតុងកិច្ចការផ្ទះ (ឱ្យដូចប៊ូតុងផ្សេងទៀតដែរ) */
         .side-btn.hw-btn { background: #dbeafe; color: #1d4ed8; border: 1px solid #1d4ed8; }
         .side-btn.hw-btn.active { background: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8; }
 
@@ -218,17 +215,16 @@
             background: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 12px;
             display: flex; justify-content: space-between; align-items: center;
             border-left: 5px solid #f1f5f9; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-}
+        }
         .btn-sm {
             padding: 7px 12px; border: none; border-radius: 8px; font-weight: 600;
             cursor: pointer; font-size: 0.83rem; margin-left: 4px;
         }
         .btn-study { background: #1d4ed8; color: white; }
-            #btnAddNewLessonTop { background: #1d4ed8; color: white; }
+        #btnAddNewLessonTop { background: #1d4ed8; color: white; }
         .btn-excel { background: #1d4ed8; color: white; display: inline-flex; align-items: center; gap: 6px; }
         .btn-excel:hover { background: #1d4ed8; }
         .btn-edit-lesson { background: #1d4ed8; color: white; }
-
 
         /* ACTION BUTTONS GROUP IN TABLE */
         .action-btn-group {
@@ -285,6 +281,48 @@
         .data-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; margin-top: 15px; }
         .data-table th { background: var(--primary); color: white; padding: 12px; text-align: left; font-size: 0.88rem; }
         .data-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.88rem; vertical-align: top; }
+
+        /* STATISTICS STYLES */
+        .stats-summary-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px; margin-top: 16px; margin-bottom: 20px;
+        }
+        .stat-kpi-card {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 14px 16px; text-align: center;
+        }
+        .stat-kpi-card .num { font-size: 1.7rem; font-weight: 700; margin: 4px 0; }
+        .stat-kpi-card .lbl { font-size: 0.85rem; color: #475569; font-weight: 600; }
+
+        .stat-class-card {
+            background: #ffffff; border: 1px solid #cbd5e1; border-left: 6px solid #1d4ed8;
+            border-radius: 14px; padding: 18px; margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .stat-class-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px;
+        }
+        .stat-two-col {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+        }
+        .stat-sub-box {
+            border-radius: 10px; padding: 14px; border: 1px solid #e2e8f0;
+        }
+        .stat-sub-box.done-box { background: #f0fdf4; border-color: #bbf7d0; }
+        .stat-sub-box.pending-box { background: #fef2f2; border-color: #fecaca; }
+        .stat-student-list {
+            list-style: none; padding: 0; margin: 10px 0 0 0;
+            max-height: 280px; overflow-y: auto;
+        }
+        .stat-student-list li {
+            background: white; padding: 7px 10px; border-radius: 6px; margin-bottom: 6px;
+            border: 1px solid #e2e8f0; font-size: 0.87rem;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        @media (max-width: 850px) {
+            .stat-two-col { grid-template-columns: 1fr; }
+        }
 
         /* MODAL */
         .modal-overlay {
@@ -413,6 +451,10 @@
                 </button>
                 <button class="side-btn" id="nav-my-scores" onclick="switchTab('scores')">
                     <span>លទ្ធផលពិន្ទុតេស្ត១០០ សំណួរ</span>
+                </button>
+                <!-- មីនុយថ្មី៖ ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើកិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ (សម្រាប់គ្រូ & Admin) -->
+                <button class="side-btn hidden" id="nav-statistics" onclick="switchTab('statistics')">
+                    <span>📊 ស្ថិតិសិស្ស (កិច្ចការ & តេស្ត)</span>
                 </button>
                 <!-- មីនុយសារជូនដំណឹងសម្រាប់សិស្ស -->
                 <button class="side-btn hidden" id="nav-notifications" onclick="switchTab('notifications')">
@@ -615,7 +657,45 @@
                     </div>
                 </section>
 
-                <!-- ផ្នែកទី ៤៖ សារជូនដំណឹងសម្រាប់សិស្ស (NOTIFICATIONS) -->
+                <!-- ផ្នែកទី ៤៖ ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើកិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ -->
+                <section id="tab-statistics" class="hidden">
+                    <div class="study-panel">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <h2 style="margin:0; color:var(--primary);">📊 ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើតាមថ្នាក់ និងមេរៀននីមួយៗ</h2>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="loadStatisticsData()">🔄 ធ្វើបច្ចុប្បន្នភាពស្ថិតិ</button>
+                                <button type="button" class="btn-sm btn-excel" onclick="exportStatisticsToExcel()">📥 ទាញយកស្ថិតិ (Excel)</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-bar">
+                            <div class="filter-group">
+                                <label><strong>ប្រភេទសកម្មភាព៖</strong></label>
+                                <select id="statTypeFilter" onchange="renderStatisticsView()">
+                                    <option value="HOMEWORK">📝 កិច្ចការផ្ទះ / ស្រាវជ្រាវ</option>
+                                    <option value="QUIZ">🎯 តេស្ត ១០០ សំណួរ</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label><strong>ជ្រើសរើសថ្នាក់៖</strong></label>
+                                <select id="statClassFilter" onchange="onStatClassFilterChange(this.value)">
+                                    <option value="ALL">គ្រប់ថ្នាក់ទាំងអស់</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label><strong>ជ្រើសរើសមេរៀន៖</strong></label>
+                                <select id="statLessonFilter" onchange="renderStatisticsView()">
+                                    <option value="ALL">គ្រប់មេរៀន (ឬមេរៀននីមួយៗ)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="statisticsSummaryBox" class="stats-summary-grid"></div>
+                        <div id="statisticsContainer">កំពុងវិភាគទិន្នន័យស្ថិតិ...</div>
+                    </div>
+                </section>
+
+                <!-- ផ្នែកទី ៥៖ សារជូនដំណឹងសម្រាប់សិស្ស (NOTIFICATIONS) -->
                 <section id="tab-notifications" class="hidden">
                     <div class="study-panel">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -635,7 +715,7 @@
                     </div>
                 </section>
 
-                <!-- ផ្នែកទី ៥៖ ADMIN PANEL -->
+                <!-- ផ្នែកទី ៦៖ ADMIN PANEL -->
                 <section id="tab-admin" class="hidden">
                     <div class="study-panel">
                         <h2 style="margin-top:0; color:var(--danger);">គ្រប់គ្រងគណនី និងកំណត់ថ្នាក់ជូនគ្រូបន្ទុកថ្នាក់ (Admin)</h2>
@@ -917,15 +997,14 @@
                 <div class="form-group"><label>Quiz Script URL (តេស្ត ១០០ សំណួរ)</label><input type="url" id="elQuizUrl"></div>
                 <div style="display:flex; gap:10px; justify-content:flex-end;">
                     <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="document.getElementById('editLessonModal').style.display='none'">បិទ</button>
-                        <button type="submit" class="btn-sm btn-study" id="btnSaveLesson" style="background: #1d4ed8; color: white;">សូមរក្សាទុក</button>
-
+                    <button type="submit" class="btn-sm btn-study" id="btnSaveLesson" style="background: #1d4ed8; color: white;">សូមរក្សាទុក</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
-        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGpZa_Up2fF9TNfqLfwHBgFTWvsDHYM018v6fJTKxcpXb2PMjvsbVZNgfIsWqiL8KN/exec";
+        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxSJSgFaUTAqtarI4edgVNzuD83a5dyMJxIu-9DBz_y4phrc6oPokB_aN4ouvfFNkv/exec";
         
         // =========================================================================
         // ONESIGNAL APP ID
@@ -957,7 +1036,6 @@
                         }
                     });
 
-                    // ស្តាប់ព្រឹត្តិការណ៍ពេលទទួលសារ Push ពេលកំពុងបើក App
                     OneSignal.Notifications.addEventListener("foregroundWillDisplay", (event) => {
                         checkStudentNotifications(true, true);
                     });
@@ -976,7 +1054,6 @@
             }
         });
 
-        // ចុះឈ្មោះ External ID និង Tags (ថ្នាក់ & កម្រិតថ្នាក់) ទៅកាន់ OneSignal សម្រាប់សិស្សម្នាក់ៗ
         function registerStudentWithOneSignal() {
             if (!currentUser || currentUser.role !== 'student') return;
             if (!ONESIGNAL_APP_ID || ONESIGNAL_APP_ID.trim() === "") return;
@@ -995,7 +1072,6 @@
                         studentName: currentUser.username,
                         studentId: cleanId
                     });
-                    console.log("OneSignal Student Registered:", externalUserId, normCls);
                 } catch (err) {
                     console.error("OneSignal Login/Tag Error:", err);
                 }
@@ -1053,7 +1129,6 @@
             window.addEventListener('load', async () => {
                 try {
                     swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-                    console.log('Service Worker Registered:', swRegistration.scope);
                 } catch (err) {
                     console.error('Service Worker Registration Failed:', err);
                 }
@@ -1084,7 +1159,6 @@
             deferredPrompt = null;
         });
 
-        // បង្ហាញលេខ Badge លើ Icon App លើអេក្រង់ទូរសព្ទ
         function updateAppIconBadge(count) {
             if ('setAppBadge' in navigator) {
                 if (count > 0) {
@@ -1123,7 +1197,6 @@
             return true;
         }
 
-        // បង្ហាញផ្ទាំង Pop-up Modal បញ្ជាក់សារជូនដំណឹងភ្លាមៗពេលបើក App ឬពេលមានសារថ្មី
         function showPopupNotificationModal(notifsList) {
             if (!notifsList || notifsList.length === 0) return;
             const modal = document.getElementById('popupNotifModal');
@@ -1172,7 +1245,6 @@
                         if (isNew) hasBrandNewUnseen = true;
                     });
 
-                    // លោតផ្ទាំងបញ្ជាក់ភ្លាមៗពេលបើក App ដំបូង ឬពេលមានសារថ្មីចូលមក
                     if (count > 0 && (!hasShownLoginPopupThisSession || hasBrandNewUnseen || forcePopup)) {
                         hasShownLoginPopupThisSession = true;
                         showPopupNotificationModal(cachedStudentNotifications);
@@ -1417,9 +1489,9 @@
         let cachedHomeworkData = [];
         let cachedHwPromptsData = [];
         let cachedQuizScoresData = [];
+        let cachedClassStudentsData = [];
         let activeTeacherClass = 'ALL';
 
-        // ទិន្នន័យមេរៀនបម្រុងបណ្តោះអាសន្ន (នឹងត្រូវជំនួសដោយទិន្នន័យពី Google Sheet "Lessons" ដោយស្វ័យប្រវត្តិ)
         const defaultLessonData = {
             '៧': [
                 { title: "មេរៀនទី ១", lessonVideo: "https://www.youtube.com/embed/5PcP3jR5whM", lessonVideo2: "https://www.youtube.com/embed/5PcP3jR5whM", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-g7-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g7-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }
@@ -1431,7 +1503,7 @@
                 { title: "មេរៀនទី ១", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-g9-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g9-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }
             ],
             '១០': [
-                { title: "សេចក្ដីផ្ដើម៖ជីវវិទ្យា", lessonVideo: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", lessonVideo2: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/16SJVlV_G-qxfphef4SFHrFaRNPrx0KUY/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovB/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4u", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1S2kdeNRsdC29QDH-hyvAjHo5UtFnV6tkflaogfg3tec/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbwqHzLMyxvP8XUxlBb6A13EafOPZM2edWcNpne3RADxboITo2PQJ40RGymwAJZHpY3t/exec" }
+                { title: "សេចក្ដីផ្ដើម៖ជីវវិទ្យា", lessonVideo: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", lessonVideo2: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/16SJVlV_G-qxfphef4SFHrFaRNPrx0KUY/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4u", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1S2kdeNRsdC29QDH-hyvAjHo5UtFnV6tkflaogfg3tec/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbwqHzLMyxvP8XUxlBb6A13EafOPZM2edWcNpne3RADxboITo2PQJ40RGymwAJZHpY3t/exec" }
             ],
             '១១': [
                 { title: "ជំពូកទី១ មេរៀនទី១ សមាសធាតុគីមីក្នុងកោសិកា", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/ZhU1FLlFLP8?si=tER5hASUGDt3FvC_", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/15pLpZ402jyWSO5zDHA9jpHQcyfHXC6SP/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1rHxQpyEtZ2BNfiHqZCkLwjluYqtuOzT2XJNVOcx4Dl0/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }
@@ -1441,7 +1513,6 @@
             ]
         };
 
-        // ទាញទិន្នន័យមេរៀនទាំងអស់ចេញពី Google Sheet ("Lessons")
         async function loadLessonsFromGoogleSheet(silent = false) {
             const statusEl = document.getElementById('lessonSyncStatus');
             if (statusEl && !silent) statusEl.innerText = "កំពុងទាញមេរៀន...";
@@ -1477,7 +1548,6 @@
                         groupedByGrade[gradeKey].push(lessonObj);
                     });
 
-                    // តម្រៀបតាមលំដាប់ LessonIndex (ជួរឈរ B) និងបញ្ចូលទៅក្នុង defaultLessonData
                     Object.keys(groupedByGrade).forEach(g => {
                         if (groupedByGrade[g].length > 0) {
                             groupedByGrade[g].sort((a, b) => a.lessonIndex - b.lessonIndex);
@@ -1628,6 +1698,7 @@
 
                 document.getElementById('hwClassHeader').innerText = `ថ្នាក់ក្នុងបន្ទុក៖ ${assignedClasses.join(', ')}`;
                 document.getElementById('permissionNotice').innerText = `សិទ្ធិគ្រូ៖ សរសេរសំណួរ កែ/លុបកិច្ចការ & ដាក់ពិន្ទុថ្នាក់ ${assignedClasses.join(', ')}`;
+                document.getElementById('nav-statistics').classList.remove('hidden');
                 document.getElementById('btnOpenNewPrompt').classList.remove('hidden');
                 document.getElementById('btnExportHwExcel').classList.remove('hidden');
                 document.getElementById('btnExportQuizExcel').classList.remove('hidden');
@@ -1669,6 +1740,7 @@
                 }
             } else if (currentUser.role === 'admin') {
                 document.getElementById('hwClassHeader').innerText = `គ្រប់ថ្នាក់ទាំងអស់`;
+                document.getElementById('nav-statistics').classList.remove('hidden');
                 document.getElementById('adminSidebarSection').classList.remove('hidden');
                 document.getElementById('gradeSelectorForAdmin').classList.remove('hidden');
                 document.getElementById('btnOpenNewPrompt').classList.remove('hidden');
@@ -1686,7 +1758,6 @@
                 document.getElementById('adminGradeSelect').value = initialGrade;
             }
 
-            // ទាញទិន្នន័យមេរៀនពី Google Sheet ជាមុនសិន រួចបង្ហាញបញ្ជីមេរៀន
             await loadLessonsFromGoogleSheet(false);
             renderLessonList(initialGrade);
         }
@@ -1695,6 +1766,8 @@
             activeTeacherClass = selectedVal;
             const hwSel = document.getElementById('hwClassFilter');
             const scoreSel = document.getElementById('scoreClassFilter');
+            const statSel = document.getElementById('statClassFilter');
+
             if (hwSel && [...hwSel.options].some(o => o.value === selectedVal)) {
                 hwSel.value = selectedVal;
                 updateLessonDropdownBySelectedClass('hwClassFilter', 'hwLessonFilter', cachedHomeworkData);
@@ -1702,6 +1775,10 @@
             if (scoreSel && [...scoreSel.options].some(o => o.value === selectedVal)) {
                 scoreSel.value = selectedVal;
                 updateLessonDropdownBySelectedClass('scoreClassFilter', 'scoreLessonFilter', cachedQuizScoresData);
+            }
+            if (statSel && [...statSel.options].some(o => o.value === selectedVal)) {
+                statSel.value = selectedVal;
+                updateLessonDropdownBySelectedClass('statClassFilter', 'statLessonFilter', [...cachedHomeworkData, ...cachedQuizScoresData]);
             }
 
             const gradeOfClass = extractGradeFromClassName(selectedVal);
@@ -1718,6 +1795,9 @@
             }
             if (!document.getElementById('tab-scores').classList.contains('hidden')) {
                 renderQuizScoresFiltered();
+            }
+            if (!document.getElementById('tab-statistics').classList.contains('hidden')) {
+                renderStatisticsView();
             }
         }
 
@@ -1757,7 +1837,7 @@
 
         // --- TAB NAVIGATION ---
         function switchTab(tabName) {
-            ['lessons', 'homework', 'scores', 'notifications', 'admin'].forEach(t => {
+            ['lessons', 'homework', 'scores', 'statistics', 'notifications', 'admin'].forEach(t => {
                 const sec = document.getElementById('tab-' + t);
                 if (sec) sec.classList.add('hidden');
                 const navBtn = document.getElementById('nav-' + t);
@@ -1772,6 +1852,7 @@
                 loadHomeworkTable();
             }
             if (tabName === 'scores') loadAllQuizScores();
+            if (tabName === 'statistics') loadStatisticsData();
             if (tabName === 'notifications') checkStudentNotifications(false);
             if (tabName === 'admin') loadAdminUsers();
         }
@@ -1960,7 +2041,7 @@
             display.innerHTML = html;
         }
 
-        function updateLessonDropdownBySelectedClass(classSelectId, lessonSelectId, dataList) {
+        function updateLessonDropdownBySelectedClass(classSelectId, lessonSelectId, dataList, defaultAllLabel = "គ្រប់មេរៀនទាំងអស់") {
             const classSel = document.getElementById(classSelectId);
             const lessonSel = document.getElementById(lessonSelectId);
             const prevLesson = lessonSel.value;
@@ -1986,7 +2067,7 @@
                 }
             });
 
-            lessonSel.innerHTML = `<option value="ALL">គ្រប់មេរៀនទាំងអស់</option>`;
+            lessonSel.innerHTML = `<option value="ALL">${defaultAllLabel}</option>`;
             lessonSet.forEach(l => {
                 lessonSel.innerHTML += `<option value="${l}">${l}</option>`;
             });
@@ -1995,7 +2076,7 @@
             }
         }
 
-        function populateTeacherAdminFilters(classSelectId, lessonSelectId, dataList) {
+        function populateTeacherAdminFilters(classSelectId, lessonSelectId, dataList, extraClassList = [], defaultAllLessonLabel = "គ្រប់មេរៀនទាំងអស់") {
             const classSel = document.getElementById(classSelectId);
             const prevClass = classSel.value;
 
@@ -2004,7 +2085,10 @@
                 classSel.innerHTML = '';
 
                 if (assignedClasses.some(c => normalizeClass(c) === 'ALL')) {
-                    const classSet = new Set(dataList.map(item => (item.className || '').trim()).filter(Boolean));
+                    const classSet = new Set([
+                        ...dataList.map(item => (item.className || '').trim()),
+                        ...extraClassList.map(c => (c || '').trim())
+                    ].filter(Boolean));
                     classSel.innerHTML += `<option value="ALL">គ្រប់ថ្នាក់ទាំងអស់</option>`;
                     [...classSet].sort().forEach(c => {
                         classSel.innerHTML += `<option value="${c}">ថ្នាក់ ${c}</option>`;
@@ -2027,7 +2111,10 @@
                     classSel.value = assignedClasses[0];
                 }
             } else {
-                const classSet = new Set(dataList.map(item => (item.className || '').trim()).filter(Boolean));
+                const classSet = new Set([
+                    ...dataList.map(item => (item.className || '').trim()),
+                    ...extraClassList.map(c => (c || '').trim())
+                ].filter(Boolean));
                 const sortedClasses = [...classSet].sort();
                 classSel.innerHTML = `<option value="ALL">គ្រប់ថ្នាក់ទាំងអស់</option>`;
                 sortedClasses.forEach(c => {
@@ -2038,7 +2125,7 @@
                 }
             }
 
-            updateLessonDropdownBySelectedClass(classSelectId, lessonSelectId, dataList);
+            updateLessonDropdownBySelectedClass(classSelectId, lessonSelectId, dataList, defaultAllLessonLabel);
         }
 
         // =========================================================================
@@ -2690,7 +2777,7 @@
         }
 
         // =========================================================================
-        // គ្រូកែប្រែ / បន្ថែមមេរៀន (ទាញទិន្នន័យចេញពី Google Sheet "Lessons")
+        // គ្រូកែប្រែ / បន្ថែមមេរៀន
         // =========================================================================
         async function openEditLessonModal(grade, idx) {
             const modal = document.getElementById('editLessonModal');
@@ -2701,7 +2788,6 @@
             saveBtn.disabled = true;
             modal.style.display = 'flex';
 
-            // ទាញទិន្នន័យថ្មីបំផុតពី Google Sheet ជាមុនសិន
             await loadLessonsFromGoogleSheet(true);
 
             const l = (defaultLessonData[grade] && defaultLessonData[grade][idx]) ? defaultLessonData[grade][idx] : {};
@@ -2785,7 +2871,6 @@
                 alert(data.message);
                 document.getElementById('editLessonModal').style.display = 'none';
 
-                // ទាញទិន្នន័យចុងក្រោយមកបង្ហាញលើអេក្រង់ឡើងវិញ
                 await loadLessonsFromGoogleSheet(false);
                 renderLessonList(grade);
             } catch (err) {
@@ -3063,6 +3148,319 @@
             } catch (err) {
                 alert("កំហុសក្នុងការលុបទិន្នន័យ៖ " + err.message);
             }
+        }
+
+        // =========================================================================
+        // មុខងារថ្មី៖ ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើកិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ
+        // =========================================================================
+        let latestComputedStatsRows = [];
+
+        async function loadStatisticsData() {
+            const container = document.getElementById('statisticsContainer');
+            const summaryBox = document.getElementById('statisticsSummaryBox');
+            container.innerHTML = "<p style='text-align:center; padding:20px;'>⏳ កំពុងទាញទិន្នន័យបញ្ជីសិស្ស កិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ...</p>";
+            summaryBox.innerHTML = "";
+
+            try {
+                const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
+                const [stuRes, hwRes, quizRes] = await Promise.all([
+                    fetch(`${MAIN_APPS_SCRIPT_URL}?action=getStudentsByClasses&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}`),
+                    fetch(`${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}`),
+                    fetch(`${MAIN_APPS_SCRIPT_URL}?action=getQuizScores&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}`)
+                ]);
+
+                const stuJson = await stuRes.json();
+                const hwJson = await hwRes.json();
+                const quizJson = await quizRes.json();
+
+                cachedClassStudentsData = stuJson.data || [];
+                cachedHomeworkData = hwJson.data || [];
+                cachedQuizScoresData = quizJson.data || [];
+
+                const extraClasses = cachedClassStudentsData.map(s => s.className);
+                populateTeacherAdminFilters(
+                    'statClassFilter',
+                    'statLessonFilter',
+                    [...cachedHomeworkData, ...cachedQuizScoresData],
+                    extraClasses,
+                    "គ្រប់មេរៀន (បង្ហាញតាមមេរៀននីមួយៗ)"
+                );
+
+                renderStatisticsView();
+            } catch (err) {
+                container.innerHTML = `<p style="color:red;">កំហុសក្នុងការទាញទិន្នន័យស្ថិតិ៖ ${err.message}</p>`;
+            }
+        }
+
+        function onStatClassFilterChange(selectedVal) {
+            activeTeacherClass = selectedVal;
+            const quickSel = document.getElementById('teacherQuickClassSelect');
+            if (quickSel && [...quickSel.options].some(o => o.value === selectedVal)) {
+                quickSel.value = selectedVal;
+            }
+            updateLessonDropdownBySelectedClass(
+                'statClassFilter',
+                'statLessonFilter',
+                [...cachedHomeworkData, ...cachedQuizScoresData],
+                "គ្រប់មេរៀន (បង្ហាញតាមមេរៀននីមួយៗ)"
+            );
+            renderStatisticsView();
+        }
+
+        function doesStudentMatchRecord(student, record) {
+            if (normalizeClass(student.className) !== normalizeClass(record.className)) return false;
+            const sId = (student.studentId || '').toString().trim();
+            const rId = (record.studentId || '').toString().trim();
+            const sName = (student.studentName || '').toString().trim().toLowerCase();
+            const rName = (record.studentName || '').toString().trim().toLowerCase();
+
+            if (sId && rId && sId === rId) return true;
+            if (sName && rName && sName === rName) return true;
+            return false;
+        }
+
+        function renderStatisticsView() {
+            const statType = document.getElementById('statTypeFilter').value; // HOMEWORK or QUIZ
+            const selectedClass = document.getElementById('statClassFilter').value;
+            const selectedLesson = document.getElementById('statLessonFilter').value;
+            const container = document.getElementById('statisticsContainer');
+            const summaryBox = document.getElementById('statisticsSummaryBox');
+
+            const isHomework = (statType === 'HOMEWORK');
+            const activityLabel = isHomework ? 'កិច្ចការផ្ទះ / ស្រាវជ្រាវ' : 'តេស្ត ១០០ សំណួរ';
+            const recordsPool = isHomework ? cachedHomeworkData : cachedQuizScoresData;
+
+            // ប្រមូលបញ្ជីថ្នាក់ទាំងអស់
+            const classMap = new Map();
+            cachedClassStudentsData.forEach(s => {
+                if (currentUser.role === 'teacher' && !isClassAllowedForTeacher(s.className, currentUser)) return;
+                const normC = normalizeClass(s.className);
+                if (!classMap.has(normC)) {
+                    classMap.set(normC, { displayClass: s.className, students: [] });
+                }
+                classMap.get(normC).students.push(s);
+            });
+
+            // បញ្ចូលថ្នាក់ដែលមានក្នុងកំណត់ត្រា បើមិនទាន់មានក្នុង Users
+            recordsPool.forEach(rec => {
+                if (!rec.className) return;
+                if (currentUser.role === 'teacher' && !isClassAllowedForTeacher(rec.className, currentUser)) return;
+                const normC = normalizeClass(rec.className);
+                if (!classMap.has(normC)) {
+                    classMap.set(normC, { displayClass: rec.className, students: [] });
+                }
+            });
+
+            let targetClassEntries = [...classMap.entries()].sort((a, b) => a[1].displayClass.localeCompare(b[1].displayClass));
+            if (selectedClass !== 'ALL') {
+                targetClassEntries = targetClassEntries.filter(([normC]) => normC === normalizeClass(selectedClass));
+            }
+
+            if (targetClassEntries.length === 0) {
+                summaryBox.innerHTML = "";
+                container.innerHTML = `<p style="color:#64748b; text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យសិស្សសម្រាប់ថ្នាក់ដែលបានជ្រើសរើសនៅឡើយទេ។ (សូមពិនិត្យបញ្ជីឈ្មោះសិស្សក្នុង Sheet Users)</p>`;
+                return;
+            }
+
+            let grandTotalPairs = 0;
+            let grandDoneCount = 0;
+            let grandNotDoneCount = 0;
+            latestComputedStatsRows = [];
+            let html = "";
+
+            targetClassEntries.forEach(([normC, classObj]) => {
+                const displayClass = classObj.displayClass;
+                const classStudents = [...classObj.students].sort((a, b) => {
+                    return (a.studentId || '').localeCompare(b.studentId || '', undefined, { numeric: true }) ||
+                           a.studentName.localeCompare(b.studentName);
+                });
+
+                // កំណត់បញ្ជីមេរៀនសម្រាប់ថ្នាក់នេះ
+                const lessonSet = new Set();
+                if (selectedLesson !== 'ALL') {
+                    lessonSet.add(selectedLesson);
+                } else {
+                    const grade = extractGradeFromClassName(displayClass);
+                    if (grade && defaultLessonData[grade]) {
+                        defaultLessonData[grade].forEach(l => lessonSet.add(l.title));
+                    }
+                    recordsPool.forEach(rec => {
+                        if (normalizeClass(rec.className) === normC) {
+                            const lTitle = isHomework ? rec.lessonTitle : rec.lesson;
+                            if (lTitle) lessonSet.add(lTitle);
+                        }
+                    });
+                }
+
+                const lessonsList = [...lessonSet];
+                if (lessonsList.length === 0) {
+                    html += `
+                        <div class="stat-class-card">
+                            <div class="stat-class-header">
+                                <h3 style="margin:0; color:var(--primary);">🏫 ថ្នាក់៖ ${displayClass} (សិស្សសរុប៖ ${classStudents.length} នាក់)</h3>
+                            </div>
+                            <p style="color:#64748b; margin:0;">មិនទាន់មានមេរៀនសម្រាប់ថ្នាក់នេះទេ។</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                html += `
+                    <div class="stat-class-card">
+                        <div class="stat-class-header">
+                            <div>
+                                <h3 style="margin:0; color:var(--primary); font-size:1.15rem;">🏫 ថ្នាក់៖ ${displayClass}</h3>
+                                <span style="font-size:0.85rem; color:#475569;">ប្រភេទស្ថិតិ៖ <strong>${activityLabel}</strong> | ចំនួនសិស្សក្នុងបញ្ជីថ្នាក់សរុប៖ <strong>${classStudents.length} នាក់</strong></span>
+                            </div>
+                        </div>
+                `;
+
+                lessonsList.forEach(lessonTitle => {
+                    const classLessonRecords = recordsPool.filter(rec => {
+                        const rClassNorm = normalizeClass(rec.className);
+                        const rLesson = isHomework ? rec.lessonTitle : rec.lesson;
+                        return rClassNorm === normC && rLesson === lessonTitle;
+                    });
+
+                    const doneStudents = [];
+                    const notDoneStudents = [];
+
+                    classStudents.forEach(stu => {
+                        const matchedRecs = classLessonRecords.filter(rec => doesStudentMatchRecord(stu, rec));
+                        if (matchedRecs.length > 0) {
+                            const latestRec = matchedRecs[matchedRecs.length - 1];
+                            const detailText = isHomework
+                                ? (latestRec.score !== "" && latestRec.score !== null && latestRec.score !== undefined ? `ពិន្ទុ: ${latestRec.score}` : "បានបញ្ជូន")
+                                : `ពិន្ទុ: ${latestRec.score}/${latestRec.total}`;
+                            doneStudents.push({ ...stu, detailText });
+                        } else {
+                            notDoneStudents.push(stu);
+                        }
+                    });
+
+                    // សិស្សដែលបានធ្វើ ប៉ុន្តែឈ្មោះមិនទាន់មានក្នុងបញ្ជី Users របស់ថ្នាក់
+                    classLessonRecords.forEach(rec => {
+                        const alreadyListed = doneStudents.some(ds => doesStudentMatchRecord(ds, rec));
+                        if (!alreadyListed) {
+                            const detailText = isHomework
+                                ? (rec.score !== "" && rec.score !== null && rec.score !== undefined ? `ពិន្ទុ: ${rec.score}` : "បានបញ្ជូន")
+                                : `ពិន្ទុ: ${rec.score}/${rec.total}`;
+                            doneStudents.push({
+                                studentName: rec.studentName || 'មិនស្គាល់ឈ្មោះ',
+                                studentId: rec.studentId || '-',
+                                className: displayClass,
+                                detailText: detailText + " (ក្រៅបញ្ជី)"
+                            });
+                        }
+                    });
+
+                    const totalInLesson = doneStudents.length + notDoneStudents.length;
+                    const donePct = totalInLesson > 0 ? Math.round((doneStudents.length / totalInLesson) * 100) : 0;
+
+                    grandTotalPairs += totalInLesson;
+                    grandDoneCount += doneStudents.length;
+                    grandNotDoneCount += notDoneStudents.length;
+
+                    latestComputedStatsRows.push({
+                        activity: activityLabel,
+                        className: displayClass,
+                        lessonTitle: lessonTitle,
+                        totalStudents: totalInLesson,
+                        doneCount: doneStudents.length,
+                        doneNames: doneStudents.map(s => `${s.studentName}${s.studentId ? ' (' + s.studentId + ')' : ''}`).join(', '),
+                        notDoneCount: notDoneStudents.length,
+                        notDoneNames: notDoneStudents.map(s => `${s.studentName}${s.studentId ? ' (' + s.studentId + ')' : ''}`).join(', ')
+                    });
+
+                    let doneListHtml = doneStudents.length === 0
+                        ? `<li style="color:#64748b; justify-content:center;">មិនទាន់មានសិស្សធ្វើនៅឡើយទេ</li>`
+                        : doneStudents.map((s, idx) => `
+                            <li>
+                                <span><strong>${idx + 1}. ${s.studentName}</strong> <small style="color:#64748b;">(ID: ${s.studentId || '-'})</small></span>
+                                <span style="background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:700;">${s.detailText}</span>
+                            </li>
+                        `).join('');
+
+                    let notDoneListHtml = notDoneStudents.length === 0
+                        ? `<li style="color:#15803d; justify-content:center; font-weight:600;">🎉 សិស្សទាំងអស់បានធ្វើរួចរាល់ 100%!</li>`
+                        : notDoneStudents.map((s, idx) => `
+                            <li>
+                                <span><strong>${idx + 1}. ${s.studentName}</strong> <small style="color:#64748b;">(ID: ${s.studentId || '-'})</small></span>
+                                <span style="background:#fee2e2; color:#b91c1c; padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:700;">មិនទាន់ធ្វើ</span>
+                            </li>
+                        `).join('');
+
+                    html += `
+                        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                                <strong style="color:#0f172a; font-size:1rem;">📘 មេរៀន៖ ${lessonTitle}</strong>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.82rem;">
+                                    <span style="background:#e2e8f0; color:#1e293b; padding:3px 10px; border-radius:6px; font-weight:700;">សរុប៖ ${totalInLesson} នាក់</span>
+                                    <span style="background:#dcfce7; color:#15803d; padding:3px 10px; border-radius:6px; font-weight:700;">✅ បានធ្វើ៖ ${doneStudents.length} នាក់ (${donePct}%)</span>
+                                    <span style="background:#fee2e2; color:#b91c1c; padding:3px 10px; border-radius:6px; font-weight:700;">❌ មិនបានធ្វើ៖ ${notDoneStudents.length} នាក់</span>
+                                </div>
+                            </div>
+                            <div class="stat-two-col">
+                                <div class="stat-sub-box done-box">
+                                    <div style="font-weight:700; color:#15803d; font-size:0.92rem;">✅ បញ្ជីឈ្មោះសិស្សបានធ្វើ (${doneStudents.length} នាក់)</div>
+                                    <ul class="stat-student-list">${doneListHtml}</ul>
+                                </div>
+                                <div class="stat-sub-box pending-box">
+                                    <div style="font-weight:700; color:#b91c1c; font-size:0.92rem;">❌ បញ្ជីឈ្មោះសិស្សមិនបានធ្វើ (${notDoneStudents.length} នាក់)</div>
+                                    <ul class="stat-student-list">${notDoneListHtml}</ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+            });
+
+            const overallRate = grandTotalPairs > 0 ? Math.round((grandDoneCount / grandTotalPairs) * 100) : 0;
+            summaryBox.innerHTML = `
+                <div class="stat-kpi-card">
+                    <div class="lbl">ប្រភេទស្ថិតិដែលកំពុងមើល</div>
+                    <div class="num" style="color:#1d4ed8; font-size:1.25rem; margin-top:10px;">${activityLabel}</div>
+                </div>
+                <div class="stat-kpi-card">
+                    <div class="lbl">ចំនួនសរុបតាមមេរៀន (សិស្ស × មេរៀន)</div>
+                    <div class="num" style="color:#0f172a;">${grandTotalPairs}</div>
+                </div>
+                <div class="stat-kpi-card" style="background:#f0fdf4; border-color:#bbf7d0;">
+                    <div class="lbl" style="color:#15803d;">✅ ចំនួនបានធ្វើសរុប</div>
+                    <div class="num" style="color:#16a34a;">${grandDoneCount} <span style="font-size:1rem;">(${overallRate}%)</span></div>
+                </div>
+                <div class="stat-kpi-card" style="background:#fef2f2; border-color:#fecaca;">
+                    <div class="lbl" style="color:#b91c1c;">❌ ចំនួនមិនបានធ្វើសរុប</div>
+                    <div class="num" style="color:#dc2626;">${grandNotDoneCount}</div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function exportStatisticsToExcel() {
+            if (!latestComputedStatsRows || latestComputedStatsRows.length === 0) {
+                alert("មិនទាន់មានទិន្នន័យស្ថិតិសម្រាប់ទាញយកទេ!");
+                return;
+            }
+            const excelData = latestComputedStatsRows.map((row, idx) => ({
+                "ល.រ": idx + 1,
+                "ប្រភេទ": row.activity,
+                "ថ្នាក់": row.className,
+                "មេរៀន": row.lessonTitle,
+                "ចំនួនសិស្សសរុប": row.totalStudents,
+                "ចំនួនសិស្សបានធ្វើ": row.doneCount,
+                "ឈ្មោះសិស្សបានធ្វើ": row.doneNames || "-",
+                "ចំនួនសិស្សមិនបានធ្វើ": row.notDoneCount,
+                "ឈ្មោះសិស្សមិនបានធ្វើ": row.notDoneNames || "-"
+            }));
+
+            const ws = XLSX.utils.json_to_sheet(excelData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "ស្ថិតិសិស្ស");
+            XLSX.writeFile(wb, `ស្ថិតិសិស្ស_បានធ្វើនិងមិនបានធ្វើ.xlsx`);
         }
 
         // --- EXPORT EXCEL (.xlsx) ---
