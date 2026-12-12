@@ -22,15 +22,14 @@
     <style>
         :root {
             --primary: #1d4ed8;
-            --primary-light: #16a34a;
+            --primary-light: #1d4ed8;
             --accent: #eab308;
             --blue: #1d4ed8;
             --danger: #dc2626;
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #1e293b;
-        }
-
+            }
         * { box-sizing: border-box; font-family: 'Kantumruy Pro', sans-serif; }
         body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
 
@@ -182,8 +181,9 @@
             font-size: 0.78rem; font-weight: 700;
         }
         .hw-due-chip {
-            background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 6px;
-            font-size: 0.78rem; font-weight: 700;
+            background: #fef3c7; color: #92400e; padding: 4px 11px; border-radius: 6px;
+            font-size: 0.82rem; font-weight: 700; border: 1px solid #fde68a;
+            display: inline-flex; align-items: center; gap: 4px;
         }
         .class-checkbox-grid {
             display: flex; flex-wrap: wrap; gap: 8px; background: #f8fafc;
@@ -271,7 +271,7 @@
             text-align: center; padding: 10px; background: #fef2f2;
             border: 2px solid var(--danger); border-radius: 10px; margin-bottom: 15px;
         }
-        .quiz-item { background: #f8fafc; padding: 20px; border-radius: 12px; border-left: 5px solid var(--primary-light); }
+        .quiz-item { background: #f8fafc; padding: 20px; border-radius: 12px; border-left: 5px solid #f8fafc; }
         .quiz-item label {
             display: block; padding: 10px; margin: 6px 0; background: white;
             border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer;
@@ -380,7 +380,7 @@
 
     <div class="marquee-container">
         <div class="marquee-text">
-            ស្វាគមន៍មកកាន់ប្រព័ន្ធសិក្សាជីវវិទ្យា NGS_PAD ប្រចាំវិទ្យាល័យព្រះអង្គឌួង | សិស្ស និងគ្រូចូលប្រើប្រាស់តាមកម្រិតថ្នាក់ (7 , 8 , 9, 10 , 11 , 12) ដែលកំណត់ដោយ Admin!
+            ស្វាគមន៍មកកាន់ប្រព័ន្ធសិក្សាជីវវិទ្យា NGS_PAD ប្រចាំវិទ្យាល័យព្រះអង្គឌួង | សិស្ស និងគ្រូចូលសិក្សាតាមការស្រលាញ់ក្នុងកម្រិតថ្នាក់ (7 , 8 , 9, 10 , 11 , 12) ដោយភាពសប្បាយរីករាយ​ និងទទួលបានជោគជ័យ!💯👍🏆🥇😀😄
         </div>
     </div>
 
@@ -454,7 +454,7 @@
                 </button>
                 <!-- មីនុយថ្មី៖ ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើកិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ (សម្រាប់គ្រូ & Admin) -->
                 <button class="side-btn hidden" id="nav-statistics" onclick="switchTab('statistics')">
-                    <span>📊 ស្ថិតិសិស្ស (កិច្ចការ & តេស្ត)</span>
+                    <span>ស្ថិតិសិស្ស (កិច្ចការ & តេស្ត)</span>
                 </button>
                 <!-- មីនុយសារជូនដំណឹងសម្រាប់សិស្ស -->
                 <button class="side-btn hidden" id="nav-notifications" onclick="switchTab('notifications')">
@@ -471,8 +471,8 @@
                 </div>
 
                 <div style="margin-top: auto; padding: 12px; background: #f8fafc; border-radius: 10px; font-size: 0.8rem; color: #475569;">
-                    <strong>💾Cloud Storage:</strong><br>
-                    ទិន្នន័យរក្សាទុកក្នុងតាមថ្នាក់៖ <span id="sideClassFooter" style="font-weight:bold; color:var(--primary);"></span>
+                    <strong>☁️Cloud Storage:CHOCH THEARITH</strong><br>
+                    រក្សាទុកក្នុងថ្នាក់ទី៖ <span id="sideClassFooter" style="font-weight:bold; color:var(--primary);"></span>
                 </div>
             </aside>
 
@@ -569,11 +569,11 @@
                 <section id="tab-homework" class="hidden">
                     <div class="study-panel">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                            <h2 style="margin:0; color:var(--blue);">📝 កិច្ចការផ្ទះ និងការស្រាវជ្រាវ (<span id="hwClassHeader"></span>)</h2>
+                            <h2 style="margin:0; color:var(--blue);">កិច្ចការផ្ទះ និងការស្រាវជ្រាវ (<span id="hwClassHeader"></span>)</h2>
                             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                                <button class="btn-sm hidden" id="btnOpenNewPrompt" style="background:#7c3aed; color:white;" onclick="openHwPromptModal()">✍️ សរសេរប្រធានបទ/សំណួរកិច្ចការផ្ទះ</button>
+                                <button class="btn-sm hidden" id="btnOpenNewPrompt" style="background:#1d4ed8; color:white;" onclick="openHwPromptModal()">សរសេរប្រធានបទ/សំណួរកិច្ចការផ្ទះ</button>
                                 <button class="btn-sm btn-excel hidden" id="btnExportHwExcel" onclick="exportHomeworkToExcel()">ទាញយកពិន្ទុកិច្ចការ (Excel)</button>
-                                <button class="btn-sm btn-study" id="btnOpenNewHw" onclick="openHwFormModal()">+ បញ្ជូនកិច្ចការ/ចម្លើយថ្មី</button>
+                                <button class="btn-sm btn-study" id="btnOpenNewHw" onclick="openHwFormModal()">ចុចបញ្ចូលកិច្ចការ</button>
                             </div>
                         </div>
 
@@ -601,7 +601,7 @@
                             <div id="hwPromptsContainer">កំពុងទាញយកសំណួរកិច្ចការផ្ទះ...</div>
                         </div>
 
-                        <h3 style="margin:10px 0 6px; font-size:1.05rem; color:var(--primary);">📋 តារាងចម្លើយ និងកិច្ចការដែលសិស្សបានបញ្ជូន</h3>
+                        <h3 style="margin:10px 0 6px; font-size:1.05rem; color:var(--primary);">តារាងចម្លើយ និងកិច្ចការដែលសិស្សបានបញ្ជូន</h3>
                         <p style="font-size:0.88rem; color:#64748b; margin-top:0;">
                             - សិស្សមើលឃើញ និងអាចកែប្រែ ឬលុបកិច្ចការរបស់ខ្លួនឯងផ្ទាល់ប៉ុណ្ណោះ (លើកលែងតែពិន្ទុ)។ ចុចលើប៊ូតុង <strong>អានចម្លើយ / វីដេអូ / File PDF / Drive File</strong> ដើម្បីបើកមើលផ្ទាល់លើអេក្រង់។
                         </p>
@@ -661,10 +661,10 @@
                 <section id="tab-statistics" class="hidden">
                     <div class="study-panel">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                            <h2 style="margin:0; color:var(--primary);">📊 ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើតាមថ្នាក់ និងមេរៀននីមួយៗ</h2>
+                            <h2 style="margin:0; color:var(--primary);">ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើតាមថ្នាក់ និងមេរៀននីមួយៗ</h2>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="loadStatisticsData()">🔄 ធ្វើបច្ចុប្បន្នភាពស្ថិតិ</button>
-                                <button type="button" class="btn-sm btn-excel" onclick="exportStatisticsToExcel()">📥 ទាញយកស្ថិតិ (Excel)</button>
+                                <button type="button" class="btn-sm btn-excel" onclick="exportStatisticsToExcel()">ទាញយកស្ថិតិ (Excel)</button>
                             </div>
                         </div>
 
@@ -672,8 +672,8 @@
                             <div class="filter-group">
                                 <label><strong>ប្រភេទសកម្មភាព៖</strong></label>
                                 <select id="statTypeFilter" onchange="renderStatisticsView()">
-                                    <option value="HOMEWORK">📝 កិច្ចការផ្ទះ / ស្រាវជ្រាវ</option>
-                                    <option value="QUIZ">🎯 តេស្ត ១០០ សំណួរ</option>
+                                    <option value="HOMEWORK">កិច្ចការផ្ទះ / ស្រាវជ្រាវ</option>
+                                    <option value="QUIZ">តេស្ត ១០០ សំណួរ</option>
                                 </select>
                             </div>
                             <div class="filter-group">
@@ -776,7 +776,7 @@
     <!-- MODAL សម្រាប់គ្រូ / ADMIN សរសេរ និងកែប្រែសំណួរ/ប្រធានបទកិច្ចការផ្ទះ -->
     <div class="modal-overlay" id="hwPromptModal" onclick="if(event.target === this) closeHwPromptModal()">
         <div class="modal-box">
-            <h3 id="hwPromptModalTitle" style="margin-top:0; color:#6d28d9;">សរសេរប្រធានបទ / សំណួរកិច្ចការផ្ទះ</h3>
+            <h3 id="hwPromptModalTitle" style="margin-top:0; color:#1d4ed8;">សរសេរប្រធានបទ / សំណួរកិច្ចការផ្ទះ</h3>
             <form id="hwPromptForm">
                 <input type="hidden" id="hpPromptId">
 
@@ -834,8 +834,8 @@
                 </div>
 
                 <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
-                    <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="closeHwPromptModal()">បោះបង់</button>
-                    <button type="submit" class="btn-sm" style="background:#7c3aed; color:white;" id="btnSaveHwPrompt">រក្សាទុក & ជូនដំណឹងសិស្ស</button>
+                    <button type="button" class="btn-sm" style="background:#dc2626;" onclick="closeHwPromptModal()">បោះបង់</button>
+                    <button type="submit" class="btn-sm" style="background:#1d4ed8; color:white;" id="btnSaveHwPrompt">ចុចរក្សាទុក</button>
                 </div>
             </form>
         </div>
@@ -848,7 +848,7 @@
             <div id="readAnsModalMeta" style="font-size:0.85rem; color:#64748b; margin-bottom:10px;"></div>
             <div id="readAnsModalBody" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:15px; white-space:pre-line; line-height:1.65; font-size:0.95rem; max-height:55vh; overflow-y:auto;"></div>
             <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-                <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeReadAnswerModal()">✖ បិទ</button>
+                <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeReadAnswerModal()">បិទ</button>
             </div>
         </div>
     </div>
@@ -897,7 +897,7 @@
                 </div>
 
                 <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
-                    <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="closeEditQuizScoreModal()">បោះបង់</button>
+                    <button type="button" class="btn-sm" style="background:#dc2626;" onclick="closeEditQuizScoreModal()">ចុចបោះបង់</button>
                     <button type="submit" class="btn-sm btn-study" id="btnSaveEditQuizScore">រក្សាទុកការកែប្រែ</button>
                 </div>
             </form>
@@ -914,7 +914,7 @@
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
                     <a id="mediaExternalLink" href="#" target="_blank" class="btn-sm" style="background:#1d4ed8; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">↗ បើកក្នុង Tab ថ្មី</a>
-                    <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeMediaViewerModal()">✖ បិទ</button>
+                    <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeMediaViewerModal()">ចុចបិទ</button>
                 </div>
             </div>
             <div class="media-iframe-container">
@@ -1413,10 +1413,11 @@
         }
 
         // =========================================================================
-        // HELPER: បំប្លែងលេខខ្មែរ/ឡាតាំង និងគ្រប់គ្រងបញ្ជីថ្នាក់របស់គ្រូ
+        // HELPER: បំប្លែងលេខខ្មែរ/ឡាតាំង កាលបរិច្ឆេទ និងគ្រប់គ្រងបញ្ជីថ្នាក់របស់គ្រូ
         // =========================================================================
         const khmerDigitsMap = { '០': '0', '១': '1', '២': '2', '៣': '3', '៤': '4', '៥': '5', '៦': '6', '៧': '7', '៨': '8', '៩': '9' };
         const latinToKhmerDigitsMap = { '0': '០', '1': '១', '2': '២', '3': '៣', '4': '៤', '5': '៥', '6': '៦', '7': '៧', '8': '៨', '9': '៩' };
+        const khmerMonths = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
 
         function normalizeClass(str) {
             if (!str) return '';
@@ -1428,6 +1429,57 @@
         function toKhmerDigits(str) {
             if (!str) return '';
             return str.toString().replace(/[0-9]/g, d => latinToKhmerDigitsMap[d] || d);
+        }
+
+        // បំប្លែងកាលបរិច្ឆេទពី ISO (ឧ. 2026-12-07T08:00:00.000Z) ទៅជាទម្រង់ខ្មែរច្បាស់លាស់
+        function formatKhmerDueDate(rawDate) {
+            if (!rawDate) return '';
+            const str = rawDate.toString().trim();
+            let year, month, day;
+
+            const isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (isoMatch) {
+                const parsed = new Date(str);
+                if (!isNaN(parsed.getTime()) && str.includes('T')) {
+                    year = parsed.getFullYear();
+                    month = parsed.getMonth() + 1;
+                    day = parsed.getDate();
+                } else {
+                    year = parseInt(isoMatch[1], 10);
+                    month = parseInt(isoMatch[2], 10);
+                    day = parseInt(isoMatch[3], 10);
+                }
+            } else {
+                const parsed = new Date(str);
+                if (!isNaN(parsed.getTime())) {
+                    year = parsed.getFullYear();
+                    month = parsed.getMonth() + 1;
+                    day = parsed.getDate();
+                } else {
+                    return str;
+                }
+            }
+
+            const dd = String(day).padStart(2, '0');
+            const mm = String(month).padStart(2, '0');
+            const monthName = khmerMonths[month - 1] || mm;
+            return `ថ្ងៃទី ${toKhmerDigits(dd)} ខែ${monthName} ឆ្នាំ ${toKhmerDigits(year)} (${dd}/${mm}/${year})`;
+        }
+
+        // បំប្លែងកាលបរិច្ឆេទទៅជា YYYY-MM-DD សម្រាប់បំពេញក្នុង <input type="date"> ពេលចុចកែសំណួរ
+        function toInputDateFormat(rawDate) {
+            if (!rawDate) return '';
+            const str = rawDate.toString().trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+            const parsed = new Date(str);
+            if (!isNaN(parsed.getTime())) {
+                const y = parsed.getFullYear();
+                const m = String(parsed.getMonth() + 1).padStart(2, '0');
+                const d = String(parsed.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+            const match = str.match(/^(\d{4}-\d{2}-\d{2})/);
+            return match ? match[1] : '';
         }
 
         function extractGradeFromClassName(classStr) {
@@ -1664,7 +1716,7 @@
             document.getElementById('appScreen').style.display = 'block';
 
             const roleKh = currentUser.role === 'admin' ? 'អ្នកគ្រប់គ្រង (Admin)' : (currentUser.role === 'teacher' ? 'គ្រូបន្ទុកថ្នាក់' : 'សិស្ស');
-            document.getElementById('topUserInfo').innerText = `👤 ${currentUser.username} (${roleKh})`;
+            document.getElementById('topUserInfo').innerText = ` ${currentUser.username} (${roleKh})`;
             document.getElementById('bannerName').innerHTML = `${currentUser.username} <span class="badge-pill">ថ្នាក់៖ ${currentUser.className}</span>`;
             document.getElementById('bannerMeta').innerText = `តួនាទី៖ ${roleKh} | អត្តលេខ៖ ${currentUser.studentId || '-'}`;
             document.getElementById('sideGradeLabel').innerText = currentUser.gradeLevel === 'ALL' || currentUser.gradeLevel === 'All' ? 'ទាំងអស់' : currentUser.gradeLevel;
@@ -1874,8 +1926,8 @@
                     <div class="lesson-card">
                         <div><strong>${item.title}</strong></div>
                         <div>
-                            <button class="btn-sm btn-study" onclick="openLessonStudy('${grade}', ${idx})">ចូលសិក្សា / តេស្ត</button>
-                            ${canEdit ? `<button class="btn-sm btn-edit-lesson" onclick="openEditLessonModal('${grade}', ${idx})">✏️ កែប្រែមេរៀន</button>` : ''}
+                            <button class="btn-sm btn-study" onclick="openLessonStudy('${grade}', ${idx})">ចុចចូលសិក្សា/តេស្ត</button>
+                            ${canEdit ? `<button class="btn-sm btn-edit-lesson" onclick="openEditLessonModal('${grade}', ${idx})">ចុចកែប្រែមេរៀន</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -2133,7 +2185,7 @@
         // =========================================================================
         async function loadHwPrompts() {
             const container = document.getElementById('hwPromptsContainer');
-            container.innerHTML = "កំពុងទាញយកសំណួរកិច្ចការផ្ទះ...";
+            container.innerHTML = "កំពុងស្វែងរកកិច្ចការផ្ទះ...";
             try {
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
                 const url = `${MAIN_APPS_SCRIPT_URL}?action=getHwPrompts&className=${encodeURIComponent(currentUser.className)}&gradeLevel=${encodeURIComponent(currentUser.gradeLevel)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}`;
@@ -2142,7 +2194,7 @@
                 cachedHwPromptsData = json.data || [];
                 renderHwPromptsFiltered();
             } catch (err) {
-                container.innerHTML = `<p style="color:red;">មិនអាចទាញយកប្រធានបទកិច្ចការផ្ទះបានទេ៖ ${err.message}</p>`;
+                container.innerHTML = `<p style="color:red;">មិនអាចស្វែងរកកិច្ចការផ្ទះបានទេ៖ ${err.message}</p>`;
             }
         }
 
@@ -2205,9 +2257,10 @@
                         (p.targetClasses || '').split(/[,;\/]+/).some(c => isClassAllowedForTeacher(c, currentUser))
                     ));
 
-                const dueChip = p.dueDate ? `<span class="hw-due-chip">⏰ ផុតកំណត់៖ ${p.dueDate}</span>` : '';
+                const formattedDueDate = formatKhmerDueDate(p.dueDate);
+                const dueChip = formattedDueDate ? `<span class="hw-due-chip">ផុតកំណត់៖ ${formattedDueDate}</span>` : '';
                 const refBtn = p.refLink
-                    ? `<button type="button" class="btn-media-view btn-media-pdf" onclick="openMediaViewerModal('${escapeAttr(p.refLink)}', '📎 ឯកសារជំនួយ', '${escapeAttr(p.createdBy || 'គ្រូ')}', '${escapeAttr(p.lessonTitle)}')">📎 មើលឯកសារជំនួយ</button>`
+                    ? `<button type="button" class="btn-media-view btn-media-pdf" onclick="openMediaViewerModal('${escapeAttr(p.refLink)}', 'ឯកសារជំនួយ', '${escapeAttr(p.createdBy || 'គ្រូ')}', '${escapeAttr(p.lessonTitle)}')">មើលឯកសារជំនួយ</button>`
                     : '';
 
                 const existingAns = cachedHomeworkData.find(hw =>
@@ -2222,16 +2275,16 @@
                         const ansStr = escapeAttr(JSON.stringify(existingAns));
                         actionArea = `
                             <span style="background:#dcfce7; color:#15803d; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:700;">បានឆ្លើយតបរួចហើយ</span>
-                            <button type="button" class="btn-sm btn-edit-lesson" onclick='openEditHwStudent(${ansStr})'>កែប្រែចម្លើយរបស់ខ្ញុំ</button>
+                            <button type="button" class="btn-sm btn-edit-lesson" onclick='openEditHwStudent(${ansStr})'>ចុចកែប្រែចម្លើយរបស់ខ្ញុំ</button>
                         `;
                     } else {
                         actionArea = `
-                            <button type="button" class="btn-sm btn-study" onclick='openReplyToPromptModal(${pStr})'>សរសេរចម្លើយឆ្លើយតប</button>
+                            <button type="button" class="btn-sm btn-study" onclick='openReplyToPromptModal(${pStr})'>ចុចសរសេរចម្លើយឆ្លើយតប</button>
                         `;
                     }
                 } else if (canStaffManage) {
                     actionArea = `
-                        <button type="button" class="btn-sm btn-edit-lesson" onclick='openEditHwPromptModal(${pStr})'>កែសំណួរ</button>
+                        <button type="button" class="btn-sm btn-edit-lesson" onclick='openEditHwPromptModal(${pStr})'>ចុចកែសំណួរ</button>
                         <button type="button" class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwPrompt('${p.promptId}')">លុបសំណួរ</button>
                     `;
                 }
@@ -2331,7 +2384,7 @@
             document.getElementById('hpTaskType').value = prompt.taskType || "កិច្ចការផ្ទះ";
             document.getElementById('hpTitle').value = prompt.title;
             document.getElementById('hpQuestionText').value = prompt.questionText;
-            document.getElementById('hpDueDate').value = prompt.dueDate || "";
+            document.getElementById('hpDueDate').value = toInputDateFormat(prompt.dueDate);
             document.getElementById('hpRefLink').value = prompt.refLink || "";
             document.getElementById('hpCustomClassInput').value = "";
 
@@ -2408,7 +2461,7 @@
                 alert("កំហុសក្នុងការរក្សាទុកសំណួរ៖ " + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "រក្សាទុក & ជូនដំណឹងសិស្ស";
+                btn.innerText = "ចុចរក្សាទុក";
             }
         });
 
@@ -2432,14 +2485,14 @@
                     loadHwPrompts();
                 }
             } catch (err) {
-                alert("កំហុសក្នុងការលុប៖ " + err.message);
+                alert("លុបមិនចេញ៖ " + err.message);
             }
         }
 
         // --- កិច្ចការផ្ទះ / ស្រាវជ្រាវ (ចម្លើយសិស្ស) ---
         async function loadHomeworkTable() {
             const tbody = document.getElementById('homeworkTableBody');
-            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">កំពុងទាញយកទិន្នន័យ...</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">កំពុងស្វែងរក...</td></tr>`;
 
             try {
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
@@ -2455,7 +2508,7 @@
                 renderHwPromptsFiltered();
                 renderHomeworkFiltered();
             } catch (err) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:red;">កំហុសក្នុងការទាញទិន្នន័យ៖ ${err.message}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:red;">មិនមានទិន្នន័យ៖ ${err.message}</td></tr>`;
             }
         }
 
@@ -2498,7 +2551,7 @@
             }
 
             if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">មិនទាន់មានកិច្ចការ ឬចម្លើយសម្រាប់ជម្រើសនេះនៅឡើយទេ។</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">មិនទាន់មានកិច្ចការ ឬចម្លើយនោះទេ។</td></tr>`;
                 return;
             }
 
@@ -2514,15 +2567,15 @@
                 if (isOwnerStudent) {
                     actionBtns = `
                         <div class="action-btn-group">
-                            <button class="btn-sm btn-edit-lesson" onclick='openEditHwStudent(${hwStr})'>កែសម្រួល</button>
-                            <button class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwStudent('${hw.recordId}')">លុបចេញ</button>
+                            <button class="btn-sm btn-edit-lesson" onclick='openEditHwStudent(${hwStr})'>ចុចកែសម្រួល</button>
+                            <button class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwStudent('${hw.recordId}')">ចុចលុបចេញ</button>
                         </div>
                     `;
                 } else if (canTeacherManageThisRow) {
                     actionBtns = `
                         <div class="action-btn-group">
-                            <button class="btn-sm btn-study" onclick='openGradeHwTeacher(${hwStr})'>ដាក់ពិន្ទុ / កែ</button>
-                            <button class="btn-sm" style="background:var(--danger); color:white;" onclick='deleteHwTeacherOrAdmin(${hwStr})'>លុបចេញ</button>
+                            <button class="btn-sm btn-study" onclick='openGradeHwTeacher(${hwStr})'>ចុចដាក់ពិន្ទុ/កែ</button>
+                            <button class="btn-sm" style="background:var(--danger); color:white;" onclick='deleteHwTeacherOrAdmin(${hwStr})'>ចុចលុបចេញ</button>
                         </div>
                     `;
                 }
@@ -2583,7 +2636,8 @@
 
             const refBox = document.getElementById('hwPromptReferenceBox');
             refBox.classList.remove('hidden');
-            document.getElementById('hwPromptRefTitle').innerText = `សំណួរ៖ ${prompt.title}`;
+            const formattedDue = formatKhmerDueDate(prompt.dueDate);
+            document.getElementById('hwPromptRefTitle').innerText = `សំណួរ៖ ${prompt.title}` + (formattedDue ? ` (ផុតកំណត់៖ ${formattedDue})` : '');
             document.getElementById('hwPromptRefQuestion').innerText = prompt.questionText;
 
             const sel = document.getElementById('hwLessonSelect');
@@ -2593,7 +2647,7 @@
         }
 
         function openHwFormModal() {
-            document.getElementById('hwModalTitle').innerText = "បញ្ជូនកិច្ចការផ្ទះ / សរសេរចម្លើយថ្មី";
+            document.getElementById('hwModalTitle').innerText = "បញ្ចូលកិច្ចការផ្ទះ/សរសេរចម្លើយថ្មី";
             document.getElementById('hwRecordId').value = "";
             document.getElementById('hwPromptIdRef').value = "";
             document.getElementById('hwPromptReferenceBox').classList.add('hidden');
@@ -2711,10 +2765,10 @@
                 }
             } catch (err) {
                 console.error("Save Homework Error:", err);
-                alert("កំហុសក្នុងការរក្សាទុកទិន្នន័យ៖ " + err.message);
+                alert("រក្សាទុកមិនបាន៖ " + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "រក្សាទុក & បញ្ជូន";
+                btn.innerText = "ចុចរក្សាទុក";
             }
         });
 
@@ -2736,7 +2790,7 @@
                 alert(data.message);
                 loadHomeworkTable();
             } catch (err) {
-                alert("កំហុសក្នុងការលុប៖ " + err.message);
+                alert("លុបមិនបាន៖ " + err.message);
             }
         }
 
@@ -2763,7 +2817,7 @@
                     loadHomeworkTable();
                 }
             } catch (err) {
-                alert("កំហុសក្នុងការលុបកិច្ចការ៖ " + err.message);
+                alert("លុបកិច្ចការមិនបាន៖ " + err.message);
             }
         }
 
@@ -2784,7 +2838,7 @@
             const heading = document.getElementById('editLessonModalHeading');
             const saveBtn = document.getElementById('btnSaveLesson');
 
-            heading.innerText = "⏳ កំពុងទាញទិន្នន័យមេរៀន...";
+            heading.innerText = "កំពុងស្វែរកមេរៀន...";
             saveBtn.disabled = true;
             modal.style.display = 'flex';
 
@@ -2793,7 +2847,7 @@
             const l = (defaultLessonData[grade] && defaultLessonData[grade][idx]) ? defaultLessonData[grade][idx] : {};
             const actualIndex = l.lessonIndex !== undefined && l.lessonIndex !== 999 ? l.lessonIndex : idx;
 
-            heading.innerText = `កែប្រែមេរៀន ថ្នាក់ទី ${grade} (នៅក្នុងប្រព័ន្ធ)`;
+            heading.innerText = `ចូលកែប្រែមេរៀន ថ្នាក់ទី ${grade} (នៅក្នុងប្រព័ន្ធ)`;
             document.getElementById('elGrade').value = grade;
             document.getElementById('elIndex').value = actualIndex;
             document.getElementById('elTitle').value = l.title || "";
@@ -2820,7 +2874,7 @@
                 }
             });
 
-            document.getElementById('editLessonModalHeading').innerText = `➕ បន្ថែមមេរៀនថ្មី ថ្នាក់ទី ${grade} (នៅក្នុងប្រព័ន្ធ)`;
+            document.getElementById('editLessonModalHeading').innerText = `បន្ថែមមេរៀនថ្មី ថ្នាក់ទី ${grade} (នៅក្នុងប្រព័ន្ធ)`;
             document.getElementById('elGrade').value = grade;
             document.getElementById('elIndex').value = nextIndex;
             document.getElementById('elTitle').value = "";
@@ -2841,7 +2895,7 @@
             e.preventDefault();
             const btn = document.getElementById('btnSaveLesson');
             btn.disabled = true;
-            btn.innerText = "កំពុងរក្សាទុកទៅ...";
+            btn.innerText = "កំពុងត្រូវបានរក្សាទុក...";
 
             try {
                 const grade = document.getElementById('elGrade').value;
@@ -2874,10 +2928,10 @@
                 await loadLessonsFromGoogleSheet(false);
                 renderLessonList(grade);
             } catch (err) {
-                alert("កំហុសក្នុងការរក្សាទុកមេរៀន៖ " + err.message);
+                alert("រក្សាទុកមេរៀនមិនបាន៖ " + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "រក្សាទុកទៅ Google Sheet";
+                btn.innerText = "ការរក្សាទុកមេរៀនទទួលជោគជ័យ";
             }
         });
 
@@ -2908,10 +2962,10 @@
                 alert(data.message);
                 loadAdminUsers();
             } catch (err) {
-                alert("កំហុសក្នុងការរក្សាទុក៖ " + err.message);
+                alert("រក្សាទុកមិនបាន៖ " + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "រក្សាទុក / កំណត់សិទ្ធិ";
+                btn.innerText = "រក្សាទុកជោគជ័យ";
             }
         });
 
@@ -2929,7 +2983,7 @@
                     <td>${u[5]}</td>
                     <td>${u[6]}</td>
                     <td>
-                        <button class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteAdminUserRow('${u[0]}', '${u[4]}')">🗑️ លុប</button>
+                        <button class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteAdminUserRow('${u[0]}', '${u[4]}')">ចុចលុបចេញ</button>
                     </td>
                 </tr>`;
             });
@@ -2956,7 +3010,7 @@
         // --- តារាងពិន្ទុតេស្ត ១០០ សំណួរ ---
         async function loadAllQuizScores() {
             const box = document.getElementById('allScoresContainer');
-            box.innerHTML = "កំពុងទាញយកទិន្នន័យ...";
+            box.innerHTML = "កំពុងស្វែងរកសំណួរ...";
             try {
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
                 const url = `${MAIN_APPS_SCRIPT_URL}?action=getQuizScores&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&role=${currentUser.role}`;
@@ -2970,7 +3024,7 @@
 
                 renderQuizScoresFiltered();
             } catch (err) {
-                box.innerHTML = `<p style="color:red;">កំហុសក្នុងការទាញទិន្នន័យ៖ ${err.message}</p>`;
+                box.innerHTML = `<p style="color:red;">មិនមានសំណួរសម្រាប់ស្វែងរកទេ៖ ${err.message}</p>`;
             }
         }
 
@@ -3007,7 +3061,7 @@
             }
 
             if (rows.length === 0) {
-                box.innerHTML = "<p>មិនទាន់មានទិន្នន័យពិន្ទុតេស្តសម្រាប់ជម្រើសនេះនៅឡើយទេ។</p>";
+                box.innerHTML = "<p>មិនទាន់មានទិន្នន័យពិន្ទុតេស្តសម្រាប់មេរៀននេះនៅឡើយទេ។</p>";
                 return;
             }
 
@@ -3034,8 +3088,8 @@
                     canManageRow
                         ? `<td>
                             <div class="action-btn-group">
-                                <button type="button" class="btn-sm btn-edit-lesson" onclick='openEditQuizScoreModal(${rowObjStr})'>✏️ កែ</button>
-                                <button type="button" class="btn-sm" style="background:var(--danger); color:white;" onclick='deleteQuizScoreRow(${rowObjStr})'>🗑️ លុប</button>
+                                <button type="button" class="btn-sm btn-edit-lesson" onclick='openEditQuizScoreModal(${rowObjStr})'>ចុចកែប្រែ</button>
+                                <button type="button" class="btn-sm" style="background:var(--danger); color:white;" onclick='deleteQuizScoreRow(${rowObjStr})'>ចុចលុបចេញ</button>
                             </div>
                            </td>`
                         : `<td>-</td>`
@@ -3112,10 +3166,10 @@
                     loadAllQuizScores();
                 }
             } catch (err) {
-                alert("កំហុសក្នុងការកែប្រែទិន្នន័យ៖ " + err.message);
+                alert("រក្សាទុកមិនបាន៖ " + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "រក្សាទុកការកែប្រែ";
+                btn.innerText = "ការរក្សាទុកជោគជ័យ";
             }
         });
 
@@ -3146,7 +3200,7 @@
                     loadAllQuizScores();
                 }
             } catch (err) {
-                alert("កំហុសក្នុងការលុបទិន្នន័យ៖ " + err.message);
+                alert("លុបទិន្នន័យមិនបាន៖ " + err.message);
             }
         }
 
@@ -3158,7 +3212,7 @@
         async function loadStatisticsData() {
             const container = document.getElementById('statisticsContainer');
             const summaryBox = document.getElementById('statisticsSummaryBox');
-            container.innerHTML = "<p style='text-align:center; padding:20px;'>⏳ កំពុងទាញទិន្នន័យបញ្ជីសិស្ស កិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ...</p>";
+            container.innerHTML = "<p style='text-align:center; padding:20px;'>កំពុងស្វែងរកឈ្មោះសិស្ស កិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ...</p>";
             summaryBox.innerHTML = "";
 
             try {
@@ -3188,7 +3242,7 @@
 
                 renderStatisticsView();
             } catch (err) {
-                container.innerHTML = `<p style="color:red;">កំហុសក្នុងការទាញទិន្នន័យស្ថិតិ៖ ${err.message}</p>`;
+                container.innerHTML = `<p style="color:red;">ស្វែងរកទិន្នន័យស្ថិតិមិនឃើញ៖ ${err.message}</p>`;
             }
         }
 
@@ -3220,7 +3274,7 @@
         }
 
         function renderStatisticsView() {
-            const statType = document.getElementById('statTypeFilter').value; // HOMEWORK or QUIZ
+            const statType = document.getElementById('statTypeFilter').value;
             const selectedClass = document.getElementById('statClassFilter').value;
             const selectedLesson = document.getElementById('statLessonFilter').value;
             const container = document.getElementById('statisticsContainer');
@@ -3230,7 +3284,6 @@
             const activityLabel = isHomework ? 'កិច្ចការផ្ទះ / ស្រាវជ្រាវ' : 'តេស្ត ១០០ សំណួរ';
             const recordsPool = isHomework ? cachedHomeworkData : cachedQuizScoresData;
 
-            // ប្រមូលបញ្ជីថ្នាក់ទាំងអស់
             const classMap = new Map();
             cachedClassStudentsData.forEach(s => {
                 if (currentUser.role === 'teacher' && !isClassAllowedForTeacher(s.className, currentUser)) return;
@@ -3241,7 +3294,6 @@
                 classMap.get(normC).students.push(s);
             });
 
-            // បញ្ចូលថ្នាក់ដែលមានក្នុងកំណត់ត្រា បើមិនទាន់មានក្នុង Users
             recordsPool.forEach(rec => {
                 if (!rec.className) return;
                 if (currentUser.role === 'teacher' && !isClassAllowedForTeacher(rec.className, currentUser)) return;
@@ -3258,7 +3310,7 @@
 
             if (targetClassEntries.length === 0) {
                 summaryBox.innerHTML = "";
-                container.innerHTML = `<p style="color:#64748b; text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យសិស្សសម្រាប់ថ្នាក់ដែលបានជ្រើសរើសនៅឡើយទេ។ (សូមពិនិត្យបញ្ជីឈ្មោះសិស្សក្នុង Sheet Users)</p>`;
+                container.innerHTML = `<p style="color:#64748b; text-align:center; padding:20px;">មិនទាន់មានទិន្នន័យសិស្សសម្រាប់ថ្នាក់ដែលបានជ្រើសរើសនៅឡើយទេ។ (សូមពិនិត្យបញ្ជីឈ្មោះសិស្សក្នុងថ្នាក់នីមួយៗឡើងវិញ)</p>`;
                 return;
             }
 
@@ -3275,7 +3327,6 @@
                            a.studentName.localeCompare(b.studentName);
                 });
 
-                // កំណត់បញ្ជីមេរៀនសម្រាប់ថ្នាក់នេះ
                 const lessonSet = new Set();
                 if (selectedLesson !== 'ALL') {
                     lessonSet.add(selectedLesson);
@@ -3297,7 +3348,7 @@
                     html += `
                         <div class="stat-class-card">
                             <div class="stat-class-header">
-                                <h3 style="margin:0; color:var(--primary);">🏫 ថ្នាក់៖ ${displayClass} (សិស្សសរុប៖ ${classStudents.length} នាក់)</h3>
+                                <h3 style="margin:0; color:var(--primary);">ថ្នាក់៖ ${displayClass} (សិស្សសរុប៖ ${classStudents.length} នាក់)</h3>
                             </div>
                             <p style="color:#64748b; margin:0;">មិនទាន់មានមេរៀនសម្រាប់ថ្នាក់នេះទេ។</p>
                         </div>
@@ -3309,7 +3360,7 @@
                     <div class="stat-class-card">
                         <div class="stat-class-header">
                             <div>
-                                <h3 style="margin:0; color:var(--primary); font-size:1.15rem;">🏫 ថ្នាក់៖ ${displayClass}</h3>
+                                <h3 style="margin:0; color:var(--primary); font-size:1.15rem;">ថ្នាក់៖ ${displayClass}</h3>
                                 <span style="font-size:0.85rem; color:#475569;">ប្រភេទស្ថិតិ៖ <strong>${activityLabel}</strong> | ចំនួនសិស្សក្នុងបញ្ជីថ្នាក់សរុប៖ <strong>${classStudents.length} នាក់</strong></span>
                             </div>
                         </div>
@@ -3338,7 +3389,6 @@
                         }
                     });
 
-                    // សិស្សដែលបានធ្វើ ប៉ុន្តែឈ្មោះមិនទាន់មានក្នុងបញ្ជី Users របស់ថ្នាក់
                     classLessonRecords.forEach(rec => {
                         const alreadyListed = doneStudents.some(ds => doesStudentMatchRecord(ds, rec));
                         if (!alreadyListed) {
@@ -3382,7 +3432,7 @@
                         `).join('');
 
                     let notDoneListHtml = notDoneStudents.length === 0
-                        ? `<li style="color:#15803d; justify-content:center; font-weight:600;">🎉 សិស្សទាំងអស់បានធ្វើរួចរាល់ 100%!</li>`
+                        ? `<li style="color:#15803d; justify-content:center; font-weight:600;">សិស្សទាំងអស់បានធ្វើរួចរាល់ 100%!</li>`
                         : notDoneStudents.map((s, idx) => `
                             <li>
                                 <span><strong>${idx + 1}. ${s.studentName}</strong> <small style="color:#64748b;">(ID: ${s.studentId || '-'})</small></span>
@@ -3393,20 +3443,20 @@
                     html += `
                         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:14px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                                <strong style="color:#0f172a; font-size:1rem;">📘 មេរៀន៖ ${lessonTitle}</strong>
+                                <strong style="color:#0f172a; font-size:1rem;">មេរៀន៖ ${lessonTitle}</strong>
                                 <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.82rem;">
                                     <span style="background:#e2e8f0; color:#1e293b; padding:3px 10px; border-radius:6px; font-weight:700;">សរុប៖ ${totalInLesson} នាក់</span>
-                                    <span style="background:#dcfce7; color:#15803d; padding:3px 10px; border-radius:6px; font-weight:700;">✅ បានធ្វើ៖ ${doneStudents.length} នាក់ (${donePct}%)</span>
-                                    <span style="background:#fee2e2; color:#b91c1c; padding:3px 10px; border-radius:6px; font-weight:700;">❌ មិនបានធ្វើ៖ ${notDoneStudents.length} នាក់</span>
+                                    <span style="background:#dcfce7; color:#15803d; padding:3px 10px; border-radius:6px; font-weight:700;">បានធ្វើ៖ ${doneStudents.length} នាក់ (${donePct}%)</span>
+                                    <span style="background:#fee2e2; color:#b91c1c; padding:3px 10px; border-radius:6px; font-weight:700;">មិនបានធ្វើ៖ ${notDoneStudents.length} នាក់</span>
                                 </div>
                             </div>
                             <div class="stat-two-col">
                                 <div class="stat-sub-box done-box">
-                                    <div style="font-weight:700; color:#15803d; font-size:0.92rem;">✅ បញ្ជីឈ្មោះសិស្សបានធ្វើ (${doneStudents.length} នាក់)</div>
+                                    <div style="font-weight:700; color:#15803d; font-size:0.92rem;">បញ្ជីឈ្មោះសិស្សបានធ្វើ (${doneStudents.length} នាក់)</div>
                                     <ul class="stat-student-list">${doneListHtml}</ul>
                                 </div>
                                 <div class="stat-sub-box pending-box">
-                                    <div style="font-weight:700; color:#b91c1c; font-size:0.92rem;">❌ បញ្ជីឈ្មោះសិស្សមិនបានធ្វើ (${notDoneStudents.length} នាក់)</div>
+                                    <div style="font-weight:700; color:#b91c1c; font-size:0.92rem;">បញ្ជីឈ្មោះសិស្សមិនបានធ្វើ (${notDoneStudents.length} នាក់)</div>
                                     <ul class="stat-student-list">${notDoneListHtml}</ul>
                                 </div>
                             </div>
@@ -3428,11 +3478,11 @@
                     <div class="num" style="color:#0f172a;">${grandTotalPairs}</div>
                 </div>
                 <div class="stat-kpi-card" style="background:#f0fdf4; border-color:#bbf7d0;">
-                    <div class="lbl" style="color:#15803d;">✅ ចំនួនបានធ្វើសរុប</div>
+                    <div class="lbl" style="color:#15803d;">ចំនួនបានធ្វើសរុប</div>
                     <div class="num" style="color:#16a34a;">${grandDoneCount} <span style="font-size:1rem;">(${overallRate}%)</span></div>
                 </div>
                 <div class="stat-kpi-card" style="background:#fef2f2; border-color:#fecaca;">
-                    <div class="lbl" style="color:#b91c1c;">❌ ចំនួនមិនបានធ្វើសរុប</div>
+                    <div class="lbl" style="color:#b91c1c;">ចំនួនមិនបានធ្វើសរុប</div>
                     <div class="num" style="color:#dc2626;">${grandNotDoneCount}</div>
                 </div>
             `;
@@ -3442,7 +3492,7 @@
 
         function exportStatisticsToExcel() {
             if (!latestComputedStatsRows || latestComputedStatsRows.length === 0) {
-                alert("មិនទាន់មានទិន្នន័យស្ថិតិសម្រាប់ទាញយកទេ!");
+                alert("មិនទាន់មានទិន្នន័យស្ថិតិសម្រាប់ស្វែងរកទេ!");
                 return;
             }
             const excelData = latestComputedStatsRows.map((row, idx) => ({
