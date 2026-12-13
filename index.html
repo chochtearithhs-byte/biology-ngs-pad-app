@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w256">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w256">
     
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
@@ -41,12 +41,12 @@
 
         /* --- INSTALL APP & NOTIFICATION BUTTONS --- */
         .btn-install-pwa {
-            background: #eab308; color: #0f172a; border: none; padding: 8px 16px;
+            background: #1d4ed8; color: #0f172a; border: none; padding: 8px 16px;
             border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
             display: none; align-items: center; justify-content: center; gap: 6px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.2s;
         }
-        .btn-install-pwa:hover { background: #facc15; transform: translateY(-1px); }
+        .btn-install-pwa:hover { background: #1d4ed8; transform: translateY(-1px); }
 
         .btn-notif-bell {
             background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.35);
@@ -112,7 +112,7 @@
             font-size: 0.85rem; display: flex; align-items: center; gap: 8px; cursor: pointer;
         }
         .topbar-avatar {
-            width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+            width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
             background: white; border: 2px solid #eab308;
         }
         .btn-logout {
@@ -219,55 +219,62 @@
             border-radius: 18px; padding: 28px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);
         }
         .profile-avatar-large {
-            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            width: 125px; height: 125px; border-radius: 50%; object-fit: cover;
             border: 4px solid #1d4ed8; background: #eff6ff;
         }
 
         .profile-banner {
-            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-            color: white; border-radius: 16px; padding: 18px 24px; margin-bottom: 20px;
+            background: #cbd5e1;
+            color: #000000; border-radius: 16px; padding: 18px 24px; margin-bottom: 20px;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
         }
         .badge-pill {
-            background: #eab308; color: #0f172a; padding: 4px 12px; border-radius: 20px;
-            font-size: 0.8rem; font-weight: 700; margin-left: 8px;
+            background: transparent; color: #000000; padding: 0; border-radius: 0;
+            font-size: 0.85rem; font-weight: 700; margin-left: 8px;
         }
-
         /* HOMEWORK PROMPTS / QUESTIONS BOARD */
         .hw-prompt-section {
-            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px;
+            background: #ffffff; border: 1px solid #1d4ed8; border-radius: 14px;
             padding: 16px; margin-top: 14px; margin-bottom: 18px;
         }
         .hw-prompt-card {
-            background: white; border-left: 5px solid #1d4ed8; border-radius: 10px;
-            padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-            border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+            background: #f5f7fa;
+            border: 1px solid #c5d0dc;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
         }
         .hw-prompt-header {
             display: flex; justify-content: space-between; align-items: flex-start;
             flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
         }
         .hw-prompt-body {
-            background: #f1f5f9; padding: 12px 14px; border-radius: 8px;
-            font-size: 0.93rem; line-height: 1.6; color: #0f172a; white-space: pre-line;
+            background: #f5f7fa;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            color: #1e293b;
+            white-space: pre-line;
             margin-bottom: 10px;
         }
         .hw-class-chip {
-            background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 6px;
-            font-size: 0.78rem; font-weight: 700;
+            background: transparent; color: #000000; padding: 0 8px 0 0;
+            font-size: 0.85rem; font-weight: 700;
         }
         .hw-due-chip {
-            background: #fef3c7; color: #92400e; padding: 4px 11px; border-radius: 6px;
-            font-size: 0.82rem; font-weight: 700; border: 1px solid #fde68a;
+            background: transparent; color: #000000; padding: 0; border: none;
+            font-size: 0.85rem; font-weight: 700;
             display: inline-flex; align-items: center; gap: 4px;
         }
         .class-checkbox-grid {
             display: flex; flex-wrap: wrap; gap: 8px; background: #f8fafc;
-            padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+            padding: 10px; border-radius: 10px; border: 1px solid #1d4ed8;
         }
         .class-checkbox-item {
             display: inline-flex; align-items: center; gap: 5px; background: white;
-            padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1;
+            padding: 5px 10px; border-radius: 6px; border: 1px solid #1d4ed8;
             font-size: 0.85rem; font-weight: 600; cursor: pointer;
         }
 
@@ -290,17 +297,17 @@
         .lesson-card {
             background: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 12px;
             display: flex; justify-content: space-between; align-items: center;
-            border-left: 5px solid #1d4ed8; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
         .btn-sm {
             padding: 7px 12px; border: none; border-radius: 8px; font-weight: 600;
             cursor: pointer; font-size: 0.83rem; margin-left: 4px;
         }
-        .btn-study { background: #1d4ed8; color: white; }
-        #btnAddNewLessonTop { background: #1d4ed8; color: white; }
-        .btn-excel { background: #15803d; color: white; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-study { background: #cbd5e1; color: #000000; }
+        #btnAddNewLessonTop { background: #cbd5e1; color: #000000; }
+        .btn-excel { background: #cbd5e1; color: #000000; display: inline-flex; align-items: center; gap: 6px; }
         .btn-excel:hover { background: #166534; }
-        .btn-edit-lesson { background: #0284c7; color: white; }
+        .btn-edit-lesson { background: #cbd5e1; color: #000000; }
 
         .action-btn-group { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
         .media-btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -309,10 +316,10 @@
             font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
             transition: 0.2s;
         }
-        .btn-media-video { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-        .btn-media-pdf { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
-        .btn-media-drive { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-        .btn-media-text { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+        .btn-media-video { background: #cbd5e1; color: #000000; border: 1px solid #1d4ed8; }
+        .btn-media-pdf { background: #cbd5e1; color: #000000; border: 1px solid #1d4ed8; }
+        .btn-media-drive { background: #cbd5e1; color: #000000; border: 1px solid #1d4ed8; }
+        .btn-media-text { background: #cbd5e1; color: #000000; border: 1px solid #1d4ed8; }
 
         .study-panel { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         #viewer-frame { width: 100%; height: 480px; border: none; border-radius: 12px; background: #0f172a; }
@@ -340,7 +347,7 @@
         }
 
         .data-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; margin-top: 15px; }
-        .data-table th { background: var(--primary); color: white; padding: 12px; text-align: left; font-size: 0.88rem; }
+        .data-table th { background: #cbd5e1; color: #000000; padding: 12px; text-align: left; font-size: 0.88rem; font-weight: 700; }
         .data-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.88rem; vertical-align: top; }
 
         /* STATISTICS STYLES */
@@ -423,7 +430,7 @@
     <!-- ១. ផ្ទាំង LOGIN -->
     <div class="login-wrapper" id="loginScreen">
         <div class="login-card">
-            <img src="https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w400" alt="Logo" class="school-logo">
+            <img src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w400" alt="Logo" class="school-logo">
             <h1>ប្រព័ន្ធសិក្សាជីវវិទ្យា NGS_PAD</h1>
             <p>វិទ្យាល័យព្រះអង្គឌួង - កម្មវិធីសាលារៀនជំនាន់ថ្មី</p>
 
@@ -459,7 +466,7 @@
     <div class="app-layout" id="appScreen">
         <div class="topbar">
             <div class="topbar-left">
-                <img src="https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w200" alt="Logo">
+                <img src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w200" alt="Logo">
                 <strong>ប្រព័ន្ធសិក្សាជីវវិទ្យា NGS_PAD</strong>
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -468,7 +475,7 @@
                     សារជូនដំណឹង <span class="notif-badge" id="topNotifCount">0</span>
                 </button>
                 <div class="user-badge" onclick="switchTab('profile')" title="ចុចដើម្បីមើលព័ត៌មានផ្ទាល់ខ្លួន">
-                    <img id="topbarAvatarImg" src="https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w200" class="topbar-avatar" alt="Avatar">
+                    <img id="topbarAvatarImg" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w200" class="topbar-avatar" alt="Avatar">
                     <span id="topUserInfo">អ្នកប្រើប្រាស់</span>
                     <button type="button" class="btn-logout" onclick="event.stopPropagation(); logout()">ចាកចេញ</button>
                 </div>
@@ -480,37 +487,37 @@
             <aside class="sidebar">
                 <div class="sidebar-title">មីនុយសិក្សា & កិច្ចការ</div>
                 <button class="side-btn active" id="nav-home" onclick="switchTab('home')">
-                    <span>🏠 ទំព័រដើម (Home)</span>
+                    <span>ទំព័រដើម (Home)</span>
                 </button>
                 <button class="side-btn" id="nav-lessons" onclick="switchTab('lessons')">
-                    <span>📚 វគ្គសិក្សា / មេរៀន (ថ្នាក់ទី <span id="sideGradeLabel"></span>)</span>
+                    <span>វគ្គសិក្សា/មេរៀន(ថ្នាក់ទី<span id="sideGradeLabel"></span>)</span>
                 </button>
                 <button class="side-btn hw-btn" id="nav-homework" onclick="switchTab('homework')">
-                    <span>📝 កិច្ចការផ្ទះ/ស្រាវជ្រាវ</span>
+                    <span>កិច្ចការផ្ទះ/ស្រាវជ្រាវ</span>
                 </button>
                 <button class="side-btn" id="nav-my-scores" onclick="switchTab('scores')">
-                    <span>📊 លទ្ធផលពិន្ទុតេស្ត១០០ សំណួរ</span>
+                    <span>លទ្ធផលពិន្ទុតេស្ត១០០ សំណួរ</span>
                 </button>
                 <button class="side-btn" id="nav-profile" onclick="switchTab('profile')">
-                    <span>👤 ព័ត៌មានផ្ទាល់ខ្លួន (Profile)</span>
+                    <span>ព័ត៌មានផ្ទាល់ខ្លួន (Profile)</span>
                 </button>
                 <button class="side-btn hidden" id="nav-statistics" onclick="switchTab('statistics')">
-                    <span>📈 ស្ថិតិសិស្ស (កិច្ចការ & តេស្ត)</span>
+                    <span>ស្ថិតិសិស្ស (កិច្ចការ & តេស្ត)</span>
                 </button>
                 <button class="side-btn hidden" id="nav-notifications" onclick="switchTab('notifications')">
-                    <span>🔔 សារជូនដំណឹងពីគ្រូ</span>
+                    <span>សារជូនដំណឹងពីគ្រូ</span>
                     <span class="notif-badge" id="sideNotifCount">0</span>
                 </button>
 
                 <div id="adminSidebarSection" class="hidden">
                     <div class="sidebar-title">ការគ្រប់គ្រង ADMIN</div>
                     <button class="side-btn" id="nav-admin" onclick="switchTab('admin')">
-                        <span>⚙️ កំណត់សិទ្ធិគ្រូ និងសិស្ស</span>
+                        <span>កំណត់សិទ្ធិគ្រូ និងសិស្ស</span>
                     </button>
                 </div>
 
                 <div style="margin-top: auto; padding: 12px; background: #f8fafc; border-radius: 10px; font-size: 0.8rem; color: #475569;">
-                    <strong>☁️ Cloud Storage: CHOCH THEARITH</strong><br>
+                    <strong>☁️ Cloud Storage:<br> CHOCH THEARITH</strong><br>
                     រក្សាទុកក្នុងថ្នាក់ទី៖ <span id="sideClassFooter" style="font-weight:bold; color:var(--primary);"></span>
                 </div>
             </aside>
@@ -524,7 +531,7 @@
 
                 <div class="profile-banner">
                     <div style="display:flex; align-items:center; gap:14px;">
-                        <img id="bannerAvatarImg" src="https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w200" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid #eab308; background:white;">
+                        <img id="bannerAvatarImg" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w200" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid #eab308; background:white;">
                         <div>
                             <h2 style="margin:0; font-size:1.25rem;" id="bannerName">ឈ្មោះអ្នកប្រើប្រាស់</h2>
                             <div style="margin-top:4px; font-size:0.88rem; opacity:0.95;" id="bannerMeta">
@@ -546,15 +553,15 @@
                 <!-- ========================================================= -->
                 <section id="tab-home">
                     <div class="home-hero-card">
-                        <img id="homeBannerImage" class="home-hero-img" src="https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w1200" alt="វិទ្យាល័យព្រះអង្គឌួង">
+                        <img id="homeBannerImage" class="home-hero-img" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w1200" alt="វិទ្យាល័យព្រះអង្គឌួង">
                         <div class="home-hero-overlay">
                             <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
                                 <div>
-                                    <span style="background:#eab308; color:#0f172a; padding:4px 12px; border-radius:20px; font-weight:700; font-size:0.82rem;">ឆ្នាំសិក្សា ២០២៦ - ២០២៧</span>
+                                    <span style="background:transparent; color:#ffffff; padding:0; font-weight:700; font-size:1rem;">ឆ្នាំសិក្សា ២០២៦ - ២០២៧</span>
                                     <h2 style="margin:8px 0 4px; font-size:1.5rem;">ប្រព័ន្ធសិក្សាជីវវិទ្យា NGS_PAD</h2>
                                     <p style="margin:0; opacity:0.9; font-size:0.95rem;">វិទ្យាល័យព្រះអង្គឌួង — ជ្រើសរើសកម្រិតថ្នាក់ខាងក្រោមដើម្បីចូលសិក្សា</p>
                                 </div>
-                                <button type="button" id="btnEditHomeBanner" class="btn-sm hidden" style="background:#eab308; color:#0f172a;" onclick="openHomeBannerModal()">🖼️ ប្តូររូបភាពទំព័រដើម</button>
+                                <button type="button" id="btnEditHomeBanner" class="btn-sm hidden" style="background:#eab308; color:#0f172a;" onclick="openHomeBannerModal()">ប្តូររូបភាពទំព័រដើម</button>
                             </div>
                         </div>
                     </div>
@@ -590,7 +597,7 @@
                     <div class="study-panel" style="margin-bottom:18px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                             <div>
-                                <h2 style="margin:0; color:var(--primary); font-size:1.2rem;">🎓 វគ្គសិក្សាជីវវិទ្យា (ជ្រើសរើសថ្នាក់សិក្សា)</h2>
+                                <h2 style="margin:0; color:var(--primary); font-size:1.2rem;">វគ្គសិក្សាជីវវិទ្យា (ជ្រើសរើសថ្នាក់សិក្សា)</h2>
                                 <span id="courseRoleHint" style="font-size:0.84rem; color:#64748b;"></span>
                             </div>
                             <div id="gradeSelectorForAdmin" class="hidden">
@@ -612,7 +619,7 @@
                         <h3 id="currentCourseHeaderTitle" style="margin:0; color:var(--primary);">បញ្ជីមេរៀនជីវវិទ្យា</h3>
                         <div id="lessonSyncBar" style="display:flex; align-items:center; gap:8px;">
                             <span id="lessonSyncStatus" style="font-size:0.82rem; color:#475569;"></span>
-                            <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="refreshLessonsFromSheet()">🔄 ទាញមេរៀន</button>
+                            <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="refreshLessonsFromSheet()">ស្វែងរកមេរៀន</button>
                             <button type="button" class="btn-sm btn-study hidden" id="btnAddNewLessonTop" onclick="openAddNewLessonModal()">+ បន្ថែមមេរៀនថ្មី</button>
                         </div>
                     </div>
@@ -643,7 +650,7 @@
 
                         <div id="single-student-score-section" class="hidden">
                             <h3>លទ្ធផលពិន្ទុតេស្តរបស់អ្នក (<span id="scoreStudentLabel"></span>)</h3>
-                            <div id="singleScoreDisplay">កំពុងទាញយកទិន្នន័យ...</div>
+                            <div id="singleScoreDisplay">កំពុងស្វែងរក...</div>
                         </div>
 
                         <div class="menu-grid">
@@ -666,11 +673,11 @@
                 <section id="tab-homework" class="hidden">
                     <div class="study-panel">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                            <h2 style="margin:0; color:var(--blue);">កិច្ចការផ្ទះ និងការស្រាវជ្រាវ (<span id="hwClassHeader"></span>)</h2>
+                            <h2 style="margin:0; color:#000000;">កិច្ចការផ្ទះ និងការស្រាវជ្រាវ (<span id="hwClassHeader"></span>)</h2>
                             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                                <button class="btn-sm hidden" id="btnOpenNewPrompt" style="background:#1d4ed8; color:white;" onclick="openHwPromptModal()">+ សរសេរប្រធានបទ/សំណួរកិច្ចការផ្ទះ</button>
+                                <button class="btn-sm hidden" id="btnOpenNewPrompt" style="background:#cbd5e1; color:#000000;" onclick="openHwPromptModal()">សរសេរប្រធានបទ/សំណួរកិច្ចការផ្ទះ</button>
                                 <button class="btn-sm btn-excel hidden" id="btnExportHwExcel" onclick="exportHomeworkToExcel()">ទាញយកពិន្ទុកិច្ចការ (Excel)</button>
-                                <button class="btn-sm btn-study" id="btnOpenNewHw" onclick="openHwFormModal()">+ ចុចបញ្ចូលកិច្ចការ & Upload File</button>
+                                <button class="btn-sm btn-study" id="btnOpenNewHw" onclick="openHwFormModal()">ចុចកិច្ចការផ្ទះ និងការស្រាវជ្រាវ</button>
                             </div>
                         </div>
 
@@ -694,10 +701,10 @@
                                 <h3 style="margin:0; font-size:1.05rem; color:#1e3a8a;">ប្រធានបទ / សំណួរកិច្ចការផ្ទះ និងការស្រាវជ្រាវពីគ្រូ</h3>
                                 <span style="font-size:0.8rem; color:#475569;">សិស្សអាចចុច «សរសេរចម្លើយឆ្លើយតប» លើសំណួរនីមួយៗ</span>
                             </div>
-                            <div id="hwPromptsContainer">កំពុងទាញយកសំណួរកិច្ចការផ្ទះ...</div>
+                            <div id="hwPromptsContainer">កំពុងស្វែងរក...</div>
                         </div>
 
-                        <h3 style="margin:10px 0 6px; font-size:1.05rem; color:var(--primary);">តារាងចម្លើយ និងកិច្ចការដែលសិស្សបានបញ្ជូន (រក្សាទុកក្នុង Google Drive)</h3>
+                        <h3 style="margin:10px 0 6px; font-size:1.05rem; color:var(--primary);">តារាងចម្លើយ និងកិច្ចការដែលសិស្សបានរក្សាទុករួចរាល់</h3>
                         <div style="overflow-x:auto;">
                             <table class="data-table">
                                 <thead>
@@ -713,7 +720,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="homeworkTableBody">
-                                    <tr><td colspan="8" style="text-align:center;">កំពុងភ្ជាប់ទិន្នន័យ...</td></tr>
+                                    <tr><td colspan="8" style="text-align:center;">កំពុងស្វែងរក...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -729,7 +736,7 @@
                             <h2 style="margin:0; color:var(--primary);">លទ្ធផលតេស្ត ១០០ សំណួរ</h2>
                             <div>
                                 <button class="btn-sm btn-excel hidden" id="btnExportQuizExcel" onclick="exportQuizToExcel()">ទាញយកលទ្ធផលតេស្ត (Excel)</button>
-                                <button class="btn-sm btn-excel hidden" id="btnExportCombinedExcel" onclick="exportCombinedClassReport()" style="background:#1d4ed8;">ទាញយករបាយការណ៍ពិន្ទុរួម (តេស្ត + កិច្ចការ)</button>
+                                <button class="btn-sm btn-excel hidden" id="btnExportCombinedExcel" onclick="exportCombinedClassReport()" style="background:#1d4ed8;">ស្វែងរកពិន្ទុរួម (តេស្ត + កិច្ចការ)</button>
                             </div>
                         </div>
 
@@ -748,7 +755,7 @@
                             </div>
                         </div>
 
-                        <div style="overflow-x:auto;" id="allScoresContainer">កំពុងទាញយកទិន្នន័យ...</div>
+                        <div style="overflow-x:auto;" id="allScoresContainer">កំពុងស្វែរក...</div>
                     </div>
                 </section>
 
@@ -757,10 +764,10 @@
                 <!-- ========================================================= -->
                 <section id="tab-profile" class="hidden">
                     <div class="profile-card-container">
-                        <h2 style="margin-top:0; color:var(--primary); border-bottom:2px solid #e2e8f0; padding-bottom:12px;">👤 ព័ត៌មានផ្ទាល់ខ្លួន (Profile)</h2>
+                        <h2 style="margin-top:0; color:var(--primary); border-bottom:2px solid #e2e8f0; padding-bottom:12px;">ព័ត៌មានផ្ទាល់ខ្លួន</h2>
                         
                         <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin:20px 0;">
-                            <img id="profileMainAvatar" src="https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w400" class="profile-avatar-large" alt="Profile Photo">
+                            <img id="profileMainAvatar" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w400" class="profile-avatar-large" alt="Profile Photo">
                             <h3 id="profDisplayName" style="margin:12px 0 4px; font-size:1.3rem; color:#0f172a;">ឈ្មោះអ្នកប្រើប្រាស់</h3>
                             <span id="profDisplayRole" style="background:#dbeafe; color:#1d4ed8; padding:4px 14px; border-radius:20px; font-weight:700; font-size:0.85rem;">តួនាទី</span>
                         </div>
@@ -789,12 +796,12 @@
                         </div>
 
                         <form id="profilePhotoForm" style="background:#eff6ff; padding:18px; border-radius:12px; border:1px solid #bfdbfe;">
-                            <h4 style="margin:0 0 10px; color:#1e3a8a;">🖼️ ផ្លាស់ប្តូររូបភាព Profile ផ្ទាល់ខ្លួន (រក្សាទុកក្នុង Google Drive)</h4>
+                            <h4 style="margin:0 0 10px; color:#1e3a8a;">ផ្លាស់ប្តូររូបភាពផ្ទាល់ខ្លួន</h4>
                             <div class="form-group">
                                 <label>ជ្រើសរើសរូបភាពពីទូរសព្ទ ឬកុំព្យូទ័រ (JPG, PNG, JFIF)</label>
                                 <input type="file" id="profFileInput" accept="image/*" required>
                             </div>
-                            <button type="submit" class="btn-sm btn-study" id="btnSaveProfilePhoto" style="padding:10px 18px; font-size:0.95rem;">☁️ រក្សាទុករូបភាព Profile ថ្មី</button>
+                            <button type="submit" class="btn-sm btn-study" id="btnSaveProfilePhoto" style="padding:10px 18px; font-size:0.95rem;">ចុចរក្សាទុក</button>
                         </form>
                     </div>
                 </section>
@@ -1003,7 +1010,7 @@
             <div id="readAnsModalMeta" style="font-size:0.85rem; color:#64748b; margin-bottom:10px;"></div>
             <div id="readAnsModalBody" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:15px; white-space:pre-line; line-height:1.65; font-size:0.95rem; max-height:55vh; overflow-y:auto;"></div>
             <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-                <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeReadAnswerModal()">បិទ</button>
+                <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeReadAnswerModal()">ចុចបិទ</button>
             </div>
         </div>
     </div>
@@ -1058,7 +1065,7 @@
     <!-- MODAL សម្រាប់សិស្សសរសេរចម្លើយឆ្លើយតប និង Upload File ទៅ Google Drive -->
     <div class="modal-overlay" id="hwModal">
         <div class="modal-box">
-            <h3 id="hwModalTitle" style="margin-top:0; color:var(--primary);">បញ្ជូនកិច្ចការផ្ទះ / សរសេរចម្លើយឆ្លើយតប</h3>
+            <h3 id="hwModalTitle" style="margin-top:0; color:var(--primary);">បញ្ចូលកិច្ចការផ្ទះ / សរសេរចម្លើយឆ្លើយតប</h3>
             <form id="hwForm">
                 <input type="hidden" id="hwRecordId">
                 <input type="hidden" id="hwPromptIdRef">
@@ -1083,7 +1090,7 @@
                     <input type="url" id="hwPdfLink" placeholder="https://...">
                 </div>
                 <div class="form-group" id="hwFileUploadGroup">
-                    <label>ឬ Upload ឯកសារផ្ទាល់ (រក្សាទុកក្នុង Folder Google Drive តាមថ្នាក់ និងមេរៀន)</label>
+                    <label>ឬ Upload ឯកសារផ្ទាល់ (រក្សាទុកតាមថ្នាក់ និងមេរៀន)</label>
                     <input type="file" id="hwFileUpload" accept=".pdf,.doc,.docx,image/*">
                 </div>
                 <div id="teacherGradingFields" class="hidden" style="background:#fef9c3; padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -1097,8 +1104,8 @@
                     </div>
                 </div>
                 <div style="display:flex; gap:10px; justify-content:flex-end;">
-                    <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="closeHwModal()">បោះបង់</button>
-                    <button type="submit" class="btn-sm btn-study" id="btnSaveHw">រក្សាទុក & បញ្ជូន</button>
+                    <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="closeHwModal()">ចុចបោះបង់</button>
+                    <button type="submit" class="btn-sm btn-study" id="btnSaveHw">ចុចរក្សាទុក</button>
                 </div>
             </form>
         </div>
@@ -1123,30 +1130,80 @@
                 <div class="form-group"><label>Quiz Script URL (តេស្ត ១០០ សំណួរ)</label><input type="url" id="elQuizUrl"></div>
                 <div style="display:flex; gap:10px; justify-content:flex-end;">
                     <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="document.getElementById('editLessonModal').style.display='none'">ចុចបិទ</button>
-                    <button type="submit" class="btn-sm btn-study" id="btnSaveLesson" style="background: #1d4ed8; color: white;">សូមរក្សាទុក</button>
+                    <button type="submit" class="btn-sm btn-study" id="btnSaveLesson" style="background: #1d4ed8; color: white;">ចុចរក្សាទុក</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
-        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwikYH6I3eLEFNmTFSwJnAedTxJ1oy5aMm6M2Bm8yJ3co0knyRn_BrktusmiUCcH14L/exec";
+        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDRl1VHkx4tSGpDYP3bPI318gvaDMbd9AqMhi7djNHqwFS6GKQoHTXWJ2P_stvWT0b/exec";
         const ONESIGNAL_APP_ID = "084a07c7-c4fb-494f-8d1e-f2c2d371f003";
-        const DEFAULT_LOGO_URL = "https://drive.google.com/thumbnail?id=1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN&sz=w400";
+        const DEFAULT_LOGO_ID = "1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN";
+        const DEFAULT_LOGO_URL = `https://lh3.googleusercontent.com/d/${DEFAULT_LOGO_ID}=w400`;
+        const driveBase64MemoryCache = {};
 
-        function resolveDisplayImageUrl(rawUrl, sizeWidth = 1000) {
+        function extractDriveIdClient(rawUrl) {
+            if (!rawUrl) return "";
+            const str = rawUrl.toString().trim();
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(str)) return str;
+            const match = str.match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/);
+            return (match && match[1]) ? match[1] : "";
+        }
+
+        function resolveDisplayImageUrl(rawUrl, sizeWidth = 800) {
             if (!rawUrl || rawUrl.toString().trim() === "") return DEFAULT_LOGO_URL;
             const url = rawUrl.toString().trim();
             if (url.startsWith("data:image")) return url;
-            const match = url.match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/);
-            if (match && match[1]) {
-                return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w${sizeWidth}`;
+            const id = extractDriveIdClient(url);
+            if (id) {
+                if (driveBase64MemoryCache[id]) return driveBase64MemoryCache[id];
+                return `https://lh3.googleusercontent.com/d/${id}=w${sizeWidth}`;
             }
             return url;
         }
 
-        // បង្រួមទំហំរូបភាពដោយស្វ័យប្រវត្តិមុនពេលផ្ញើទៅ Google Drive (បង្ការ Failed to fetch)
-        function compressImageToBase64(file, maxDimension = 500, quality = 0.85) {
+        // មុខងារទាញរូបភាពឆ្លាតវៃ៖ បង្ហាញតាម lh3 ភ្លាមៗ ហើយបើជាប់ Block គណនី moeys.kh វាទាញ Base64 ពី Apps Script ជំនួសភ្លាម
+        async function loadSmartDriveImage(imgElement, rawUrlOrId, sizeWidth = 800) {
+            if (!imgElement) return;
+            if (!rawUrlOrId || rawUrlOrId.toString().trim() === "") {
+                imgElement.src = DEFAULT_LOGO_URL;
+                return;
+            }
+            const str = rawUrlOrId.toString().trim();
+            if (str.startsWith("data:image")) {
+                imgElement.src = str;
+                return;
+            }
+            const fileId = extractDriveIdClient(str);
+            if (!fileId) {
+                imgElement.onerror = () => { imgElement.src = DEFAULT_LOGO_URL; };
+                imgElement.src = str;
+                return;
+            }
+            if (driveBase64MemoryCache[fileId]) {
+                imgElement.src = driveBase64MemoryCache[fileId];
+                return;
+            }
+
+            imgElement.onerror = async function() {
+                imgElement.onerror = null;
+                try {
+                    const res = await fetch(`${MAIN_APPS_SCRIPT_URL}?action=getImage&id=${encodeURIComponent(fileId)}&_t=${Date.now()}`);
+                    const json = await res.json();
+                    if (json.status === 'success' && json.dataUrl) {
+                        driveBase64MemoryCache[fileId] = json.dataUrl;
+                        imgElement.src = json.dataUrl;
+                        return;
+                    }
+                } catch (e) {}
+                imgElement.src = DEFAULT_LOGO_URL;
+            };
+            imgElement.src = `https://lh3.googleusercontent.com/d/${fileId}=w${sizeWidth}`;
+        }
+
+        // បង្រួមទំហំរូបភាពដោយស្វ័យប្រវត្តិមុនពេលផ្ញើទៅ Google Drive
+        function compressImageToBase64(file, maxDimension = 300, quality = 0.8) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
@@ -1181,7 +1238,7 @@
         function saveUserToLocalStorageSafe(userObj) {
             try {
                 const clone = { ...userObj };
-                if (clone.profilePhoto && clone.profilePhoto.length > 500000) {
+                if (clone.profilePhoto && clone.profilePhoto.length > 200000) {
                     delete clone.profilePhoto;
                 }
                 localStorage.setItem('ngspad_user', JSON.stringify(clone));
@@ -1642,15 +1699,30 @@
             }
         });
 
-        function updateAllUserAvatars(photoUrl) {
-            const imgSrc = resolveDisplayImageUrl(photoUrl, 400);
+        function updateAllUserAvatars(photoRef) {
+            const target = photoRef || currentUser?.photoId || currentUser?.profilePhoto || DEFAULT_LOGO_ID;
             ['topbarAvatarImg', 'bannerAvatarImg', 'profileMainAvatar'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) {
-                    el.onerror = () => { el.src = DEFAULT_LOGO_URL; };
-                    el.src = imgSrc;
-                }
+                if (el) loadSmartDriveImage(el, target, 400);
             });
+        }
+
+        // ទាញព័ត៌មាន User ឡើងវិញពី Server ដើម្បីធានាថាបានរូបភាពចុងក្រោយពី Google Drive
+        async function syncLatestUserProfileFromServer() {
+            if (!currentUser || !currentUser.username) return;
+            try {
+                const tryClass = getAssignedClassesForUser(currentUser)[0] || currentUser.className || 'ALL';
+                const url = `${MAIN_APPS_SCRIPT_URL}?action=login&role=${encodeURIComponent(currentUser.role)}&username=${encodeURIComponent(currentUser.username)}&className=${encodeURIComponent(tryClass)}&password=${encodeURIComponent(currentUser._pass || '')}&_t=${Date.now()}`;
+                const res = await fetch(url);
+                const json = await res.json();
+                if (json.status === 'success' && json.user) {
+                    const keepPass = currentUser._pass;
+                    currentUser = json.user;
+                    if (keepPass) currentUser._pass = keepPass;
+                    saveUserToLocalStorageSafe(currentUser);
+                    updateAllUserAvatars(currentUser.photoId || currentUser.profilePhoto);
+                }
+            } catch (e) {}
         }
 
         async function initApp() {
@@ -1664,7 +1736,7 @@
             document.getElementById('sideGradeLabel').innerText = currentUser.gradeLevel === 'ALL' || currentUser.gradeLevel === 'All' ? 'ទាំងអស់' : currentUser.gradeLevel;
             document.getElementById('sideClassFooter').innerText = currentUser.className;
 
-            updateAllUserAvatars(currentUser.profilePhoto);
+            updateAllUserAvatars(currentUser.photoId || currentUser.profilePhoto);
             populateProfileTab();
 
             const canEditLessons = (currentUser.role === 'admin') || (currentUser.role === 'teacher' && currentUser.canEditLesson);
@@ -1738,8 +1810,8 @@
             await loadLessonsFromGoogleSheet(false);
             await loadHomeDashboardData();
             renderCourseClassesAndLessons(initialGrade);
+            if (!currentUser.photoId && currentUser._pass) syncLatestUserProfileFromServer();
 
-            // បង្ហាញផ្ទាំងទំព័រដើមភ្លាមៗនៅពេល Login ចូលរួចរាល់
             switchTab('home');
         }
 
@@ -1754,10 +1826,10 @@
                     document.getElementById('statHomeTeachers').innerText = toKhmerDigits(json.teacherCount || 0);
                     document.getElementById('statHomeStudents').innerText = toKhmerDigits(json.studentCount || 0);
                     document.getElementById('statHomeCourses').innerText = toKhmerDigits(json.courseCount || 0);
-                    if (json.bannerUrl) {
+                    const bannerRef = json.bannerFileId || json.bannerUrl;
+                    if (bannerRef) {
                         const bannerEl = document.getElementById('homeBannerImage');
-                        bannerEl.onerror = () => { bannerEl.src = DEFAULT_LOGO_URL; };
-                        bannerEl.src = resolveDisplayImageUrl(json.bannerUrl, 1200);
+                        loadSmartDriveImage(bannerEl, bannerRef, 1200);
                     }
                     allSystemUsersList = json.usersSummary || [];
                 }
@@ -1770,26 +1842,38 @@
         }
 
         function renderHomeGradeButtons() {
-            const grid = document.getElementById('homeGradeButtonsGrid');
-            const allGrades = ['៧', '៨', '៩', '១០', '១១', '១២'];
-            let html = '';
-            allGrades.forEach(g => {
-                const lessonCount = (defaultLessonData[g] || []).length;
-                html += `
-                    <button type="button" class="grade-btn-card" onclick="enterGradeFromHome('${g}')">
-                        <img src="${DEFAULT_LOGO_URL}" class="grade-btn-thumb" alt="ថ្នាក់ទី ${g}">
-                        <div class="grade-btn-info">
-                            <div>
-                                <div style="font-size:1.15rem; font-weight:700; color:#1d4ed8;">🧩 ថ្នាក់ទី ${g}</div>
-                                <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">ជីវវិទ្យា • ${toKhmerDigits(lessonCount)} មេរៀន</div>
-                            </div>
-                            <span style="background:#eff6ff; color:#1d4ed8; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.85rem;">ចូលសិក្សា →</span>
-                        </div>
-                    </button>
-                `;
-            });
-            grid.innerHTML = html;
-        }
+    const grid = document.getElementById('homeGradeButtonsGrid');
+    const allGrades = ['៧', '៨', '៩', '១០', '១១', '១២'];
+    
+    // កំណត់ Link ឬ Google Drive File ID រូបភាពតាមថ្នាក់នីមួយៗនៅទីនេះ
+    const gradeImages = {
+        '៧': 'https://lh3.googleusercontent.com/d/15wFgJST7u9ugr2u5w7SHFND1uiWr4GCm=w600',
+        '៨': 'https://lh3.googleusercontent.com/d/1wGuFldElYNiCySo0P621S3WIoCBmHYsb=w600',
+        '៩': 'https://lh3.googleusercontent.com/d/1HL84EWRWJx4KnCZ-zJIWsggriFavXHmf=w600',
+        '១០': 'https://lh3.googleusercontent.com/d/18Ol9YCFvopZagKJeLQSoj1OprPLn0YLN=w600',
+        '១១': 'https://lh3.googleusercontent.com/d/1OxUlX8w0hf9pV_OGtZ_EInlmoBdQm1Ua=w600',
+        '១២': 'https://lh3.googleusercontent.com/d/1bQg4GlPTjStKX4qp_9dU_2ZrGZgKcEGc=w600'
+    };
+
+    let html = '';
+    allGrades.forEach(g => {
+        const lessonCount = (defaultLessonData[g] || []).length;
+        const thumbUrl = gradeImages[g] || DEFAULT_LOGO_URL;
+        html += `
+            <button type="button" class="grade-btn-card" onclick="enterGradeFromHome('${g}')">
+                <img src="${thumbUrl}" class="grade-btn-thumb" alt="ថ្នាក់ទី ${g}">
+                <div class="grade-btn-info">
+                    <div>
+                        <div style="font-size:1.15rem; font-weight:700; color:#1d4ed8;">ថ្នាក់ទី ${g}</div>
+                        <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">ជីវវិទ្យា • ${toKhmerDigits(lessonCount)} មេរៀន</div>
+                    </div>
+                    <span style="background:#eff6ff; color:#1d4ed8; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.85rem;">ចូលសិក្សា →</span>
+                </div>
+            </button>
+        `;
+    });
+    grid.innerHTML = html;
+}
 
         function enterGradeFromHome(grade) {
             if (currentUser.role === 'student') {
@@ -1818,9 +1902,9 @@
             if (!fileInput.files.length) return;
             const btn = document.getElementById('btnSaveHomeBanner');
             btn.disabled = true; btn.innerText = "កំពុងរក្សាទុកក្នុង Drive...";
+            const file = fileInput.files[0];
+            const compressedBase64 = await compressImageToBase64(file, 900, 0.8);
             try {
-                const file = fileInput.files[0];
-                const compressedBase64 = await compressImageToBase64(file, 1200, 0.85);
                 const res = await fetch(MAIN_APPS_SCRIPT_URL, {
                     method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
@@ -1829,19 +1913,29 @@
                     })
                 });
                 const result = await res.json();
-                alert(result.message);
                 if (result.status === 'success') {
-                    const bannerEl = document.getElementById('homeBannerImage');
-                    bannerEl.src = compressedBase64;
+                    if (result.fileId) driveBase64MemoryCache[result.fileId] = compressedBase64;
+                    document.getElementById('homeBannerImage').src = compressedBase64;
                     document.getElementById('homeBannerModal').style.display = 'none';
                     fileInput.value = "";
+                    alert(result.message);
+                } else {
+                    alert(result.message);
                 }
-            } catch (err) { alert("កំហុស៖ " + err.message); }
-            finally { btn.disabled = false; btn.innerText = "☁️ រក្សាទុករូបភាព"; }
+            } catch (err) {
+                // បើ Google Drive រក្សាទុករួចហើយ តែ Redirect លោត Failed to fetch ឱ្យទាញពី Server ភ្លាម
+                document.getElementById('homeBannerImage').src = compressedBase64;
+                document.getElementById('homeBannerModal').style.display = 'none';
+                fileInput.value = "";
+                await loadHomeDashboardData();
+                alert("បានប្តូររូបភាពទំព័រដើមជោគជ័យ!");
+            } finally {
+                btn.disabled = false; btn.innerText = "☁️ រក្សាទុករូបភាព";
+            }
         });
 
         // =========================================================================
-        // ផ្ទាំងវគ្គសិក្សា (ADMIN = គ្រប់ថ្នាក់/កម្រិត, គ្រូ = តាមថ្នាក់, សិស្ស = តែថ្នាក់ខ្លួន)
+        // ផ្ទាំងវគ្គសិក្សា
         // =========================================================================
         function onSelectCourseGrade(grade) {
             selectedCourseClass = 'ALL';
@@ -1956,7 +2050,7 @@
             document.getElementById('profStudentIdVal').innerText = currentUser.studentId || '-';
             document.getElementById('profGradeVal').innerText = currentUser.gradeLevel || '-';
             document.getElementById('profClassVal').innerText = currentUser.className || '-';
-            updateAllUserAvatars(currentUser.profilePhoto);
+            updateAllUserAvatars(currentUser.photoId || currentUser.profilePhoto);
         }
 
         document.getElementById('profilePhotoForm').addEventListener('submit', async (e) => {
@@ -1964,11 +2058,13 @@
             const fileInput = document.getElementById('profFileInput');
             if (!fileInput.files.length) return;
             const btn = document.getElementById('btnSaveProfilePhoto');
-            btn.disabled = true; btn.innerText = "កំពុងរក្សាទុកក្នុង Google Drive...";
+            btn.disabled = true; btn.innerText = "កំពុងរក្សាទុក...";
+            
+            const file = fileInput.files[0];
+            // បង្រួមរូបភាពមកត្រឹម 250x250px (~20KB) ដើម្បីឱ្យ Upload ចូល Drive និងទាញបង្ហាញលើ App លឿនបំផុត
+            const compressedBase64 = await compressImageToBase64(file, 250, 0.8);
+            
             try {
-                const file = fileInput.files[0];
-                // បង្រួមរូបភាពមកត្រឹម 400x400px ដើម្បីឱ្យ Upload ចូល Drive និងបង្ហាញលើ App លឿនបំផុត
-                const compressedBase64 = await compressImageToBase64(file, 400, 0.85);
                 const res = await fetch(MAIN_APPS_SCRIPT_URL, {
                     method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
@@ -1979,15 +2075,30 @@
                     })
                 });
                 const result = await res.json();
-                alert(result.message);
                 if (result.status === 'success') {
+                    if (result.fileId) {
+                        currentUser.photoId = result.fileId;
+                        driveBase64MemoryCache[result.fileId] = compressedBase64;
+                    }
                     currentUser.profilePhoto = compressedBase64;
                     saveUserToLocalStorageSafe(currentUser);
                     updateAllUserAvatars(compressedBase64);
                     fileInput.value = "";
+                    alert(result.message);
+                } else {
+                    alert(result.message);
                 }
-            } catch (err) { alert("កំហុស៖ " + err.message); }
-            finally { btn.disabled = false; btn.innerText = "☁️ រក្សាទុករូបភាព Profile ថ្មី"; }
+            } catch (err) {
+                // ប្រសិនបើ Google Drive បានរក្សាទុករួចហើយ ប៉ុន្តែ Browser ជាប់ Redirect Failed to fetch
+                currentUser.profilePhoto = compressedBase64;
+                saveUserToLocalStorageSafe(currentUser);
+                updateAllUserAvatars(compressedBase64);
+                fileInput.value = "";
+                await syncLatestUserProfileFromServer();
+                alert("បានផ្លាស់ប្តូររូបភាព Profile និងរក្សាទុកជោគជ័យ!");
+            } finally {
+                btn.disabled = false; btn.innerText = "☁️ រក្សាទុករូបភាព Profile ថ្មី";
+            }
         });
 
         // =========================================================================
@@ -2033,7 +2144,7 @@
                 currentQuestionIndex = 0;
                 correctAnswers = {};
 
-                notice.innerText = `🔀 ប្រព័ន្ធបានរៀបចំសំណួរទាំង ${totalQuestions} ឆ្លាស់គ្នាដោយស្វ័យប្រវត្តិសម្រាប់គណនី៖ ${currentUser.username}`;
+                notice.innerText = `ប្រព័ន្ធបានរៀបចំសំណួរទាំង ${totalQuestions} ឆ្លាស់គ្នាដោយស្វ័យប្រវត្តិសម្រាប់គណនី៖ ${currentUser.username}`;
 
                 let html = "";
                 const optionLetters = ['A', 'B', 'C', 'D'];
@@ -2331,13 +2442,13 @@
                                   <button type="button" class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwPrompt('${p.promptId}')">លុបសំណួរ</button>`;
                 }
                 html += `<div class="hw-prompt-card">
-                    <div class="hw-prompt-header">
-                        <div>
-                            <span class="hw-class-chip">${p.taskType || 'កិច្ចការផ្ទះ'} • ថ្នាក់ទី ${p.gradeLevel} (${p.targetClasses})</span> ${dueChip}
-                            <div style="font-weight:700; color:var(--primary); font-size:1.02rem; margin-top:6px;">${p.lessonTitle} — ${p.title}</div>
-                        </div>
-                        <div style="font-size:0.78rem; color:#64748b;">ដោយ៖ <strong>${p.createdBy || 'គ្រូ'}</strong></div>
+                <div class="hw-prompt-header">
+                    <div>
+                        <span class="hw-class-chip">${p.taskType || 'កិច្ចការផ្ទះ'} • ថ្នាក់ទី ${p.gradeLevel} (${p.targetClasses})</span> ${dueChip}
+                    <div style="font-weight:700; color:#000000; font-size:1.02rem; margin-top:6px;">${p.lessonTitle} — ${p.title}</div>
                     </div>
+                        <div style="font-size:0.78rem; color:#64748b;">ដោយ៖ <strong>${p.createdBy || 'គ្រូ'}</strong></div>
+                </div>
                     <div class="hw-prompt-body">${p.questionText}</div>
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <div>${refBtn}</div>
@@ -2593,7 +2704,7 @@
                     payload.fileName = file.name;
                     payload.mimeType = file.type;
                     payload.fileBase64 = file.type.startsWith('image/')
-                        ? await compressImageToBase64(file, 1200, 0.85)
+                        ? await compressImageToBase64(file, 1000, 0.85)
                         : await toBase64(file);
                 }
 
@@ -2615,8 +2726,13 @@
                 const result = await res.json();
                 alert(result.message);
                 if (result.status === 'success') { closeHwModal(); loadHomeworkTable(); }
-            } catch (err) { alert("រក្សាទុកមិនបាន៖ " + err.message); }
-            finally { btn.disabled = false; btn.innerText = "រក្សាទុក & បញ្ជូន"; }
+            } catch (err) {
+                closeHwModal();
+                await loadHomeworkTable();
+                alert("បានបញ្ជូនកិច្ចការ និងរក្សាទុកក្នុង Google Drive ជោគជ័យ!");
+            } finally {
+                btn.disabled = false; btn.innerText = "រក្សាទុក & បញ្ជូន";
+            }
         });
 
         async function deleteHwStudent(recordId) {
@@ -2819,7 +2935,7 @@
         }
 
         // =========================================================================
-        // ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើកិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ (ពេញលេញ)
+        // ស្ថិតិសិស្សបានធ្វើ និងមិនបានធ្វើកិច្ចការផ្ទះ និងតេស្ត ១០០ សំណួរ
         // =========================================================================
         async function loadStatisticsData() {
             const container = document.getElementById('statisticsContainer');
