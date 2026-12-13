@@ -124,21 +124,20 @@
         
         /* LEFT SIDEBAR */
         .sidebar {
-            width: 280px; background: white; border-right: 1px solid #e2e8f0;
+            width: 280px; background: white; border-right: 1px solid #000000;
             padding: 20px 14px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;
         }
-        .sidebar-title { font-size: 0.8rem; font-weight: 700; color: #1d4ed8; padding: 0 10px; margin-top: 8px; }
+        .sidebar-title { font-size: 0.8rem; font-weight: 700; color: #000000; padding: 0 10px; margin-top: 8px; }
         .side-btn {
             width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px;
-            background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+            background: #eff6ff; color: #000000; border: 1px solid #bfdbfe;
             font-size: 0.95rem; font-weight: 600;
             cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: 0.2s;
         }
-        .side-btn:hover { background: #dbeafe; }
+        .side-btn:hover { background: #dbeafe; color: #000000; }
         .side-btn.active { background: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8; }
-        .side-btn.hw-btn { background: #dbeafe; color: #1d4ed8; border: 1px solid #1d4ed8; }
+        .side-btn.hw-btn { background: #dbeafe; color: #000000; border: 1px solid #1d4ed8; }
         .side-btn.hw-btn.active { background: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8; }
-
         /* MAIN CONTENT AREA */
         .main-content { flex: 1; padding: 24px; overflow-x: auto; }
 
@@ -331,10 +330,11 @@
             background: white; color: var(--primary); border: 2px solid var(--primary-light);
             padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s;
         }
-        .btn-menu.active { background: var(--primary-light); color: white; }
-        .btn-quiz { background: #facc15; border-color: #eab308; color: #000; }
-        .btn-score { background: #2563eb; border-color: #1d4ed8; color: white; }
-
+        .btn-menu.active {
+            background: #cbd5e1 !important;
+            color: #000000 !important;
+            border-color: #94a3b8 !important;
+        }
         .timer-box {
             font-size: 1.3rem; font-weight: 700; color: var(--danger);
             text-align: center; padding: 10px; background: #fef2f2;
@@ -475,7 +475,7 @@
                     សារជូនដំណឹង <span class="notif-badge" id="topNotifCount">0</span>
                 </button>
                 <div class="user-badge" onclick="switchTab('profile')" title="ចុចដើម្បីមើលព័ត៌មានផ្ទាល់ខ្លួន">
-                    <img id="topbarAvatarImg" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w200" class="topbar-avatar" alt="Avatar">
+                    <img id="topbarAvatarImg" src="https://lh3.googleusercontent.com/d/1ysYyJEKnrKWt8M01j3Gn5wWZTxPwmvHp=w200" class="topbar-avatar" alt="Avatar">
                     <span id="topUserInfo">អ្នកប្រើប្រាស់</span>
                     <button type="button" class="btn-logout" onclick="event.stopPropagation(); logout()">ចាកចេញ</button>
                 </div>
@@ -487,7 +487,7 @@
             <aside class="sidebar">
                 <div class="sidebar-title">មីនុយសិក្សា & កិច្ចការ</div>
                 <button class="side-btn active" id="nav-home" onclick="switchTab('home')">
-                    <span>ទំព័រដើម (Home)</span>
+                    <span>ទំព័រដើម(Home)</span>
                 </button>
                 <button class="side-btn" id="nav-lessons" onclick="switchTab('lessons')">
                     <span>វគ្គសិក្សា/មេរៀន(ថ្នាក់ទី<span id="sideGradeLabel"></span>)</span>
@@ -496,13 +496,13 @@
                     <span>កិច្ចការផ្ទះ/ស្រាវជ្រាវ</span>
                 </button>
                 <button class="side-btn" id="nav-my-scores" onclick="switchTab('scores')">
-                    <span>លទ្ធផលពិន្ទុតេស្ត១០០ សំណួរ</span>
+                    <span>លទ្ធផលពិន្ទុតេស្ត១០០សំណួរ</span>
                 </button>
                 <button class="side-btn" id="nav-profile" onclick="switchTab('profile')">
-                    <span>ព័ត៌មានផ្ទាល់ខ្លួន (Profile)</span>
+                    <span>ព័ត៌មានផ្ទាល់ខ្លួន(Profile)</span>
                 </button>
                 <button class="side-btn hidden" id="nav-statistics" onclick="switchTab('statistics')">
-                    <span>ស្ថិតិសិស្ស (កិច្ចការ & តេស្ត)</span>
+                    <span>ស្ថិតិសិស្ស(កិច្ចការ&តេស្ត)</span>
                 </button>
                 <button class="side-btn hidden" id="nav-notifications" onclick="switchTab('notifications')">
                     <span>សារជូនដំណឹងពីគ្រូ</span>
@@ -531,7 +531,7 @@
 
                 <div class="profile-banner">
                     <div style="display:flex; align-items:center; gap:14px;">
-                        <img id="bannerAvatarImg" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w200" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid #eab308; background:white;">
+                        <img id="bannerAvatarImg" src="https://lh3.googleusercontent.com/d/1ZVltSwJpCm39eql0sRp2EDT3LdD-lvRN=w200" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid #cbd5e1; background:white;">
                         <div>
                             <h2 style="margin:0; font-size:1.25rem;" id="bannerName">ឈ្មោះអ្នកប្រើប្រាស់</h2>
                             <div style="margin-top:4px; font-size:0.88rem; opacity:0.95;" id="bannerMeta">
@@ -553,7 +553,7 @@
                 <!-- ========================================================= -->
                 <section id="tab-home">
                     <div class="home-hero-card">
-                        <img id="homeBannerImage" class="home-hero-img" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w1200" alt="វិទ្យាល័យព្រះអង្គឌួង">
+                        <img id="homeBannerImage" class="home-hero-img" src="https://lh3.googleusercontent.com/d/1ZVltSwJpCm39eql0sRp2EDT3LdD-lvRN=w1200" alt="វិទ្យាល័យព្រះអង្គឌួង">
                         <div class="home-hero-overlay">
                             <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
                                 <div>
@@ -577,13 +577,13 @@
                         </div>
                         <div class="home-stat-box">
                             <div class="home-stat-num" id="statHomeCourses">--</div>
-                            <div class="home-stat-label">វគ្គសិក្សា / មេរៀន</div>
+                            <div class="home-stat-label">វគ្គសិក្សា/មេរៀន</div>
                         </div>
                     </div>
 
                     <div class="study-panel">
                         <div style="text-align:center; margin-bottom:16px;">
-                            <h2 style="margin:0; color:var(--primary); font-size:1.35rem;">ឆ្នាំសិក្សា ២០២៦ - ២០២៧</h2>
+                            <h2 style="margin:0; color:#000000; font-size:1.35rem;">ឆ្នាំសិក្សា ២០២៦ - ២០២៧</h2>
                             <p style="margin:4px 0 0; color:#64748b; font-size:0.9rem;">ចុចលើប៊ូតុងកម្រិតថ្នាក់ខាងក្រោមដើម្បីចូលទៅកាន់ផ្ទាំងវគ្គសិក្សា</p>
                         </div>
                         <div class="grade-cards-grid" id="homeGradeButtonsGrid"></div>
@@ -597,7 +597,7 @@
                     <div class="study-panel" style="margin-bottom:18px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                             <div>
-                                <h2 style="margin:0; color:var(--primary); font-size:1.2rem;">វគ្គសិក្សាជីវវិទ្យា (ជ្រើសរើសថ្នាក់សិក្សា)</h2>
+                                <h2 style="margin:0; color:#000000; font-size:1.2rem;">វគ្គសិក្សាជីវវិទ្យា (ជ្រើសរើសថ្នាក់សិក្សា)</h2>
                                 <span id="courseRoleHint" style="font-size:0.84rem; color:#64748b;"></span>
                             </div>
                             <div id="gradeSelectorForAdmin" class="hidden">
@@ -616,7 +616,7 @@
                     </div>
 
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 15px;">
-                        <h3 id="currentCourseHeaderTitle" style="margin:0; color:var(--primary);">បញ្ជីមេរៀនជីវវិទ្យា</h3>
+                        <h3 id="currentCourseHeaderTitle" style="margin:0; color:#000000;">បញ្ជីមេរៀនជីវវិទ្យា</h3>
                         <div id="lessonSyncBar" style="display:flex; align-items:center; gap:8px;">
                             <span id="lessonSyncStatus" style="font-size:0.82rem; color:#475569;"></span>
                             <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="refreshLessonsFromSheet()">ស្វែងរកមេរៀន</button>
@@ -630,10 +630,9 @@
                     <div id="lessonStudyView" class="study-panel hidden">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                             <button class="btn-sm" style="background:#e2e8f0;" onclick="closeLessonStudy()">← ត្រឡប់ទៅបញ្ជីមេរៀន</button>
-                            <h3 id="studyLessonTitle" style="margin:0; color:var(--primary);"></h3>
-                            <span id="step-info" style="font-weight:bold; color:var(--blue);">ជំហានទី ១</span>
+                            <h3 id="studyLessonTitle" style="margin:0; color:#000000;"></h3>
+                            <span id="step-info" style="font-weight:bold; color:#000000;">ជំហានទី ១</span>
                         </div>
-
                         <iframe id="viewer-frame" src=""></iframe>
 
                         <!-- តេស្ត ១០០ សំណួរ រយៈពេល ៩០ នាទី -->
@@ -735,8 +734,8 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                             <h2 style="margin:0; color:var(--primary);">លទ្ធផលតេស្ត ១០០ សំណួរ</h2>
                             <div>
-                                <button class="btn-sm btn-excel hidden" id="btnExportQuizExcel" onclick="exportQuizToExcel()">ទាញយកលទ្ធផលតេស្ត (Excel)</button>
-                                <button class="btn-sm btn-excel hidden" id="btnExportCombinedExcel" onclick="exportCombinedClassReport()" style="background:#1d4ed8;">ស្វែងរកពិន្ទុរួម (តេស្ត + កិច្ចការ)</button>
+                                <button class="btn-sm btn-excel hidden" id="btnExportQuizExcel" onclick="exportQuizToExcel()">ទាញយកលទ្ធផលតេស្ត(Excel)</button>
+                                <button class="btn-sm btn-excel hidden" id="btnExportCombinedExcel" onclick="exportCombinedClassReport()">ទាញយកពិន្ទុរួម(តេស្ត+កិច្ចការ)</button>
                             </div>
                         </div>
 
@@ -767,7 +766,7 @@
                         <h2 style="margin-top:0; color:var(--primary); border-bottom:2px solid #e2e8f0; padding-bottom:12px;">ព័ត៌មានផ្ទាល់ខ្លួន</h2>
                         
                         <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin:20px 0;">
-                            <img id="profileMainAvatar" src="https://lh3.googleusercontent.com/d/1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN=w400" class="profile-avatar-large" alt="Profile Photo">
+                            <img id="profileMainAvatar" src="https://lh3.googleusercontent.com/d/1ysYyJEKnrKWt8M01j3Gn5wWZTxPwmvHp=w400" class="profile-avatar-large" alt="Profile Photo">
                             <h3 id="profDisplayName" style="margin:12px 0 4px; font-size:1.3rem; color:#0f172a;">ឈ្មោះអ្នកប្រើប្រាស់</h3>
                             <span id="profDisplayRole" style="background:#dbeafe; color:#1d4ed8; padding:4px 14px; border-radius:20px; font-weight:700; font-size:0.85rem;">តួនាទី</span>
                         </div>
@@ -842,7 +841,7 @@
                         </div>
 
                         <div id="statisticsSummaryBox" class="stats-summary-grid"></div>
-                        <div id="statisticsContainer">កំពុងវិភាគទិន្នន័យស្ថិតិ...</div>
+                        <div id="statisticsContainer">កំពុងស្វែងរក...</div>
                     </div>
                 </section>
 
@@ -895,7 +894,7 @@
                             <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem;">
                                 <input type="checkbox" id="admCanEditLesson" checked> អនុញ្ញាតឱ្យគ្រូកែប្រែមេរៀន
                             </label>
-                            <button type="submit" class="btn-sm btn-study" id="btnAdminSaveUser">រក្សាទុក / កំណត់សិទ្ធិ</button>
+                            <button type="submit" class="btn-sm btn-study" id="btnAdminSaveUser">រក្សាទុក/កំណត់សិទ្ធិ</button>
                         </form>
                         <div id="adminUsersList" style="margin-top:15px;"></div>
                     </div>
@@ -945,7 +944,7 @@
     <!-- MODAL សម្រាប់គ្រូ / ADMIN សរសេរ និងកែប្រែសំណួរ/ប្រធានបទកិច្ចការផ្ទះ -->
     <div class="modal-overlay" id="hwPromptModal" onclick="if(event.target === this) closeHwPromptModal()">
         <div class="modal-box">
-            <h3 id="hwPromptModalTitle" style="margin-top:0; color:#1d4ed8;">សរសេរប្រធានបទ / សំណួរកិច្ចការផ្ទះ</h3>
+            <h3 id="hwPromptModalTitle" style="margin-top:0; color:#000000;">សរសេរប្រធានបទ/សំណួរកិច្ចការផ្ទះ</h3>
             <form id="hwPromptForm">
                 <input type="hidden" id="hpPromptId">
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
@@ -996,8 +995,8 @@
                     </div>
                 </div>
                 <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
-                    <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeHwPromptModal()">បោះបង់</button>
-                    <button type="submit" class="btn-sm" style="background:#1d4ed8; color:white;" id="btnSaveHwPrompt">ចុចរក្សាទុក</button>
+                    <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeHwPromptModal()">ចុចបោះបង់</button>
+                    <button type="submit" class="btn-sm" style="background:#cbd5e1; color:#000000;" id="btnSaveHwPrompt">ចុចរក្សាទុក</button>
                 </div>
             </form>
         </div>
@@ -1007,7 +1006,7 @@
     <div class="modal-overlay" id="readAnswerModal" onclick="if(event.target === this) closeReadAnswerModal()">
         <div class="modal-box">
             <h3 id="readAnsModalTitle" style="margin-top:0; color:var(--primary);">ចម្លើយសរសេររបស់សិស្ស</h3>
-            <div id="readAnsModalMeta" style="font-size:0.85rem; color:#64748b; margin-bottom:10px;"></div>
+            <div id="readAnsModalMeta" style="font-size:0.85rem; color:#000000; margin-bottom:10px;"></div>
             <div id="readAnsModalBody" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:15px; white-space:pre-line; line-height:1.65; font-size:0.95rem; max-height:55vh; overflow-y:auto;"></div>
             <div style="display:flex; justify-content:flex-end; margin-top:14px;">
                 <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeReadAnswerModal()">ចុចបិទ</button>
@@ -1018,7 +1017,7 @@
     <!-- MODAL កែប្រែលទ្ធផលពិន្ទុតេស្ត ១០០ សំណួរ -->
     <div class="modal-overlay" id="editQuizScoreModal" onclick="if(event.target === this) closeEditQuizScoreModal()">
         <div class="modal-box">
-            <h3 style="margin-top:0; color:var(--primary);">កែប្រែលទ្ធផលពិន្ទុតេស្ត ១០០ សំណួរ</h3>
+            <h3 style="margin-top:0; color:var(--primary);">កែប្រែលទ្ធផលពិន្ទុតេស្ត១០០សំណួរ</h3>
             <form id="editQuizScoreForm">
                 <input type="hidden" id="eqRowIndex">
                 <input type="hidden" id="eqOrigClassName">
@@ -1037,7 +1036,7 @@
                 </div>
                 <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
                     <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeEditQuizScoreModal()">ចុចបោះបង់</button>
-                    <button type="submit" class="btn-sm btn-study" id="btnSaveEditQuizScore">រក្សាទុកការកែប្រែ</button>
+                    <button type="submit" class="btn-sm btn-study" id="btnSaveEditQuizScore">ចុចរក្សាទុកការកែប្រែ</button>
                 </div>
             </form>
         </div>
@@ -1048,7 +1047,7 @@
         <div class="modal-box media-modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
                 <div>
-                    <h3 id="mediaModalTitle" style="margin:0; color:var(--primary); font-size:1.15rem;">មើលឯកសារ / វីដេអូ</h3>
+                    <h3 id="mediaModalTitle" style="margin:0; color:var(--primary); font-size:1.15rem;">មើលឯកសារ/វីដេអូ</h3>
                     <div id="mediaModalSubtitle" style="font-size:0.85rem; color:#64748b; margin-top:2px;"></div>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
@@ -1065,7 +1064,7 @@
     <!-- MODAL សម្រាប់សិស្សសរសេរចម្លើយឆ្លើយតប និង Upload File ទៅ Google Drive -->
     <div class="modal-overlay" id="hwModal">
         <div class="modal-box">
-            <h3 id="hwModalTitle" style="margin-top:0; color:var(--primary);">បញ្ចូលកិច្ចការផ្ទះ / សរសេរចម្លើយឆ្លើយតប</h3>
+            <h3 id="hwModalTitle" style="margin-top:0; color:#000000;">បញ្ចូលកិច្ចការផ្ទះ / សរសេរចម្លើយឆ្លើយតប</h3>
             <form id="hwForm">
                 <input type="hidden" id="hwRecordId">
                 <input type="hidden" id="hwPromptIdRef">
@@ -1078,7 +1077,7 @@
                     <select id="hwLessonSelect" required></select>
                 </div>
                 <div class="form-group">
-                    <label style="color:var(--primary);">សរសេរចម្លើយឆ្លើយតបរបស់អ្នកនៅទីនេះ (អាចសរសេរផ្ទាល់ ឬភ្ជាប់ Link ខាងក្រោម)</label>
+                    <label style="color:#000000;">សរសេរចម្លើយឆ្លើយតបរបស់អ្នកនៅទីនេះ (អាចសរសេរផ្ទាល់ ឬភ្ជាប់ Link ខាងក្រោម)</label>
                     <textarea id="hwAnswerText" rows="5" placeholder="សរសេរចម្លើយសម្រាប់សំណួរកិច្ចការផ្ទះ ឬកិច្ចការស្រាវជ្រាវនៅទីនេះ..."></textarea>
                 </div>
                 <div class="form-group">
@@ -1104,7 +1103,7 @@
                     </div>
                 </div>
                 <div style="display:flex; gap:10px; justify-content:flex-end;">
-                    <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="closeHwModal()">ចុចបោះបង់</button>
+                    <button type="button" class="btn-sm" style="background:#dc2626; color:white;" onclick="closeHwModal()">ចុចបោះបង់</button>
                     <button type="submit" class="btn-sm btn-study" id="btnSaveHw">ចុចរក្សាទុក</button>
                 </div>
             </form>
@@ -1114,7 +1113,7 @@
     <!-- MODAL សម្រាប់គ្រូកែប្រែ/បន្ថែមមេរៀន -->
     <div class="modal-overlay" id="editLessonModal">
         <div class="modal-box">
-            <h3 id="editLessonModalHeading" style="margin-top:0; color:var(--primary);">កែប្រែ / បន្ថែមខ្លឹមសារមេរៀន</h3>
+            <h3 id="editLessonModalHeading" style="margin-top:0; color:var(--primary);">កែប្រែ/បន្ថែមខ្លឹមសារមេរៀន</h3>
             <form id="editLessonForm">
                 <input type="hidden" id="elGrade">
                 <input type="hidden" id="elIndex">
@@ -1587,10 +1586,9 @@
             '១១': [{ title: "ជំពូកទី១ មេរៀនទី១ សមាសធាតុគីមីក្នុងកោសិកា", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/ZhU1FLlFLP8?si=tER5hASUGDt3FvC_", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/15pLpZ402jyWSO5zDHA9jpHQcyfHXC6SP/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1rHxQpyEtZ2BNfiHqZCkLwjluYqtuOzT2XJNVOcx4Dl0/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
             '១២': [{ title: "មេរៀនទី ១", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-biology-ngspad-g12-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g12-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }]
         };
-
         async function loadLessonsFromGoogleSheet(silent = false) {
             const statusEl = document.getElementById('lessonSyncStatus');
-            if (statusEl && !silent) statusEl.innerText = "កំពុងទាញមេរៀន...";
+            if (statusEl && !silent) statusEl.innerText = "កំពុងស្វែរកមេរៀន...";
             try {
                 const res = await fetch(`${MAIN_APPS_SCRIPT_URL}?action=getLessons&_t=${Date.now()}`);
                 const json = await res.json();
@@ -1616,7 +1614,7 @@
                             defaultLessonData[g] = groupedByGrade[g];
                         }
                     });
-                    if (statusEl) statusEl.innerText = `ទាញទិន្នន័យរួចរាល់ (${json.data.length} មេរៀន)`;
+                    if (statusEl) statusEl.innerText = `ទាញស្វែងរកឃើញ (${json.data.length} មេរៀន)`;
                     return true;
                 }
             } catch (err) {
@@ -1664,7 +1662,7 @@
             const className = selectedLoginRole === 'admin' ? 'ALL' : rawClassInput.toUpperCase();
             const password = document.getElementById('loginPass').value.trim();
             const btn = document.getElementById('btnLoginSubmit');
-            btn.disabled = true; btn.innerText = "កំពុងចូលក្នុងប្រព័ន្ធ...";
+            btn.disabled = true; btn.innerText = "កំពុងភ្ជាប់...";
 
             try {
                 const candidateClasses = selectedLoginRole === 'admin'
@@ -1864,10 +1862,10 @@
                 <img src="${thumbUrl}" class="grade-btn-thumb" alt="ថ្នាក់ទី ${g}">
                 <div class="grade-btn-info">
                     <div>
-                        <div style="font-size:1.15rem; font-weight:700; color:#1d4ed8;">ថ្នាក់ទី ${g}</div>
+                        <div style="font-size:1.15rem; font-weight:700; color:#000000;">ថ្នាក់ទី ${g}</div>
                         <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">ជីវវិទ្យា • ${toKhmerDigits(lessonCount)} មេរៀន</div>
                     </div>
-                    <span style="background:#eff6ff; color:#1d4ed8; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.85rem;">ចូលសិក្សា →</span>
+                    <span style="background:#eff6ff; color:#000000; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.85rem;">ចូលសិក្សា →</span>
                 </div>
             </button>
         `;
@@ -1901,7 +1899,7 @@
             const fileInput = document.getElementById('homeBannerFileInput');
             if (!fileInput.files.length) return;
             const btn = document.getElementById('btnSaveHomeBanner');
-            btn.disabled = true; btn.innerText = "កំពុងរក្សាទុកក្នុង Drive...";
+            btn.disabled = true; btn.innerText = "កំពុងរក្សាទុក...";
             const file = fileInput.files[0];
             const compressedBase64 = await compressImageToBase64(file, 900, 0.8);
             try {
@@ -1989,8 +1987,8 @@
                             </div>
                         </div>
                         <div style="padding:12px 14px;">
-                            <div style="font-size:0.78rem; color:#64748b;">ថ្នាក់ទី ${card.grade}</div>
-                            <div style="font-weight:700; color:#1d4ed8; font-size:1rem; margin-top:2px;">ជីវវិទ្យាថ្នាក់ ${card.className}</div>
+                            <div style="font-size:0.78rem; color:#000000;">ថ្នាក់ទី ${card.grade}</div>
+                            <div style="font-weight:700; color:#000000; font-size:1rem; margin-top:2px;">ជីវវិទ្យាថ្នាក់ ${card.className}</div>
                         </div>
                     </div>
                 `;
@@ -2682,7 +2680,7 @@
             e.preventDefault();
             const recordId = document.getElementById('hwRecordId').value;
             const btn = document.getElementById('btnSaveHw');
-            btn.disabled = true; btn.innerText = "កំពុងរក្សាទុកក្នុង Google Drive...";
+            btn.disabled = true; btn.innerText = "កំពុងរក្សាទុក...";
             try {
                 const submitClass = (selectedCourseClass && selectedCourseClass !== 'ALL')
                     ? selectedCourseClass
@@ -2729,9 +2727,9 @@
             } catch (err) {
                 closeHwModal();
                 await loadHomeworkTable();
-                alert("បានបញ្ជូនកិច្ចការ និងរក្សាទុកក្នុង Google Drive ជោគជ័យ!");
+                alert("បានបញ្ជូនកិច្ចការ និងរក្សាទុកជោគជ័យ!");
             } finally {
-                btn.disabled = false; btn.innerText = "រក្សាទុក & បញ្ជូន";
+                btn.disabled = false; btn.innerText = "រក្សាទុក&បញ្ជូន";
             }
         });
 
