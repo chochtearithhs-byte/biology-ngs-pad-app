@@ -58,12 +58,24 @@
             padding: 2px 6px; border-radius: 999px; min-width: 20px; text-align: center;
         }
 
-        /* --- LOGIN SCREEN --- */
+    /* --- LOGIN SCREEN --- */
         .login-wrapper {
-            margin-top: 34px; min-height: calc(100vh - 34px);
-            background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
-            display: flex; justify-content: center; align-items: center; padding: 20px;
+            margin-top: 34px;
+            min-height: calc(100vh - 34px);
+    /* ដាក់រូបភាពពេញផ្ទៃខាងក្រោយពី Google Drive */
+            background-color: #1e3a8a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), 
+                      url('https://lh3.googleusercontent.com/d/1X1-k4jsX2F3CkNUUyPcUtgXowIdRC6Um=w1920');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
+
         .login-card {
             background: #f1f5f9; width: 100%; max-width: 460px;
             border-radius: 20px; padding: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
