@@ -305,7 +305,7 @@
         .btn-study { background: #cbd5e1; color: #000000; }
         #btnAddNewLessonTop { background: #cbd5e1; color: #000000; }
         .btn-excel { background: #cbd5e1; color: #000000; display: inline-flex; align-items: center; gap: 6px; }
-        .btn-excel:hover { background: #166534; }
+        .btn-excel:hover { background: #166534; color: #ffffff; }
         .btn-edit-lesson { background: #cbd5e1; color: #000000; }
 
         .action-btn-group { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
@@ -1162,7 +1162,6 @@
             return url;
         }
 
-        // មុខងារទាញរូបភាពឆ្លាតវៃ៖ បង្ហាញតាម lh3 ភ្លាមៗ ហើយបើជាប់ Block គណនី moeys.kh វាទាញ Base64 ពី Apps Script ជំនួសភ្លាម
         async function loadSmartDriveImage(imgElement, rawUrlOrId, sizeWidth = 800) {
             if (!imgElement) return;
             if (!rawUrlOrId || rawUrlOrId.toString().trim() === "") {
@@ -1201,7 +1200,6 @@
             imgElement.src = `https://lh3.googleusercontent.com/d/${fileId}=w${sizeWidth}`;
         }
 
-        // បង្រួមទំហំរូបភាពដោយស្វ័យប្រវត្តិមុនពេលផ្ញើទៅ Google Drive
         function compressImageToBase64(file, maxDimension = 300, quality = 0.8) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1705,7 +1703,6 @@
             });
         }
 
-        // ទាញព័ត៌មាន User ឡើងវិញពី Server ដើម្បីធានាថាបានរូបភាពចុងក្រោយពី Google Drive
         async function syncLatestUserProfileFromServer() {
             if (!currentUser || !currentUser.username) return;
             try {
@@ -1840,38 +1837,37 @@
         }
 
         function renderHomeGradeButtons() {
-    const grid = document.getElementById('homeGradeButtonsGrid');
-    const allGrades = ['៧', '៨', '៩', '១០', '១១', '១២'];
-    
-    // កំណត់ Link ឬ Google Drive File ID រូបភាពតាមថ្នាក់នីមួយៗនៅទីនេះ
-    const gradeImages = {
-        '៧': 'https://lh3.googleusercontent.com/d/15wFgJST7u9ugr2u5w7SHFND1uiWr4GCm=w600',
-        '៨': 'https://lh3.googleusercontent.com/d/1wGuFldElYNiCySo0P621S3WIoCBmHYsb=w600',
-        '៩': 'https://lh3.googleusercontent.com/d/1HL84EWRWJx4KnCZ-zJIWsggriFavXHmf=w600',
-        '១០': 'https://lh3.googleusercontent.com/d/18Ol9YCFvopZagKJeLQSoj1OprPLn0YLN=w600',
-        '១១': 'https://lh3.googleusercontent.com/d/1OxUlX8w0hf9pV_OGtZ_EInlmoBdQm1Ua=w600',
-        '១២': 'https://lh3.googleusercontent.com/d/1bQg4GlPTjStKX4qp_9dU_2ZrGZgKcEGc=w600'
-    };
+            const grid = document.getElementById('homeGradeButtonsGrid');
+            const allGrades = ['៧', '៨', '៩', '១០', '១១', '១២'];
+            
+            const gradeImages = {
+                '៧': 'https://lh3.googleusercontent.com/d/15wFgJST7u9ugr2u5w7SHFND1uiWr4GCm=w600',
+                '៨': 'https://lh3.googleusercontent.com/d/1wGuFldElYNiCySo0P621S3WIoCBmHYsb=w600',
+                '៩': 'https://lh3.googleusercontent.com/d/1HL84EWRWJx4KnCZ-zJIWsggriFavXHmf=w600',
+                '១០': 'https://lh3.googleusercontent.com/d/18Ol9YCFvopZagKJeLQSoj1OprPLn0YLN=w600',
+                '១១': 'https://lh3.googleusercontent.com/d/1OxUlX8w0hf9pV_OGtZ_EInlmoBdQm1Ua=w600',
+                '១២': 'https://lh3.googleusercontent.com/d/1bQg4GlPTjStKX4qp_9dU_2ZrGZgKcEGc=w600'
+            };
 
-    let html = '';
-    allGrades.forEach(g => {
-        const lessonCount = (defaultLessonData[g] || []).length;
-        const thumbUrl = gradeImages[g] || DEFAULT_LOGO_URL;
-        html += `
-            <button type="button" class="grade-btn-card" onclick="enterGradeFromHome('${g}')">
-                <img src="${thumbUrl}" class="grade-btn-thumb" alt="ថ្នាក់ទី ${g}">
-                <div class="grade-btn-info">
-                    <div>
-                        <div style="font-size:1.15rem; font-weight:700; color:#000000;">ថ្នាក់ទី ${g}</div>
-                        <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">ជីវវិទ្យា • ${toKhmerDigits(lessonCount)} មេរៀន</div>
-                    </div>
-                    <span style="background:#eff6ff; color:#000000; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.85rem;">ចូលសិក្សា →</span>
-                </div>
-            </button>
-        `;
-    });
-    grid.innerHTML = html;
-}
+            let html = '';
+            allGrades.forEach(g => {
+                const lessonCount = (defaultLessonData[g] || []).length;
+                const thumbUrl = gradeImages[g] || DEFAULT_LOGO_URL;
+                html += `
+                    <button type="button" class="grade-btn-card" onclick="enterGradeFromHome('${g}')">
+                        <img src="${thumbUrl}" class="grade-btn-thumb" alt="ថ្នាក់ទី ${g}">
+                        <div class="grade-btn-info">
+                            <div>
+                                <div style="font-size:1.15rem; font-weight:700; color:#000000;">ថ្នាក់ទី ${g}</div>
+                                <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">ជីវវិទ្យា • ${toKhmerDigits(lessonCount)} មេរៀន</div>
+                            </div>
+                            <span style="background:#eff6ff; color:#000000; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.85rem;">ចូលសិក្សា →</span>
+                        </div>
+                    </button>
+                `;
+            });
+            grid.innerHTML = html;
+        }
 
         function enterGradeFromHome(grade) {
             if (currentUser.role === 'student') {
@@ -1921,7 +1917,6 @@
                     alert(result.message);
                 }
             } catch (err) {
-                // បើ Google Drive រក្សាទុករួចហើយ តែ Redirect លោត Failed to fetch ឱ្យទាញពី Server ភ្លាម
                 document.getElementById('homeBannerImage').src = compressedBase64;
                 document.getElementById('homeBannerModal').style.display = 'none';
                 fileInput.value = "";
@@ -2059,7 +2054,6 @@
             btn.disabled = true; btn.innerText = "កំពុងរក្សាទុក...";
             
             const file = fileInput.files[0];
-            // បង្រួមរូបភាពមកត្រឹម 250x250px (~20KB) ដើម្បីឱ្យ Upload ចូល Drive និងទាញបង្ហាញលើ App លឿនបំផុត
             const compressedBase64 = await compressImageToBase64(file, 250, 0.8);
             
             try {
@@ -2087,7 +2081,6 @@
                     alert(result.message);
                 }
             } catch (err) {
-                // ប្រសិនបើ Google Drive បានរក្សាទុករួចហើយ ប៉ុន្តែ Browser ជាប់ Redirect Failed to fetch
                 currentUser.profilePhoto = compressedBase64;
                 saveUserToLocalStorageSafe(currentUser);
                 updateAllUserAvatars(compressedBase64);
@@ -2573,8 +2566,8 @@
             renderHomeworkFiltered();
         }
 
-        function renderHomeworkFiltered() {
-            const tbody = document.getElementById('homeworkTableBody');
+        // អនុគមន៍ជំនួយសម្រាប់ច្រោះទិន្នន័យកិច្ចការតាមថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
+        function getFilteredHomeworkRows() {
             let rows = cachedHomeworkData;
             if (currentUser.role === 'student') {
                 rows = rows.filter(r => r.studentName.toString().trim().toLowerCase() === currentUser.username.trim().toLowerCase() && normalizeClass(r.className) === normalizeClass(currentUser.className));
@@ -2585,6 +2578,12 @@
                 if (selectedClass !== 'ALL') rows = rows.filter(r => normalizeClass(r.className) === normalizeClass(selectedClass));
                 if (selectedLesson !== 'ALL') rows = rows.filter(r => r.lessonTitle === selectedLesson);
             }
+            return rows;
+        }
+
+        function renderHomeworkFiltered() {
+            const tbody = document.getElementById('homeworkTableBody');
+            const rows = getFilteredHomeworkRows();
             if (!rows.length) {
                 tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">មិនទាន់មានកិច្ចការ ឬចម្លើយនោះទេ។</td></tr>`;
                 return;
@@ -2860,18 +2859,24 @@
             renderQuizScoresFiltered();
         }
 
-        function renderQuizScoresFiltered() {
-            const box = document.getElementById('allScoresContainer');
+        // អនុគមន៍ជំនួយសម្រាប់ច្រោះលទ្ធផលពិន្ទុតេស្តតាមថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
+        function getFilteredQuizScoreRows() {
             let rows = cachedQuizScoresData;
             if (currentUser.role === 'student') {
                 rows = rows.filter(r => (r.studentName || '').toString().trim().toLowerCase() === currentUser.username.trim().toLowerCase());
             } else {
                 if (currentUser.role === 'teacher') rows = rows.filter(r => isClassAllowedForTeacher(r.className || currentUser.className, currentUser));
-                const selectedClass = document.getElementById('scoreClassFilter').value;
-                const selectedLesson = document.getElementById('scoreLessonFilter').value;
+                const selectedClass = document.getElementById('scoreClassFilter')?.value || 'ALL';
+                const selectedLesson = document.getElementById('scoreLessonFilter')?.value || 'ALL';
                 if (selectedClass !== 'ALL') rows = rows.filter(r => normalizeClass(r.className) === normalizeClass(selectedClass));
                 if (selectedLesson !== 'ALL') rows = rows.filter(r => (r.lesson || '') === selectedLesson);
             }
+            return rows;
+        }
+
+        function renderQuizScoresFiltered() {
+            const box = document.getElementById('allScoresContainer');
+            const rows = getFilteredQuizScoreRows();
             if (!rows.length) { box.innerHTML = "<p>មិនទាន់មានទិន្នន័យពិន្ទុតេស្តនៅឡើយទេ។</p>"; return; }
             const isStaff = (currentUser.role === 'admin' || currentUser.role === 'teacher');
             let html = `<table class="data-table"><thead><tr>${isStaff ? '<th>ថ្នាក់</th><th>អត្តលេខ</th><th>ឈ្មោះសិស្ស</th>' : ''}<th>កាលបរិច្ឆេទ</th><th>មេរៀន</th><th>ពិន្ទុ</th>${isStaff ? '<th>សកម្មភាព</th>' : ''}</tr></thead><tbody>`;
@@ -3072,6 +3077,11 @@
             container.innerHTML = html;
         }
 
+        function sanitizeExcelFilenamePart(str) {
+            if (!str) return '';
+            return str.toString().replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_').trim();
+        }
+
         function exportStatisticsToExcel() {
             if (!latestComputedStatsRows.length) return alert("មិនទាន់មានទិន្នន័យស្ថិតិ!");
             const ws = XLSX.utils.json_to_sheet(latestComputedStatsRows);
@@ -3080,21 +3090,221 @@
             XLSX.writeFile(wb, `ស្ថិតិសិស្ស_បានធ្វើនិងមិនបានធ្វើ.xlsx`);
         }
 
+        // ១. ទាញយកពិន្ទុកិច្ចការផ្ទះ/ស្រាវជ្រាវ តាមកម្រិតថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
         function exportHomeworkToExcel() {
-            const ws = XLSX.utils.json_to_sheet(cachedHomeworkData);
+            const filteredRows = getFilteredHomeworkRows();
+            if (!filteredRows.length) {
+                return alert("មិនមានទិន្នន័យពិន្ទុកិច្ចការសម្រាប់ថ្នាក់ និងមេរៀនដែលបានជ្រើសរើសទេ!");
+            }
+
+            const selectedClass = document.getElementById('hwClassFilter')?.value || 'ALL';
+            const selectedLesson = document.getElementById('hwLessonFilter')?.value || 'ALL';
+
+            const sortedRows = [...filteredRows].sort((a, b) => {
+                const cmpClass = (a.className || '').localeCompare(b.className || '');
+                if (cmpClass !== 0) return cmpClass;
+                const cmpLesson = (a.lessonTitle || '').localeCompare(b.lessonTitle || '');
+                if (cmpLesson !== 0) return cmpLesson;
+                return (a.studentId || '').toString().localeCompare((b.studentId || '').toString(), undefined, { numeric: true });
+            });
+
+            const formattedData = sortedRows.map((hw, idx) => ({
+                "ល.រ": idx + 1,
+                "ថ្នាក់": hw.className || "",
+                "មេរៀន": hw.lessonTitle || "",
+                "អត្តលេខសិស្ស": hw.studentId || "",
+                "ឈ្មោះសិស្ស": hw.studentName || "",
+                "ពិន្ទុកិច្ចការ": hw.score !== "" && hw.score !== null && hw.score !== undefined ? Number(hw.score) : "មិនទាន់ដាក់",
+                "មតិកែលម្អរបស់គ្រូ": hw.teacherNote || "",
+                "ចម្លើយសរសេរ": hw.answerText || "",
+                "ឯកសារ Google Drive": hw.driveFileUrl || "",
+                "Link ឯកសារ PDF": hw.pdfLink || "",
+                "Link វីដេអូ": hw.videoLink || "",
+                "កាលបរិច្ឆេទបញ្ជូន": hw.timestamp ? new Date(hw.timestamp).toLocaleDateString() : ""
+            }));
+
+            const ws = XLSX.utils.json_to_sheet(formattedData);
+            ws['!cols'] = [
+                { wch: 6 }, { wch: 10 }, { wch: 35 }, { wch: 14 }, { wch: 24 },
+                { wch: 15 }, { wch: 25 }, { wch: 40 }, { wch: 30 }, { wch: 25 }, { wch: 25 }, { wch: 16 }
+            ];
+
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "កិច្ចការផ្ទះ");
-            XLSX.writeFile(wb, `ពិន្ទុកិច្ចការសិស្ស.xlsx`);
+            XLSX.utils.book_append_sheet(wb, ws, "ពិន្ទុកិច្ចការសិស្ស");
+
+            const classPart = selectedClass === 'ALL' ? 'គ្រប់ថ្នាក់' : `ថ្នាក់_${sanitizeExcelFilenamePart(selectedClass)}`;
+            const lessonPart = selectedLesson === 'ALL' ? 'គ្រប់មេរៀន' : sanitizeExcelFilenamePart(selectedLesson).substring(0, 40);
+            XLSX.writeFile(wb, `ពិន្ទុកិច្ចការ_${classPart}_${lessonPart}.xlsx`);
         }
 
+        // ២. ទាញយកលទ្ធផលពិន្ទុតេស្ត ១០០ សំណួរ តាមកម្រិតថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
         function exportQuizToExcel() {
-            const ws = XLSX.utils.json_to_sheet(cachedQuizScoresData);
+            const filteredRows = getFilteredQuizScoreRows();
+            if (!filteredRows.length) {
+                return alert("មិនមានទិន្នន័យពិន្ទុតេស្តសម្រាប់ថ្នាក់ និងមេរៀនដែលបានជ្រើសរើសទេ!");
+            }
+
+            const selectedClass = document.getElementById('scoreClassFilter')?.value || 'ALL';
+            const selectedLesson = document.getElementById('scoreLessonFilter')?.value || 'ALL';
+
+            const sortedRows = [...filteredRows].sort((a, b) => {
+                const cmpClass = (a.className || '').localeCompare(b.className || '');
+                if (cmpClass !== 0) return cmpClass;
+                const cmpLesson = (a.lesson || '').localeCompare(b.lesson || '');
+                if (cmpLesson !== 0) return cmpLesson;
+                return (a.studentId || '').toString().localeCompare((b.studentId || '').toString(), undefined, { numeric: true });
+            });
+
+            const formattedData = sortedRows.map((q, idx) => ({
+                "ល.រ": idx + 1,
+                "ថ្នាក់": q.className || "",
+                "មេរៀន": q.lesson || "",
+                "អត្តលេខសិស្ស": q.studentId || "",
+                "ឈ្មោះសិស្ស": q.studentName || "",
+                "ពិន្ទុតេស្តទទួលបាន": q.score !== "" && q.score !== null && q.score !== undefined ? Number(q.score) : 0,
+                "ពិន្ទុពេញ": q.total !== "" && q.total !== null && q.total !== undefined ? Number(q.total) : 100,
+                "កាលបរិច្ឆេទធ្វើតេស្ត": q.date ? new Date(q.date).toLocaleDateString() : ""
+            }));
+
+            const ws = XLSX.utils.json_to_sheet(formattedData);
+            ws['!cols'] = [
+                { wch: 6 }, { wch: 10 }, { wch: 35 }, { wch: 14 }, { wch: 24 },
+                { wch: 18 }, { wch: 12 }, { wch: 18 }
+            ];
+
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "ពិន្ទុតេស្ត");
-            XLSX.writeFile(wb, `ពិន្ទុតេស្តសិស្ស.xlsx`);
+            XLSX.utils.book_append_sheet(wb, ws, "លទ្ធផលពិន្ទុតេស្ត");
+
+            const classPart = selectedClass === 'ALL' ? 'គ្រប់ថ្នាក់' : `ថ្នាក់_${sanitizeExcelFilenamePart(selectedClass)}`;
+            const lessonPart = selectedLesson === 'ALL' ? 'គ្រប់មេរៀន' : sanitizeExcelFilenamePart(selectedLesson).substring(0, 40);
+            XLSX.writeFile(wb, `លទ្ធផលពិន្ទុតេស្ត_${classPart}_${lessonPart}.xlsx`);
         }
 
-        function exportCombinedClassReport() { exportQuizToExcel(); }
+        // ៣. ទាញយកពិន្ទុរួម (ពិន្ទុតេស្ត + ពិន្ទុកិច្ចការ) តាមកម្រិតថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
+        async function exportCombinedClassReport() {
+            const selectedClass = document.getElementById('scoreClassFilter')?.value || 'ALL';
+            const selectedLesson = document.getElementById('scoreLessonFilter')?.value || 'ALL';
+
+            if (!cachedHomeworkData || cachedHomeworkData.length === 0) {
+                try {
+                    const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
+                    const url = `${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&_t=${Date.now()}`;
+                    const res = await fetch(url);
+                    const json = await res.json();
+                    cachedHomeworkData = json.data || [];
+                } catch (e) {}
+            }
+
+            const quizRows = getFilteredQuizScoreRows();
+            let hwRows = cachedHomeworkData;
+            if (currentUser.role === 'teacher') {
+                hwRows = hwRows.filter(r => isClassAllowedForTeacher(r.className, currentUser));
+            }
+            if (selectedClass !== 'ALL') {
+                hwRows = hwRows.filter(r => normalizeClass(r.className) === normalizeClass(selectedClass));
+            }
+            if (selectedLesson !== 'ALL') {
+                hwRows = hwRows.filter(r => r.lessonTitle === selectedLesson);
+            }
+
+            if (!quizRows.length && !hwRows.length) {
+                return alert("មិនមានទិន្នន័យពិន្ទុតេស្ត ឬពិន្ទុកិច្ចការសម្រាប់ថ្នាក់ និងមេរៀនដែលបានជ្រើសរើសទេ!");
+            }
+
+            const combinedMap = new Map();
+
+            quizRows.forEach(q => {
+                const cNorm = normalizeClass(q.className);
+                const lTitle = (q.lesson || "").trim();
+                const sKey = (q.studentId && q.studentId.toString().trim() !== "")
+                    ? `ID_${q.studentId.toString().trim()}`
+                    : `NAME_${(q.studentName || "").trim().toLowerCase()}`;
+                const key = `${cNorm}||${lTitle}||${sKey}`;
+
+                if (!combinedMap.has(key)) {
+                    combinedMap.set(key, {
+                        className: q.className || "",
+                        lesson: lTitle,
+                        studentId: q.studentId || "",
+                        studentName: q.studentName || "",
+                        quizScore: null,
+                        quizTotal: q.total || 100,
+                        hwScore: null,
+                        teacherNote: ""
+                    });
+                }
+                const entry = combinedMap.get(key);
+                const val = Number(q.score);
+                if (!isNaN(val) && (entry.quizScore === null || val > entry.quizScore)) {
+                    entry.quizScore = val;
+                    entry.quizTotal = q.total || 100;
+                }
+            });
+
+            hwRows.forEach(hw => {
+                const cNorm = normalizeClass(hw.className);
+                const lTitle = (hw.lessonTitle || "").trim();
+                const sKey = (hw.studentId && hw.studentId.toString().trim() !== "")
+                    ? `ID_${hw.studentId.toString().trim()}`
+                    : `NAME_${(hw.studentName || "").trim().toLowerCase()}`;
+                const key = `${cNorm}||${lTitle}||${sKey}`;
+
+                if (!combinedMap.has(key)) {
+                    combinedMap.set(key, {
+                        className: hw.className || "",
+                        lesson: lTitle,
+                        studentId: hw.studentId || "",
+                        studentName: hw.studentName || "",
+                        quizScore: null,
+                        quizTotal: 100,
+                        hwScore: null,
+                        teacherNote: ""
+                    });
+                }
+                const entry = combinedMap.get(key);
+                if (hw.score !== "" && hw.score !== null && hw.score !== undefined && !isNaN(Number(hw.score))) {
+                    entry.hwScore = Number(hw.score);
+                }
+                if (hw.teacherNote) entry.teacherNote = hw.teacherNote;
+            });
+
+            const sortedCombined = [...combinedMap.values()].sort((a, b) => {
+                const cmpClass = (a.className || '').localeCompare(b.className || '');
+                if (cmpClass !== 0) return cmpClass;
+                const cmpLesson = (a.lesson || '').localeCompare(b.lesson || '');
+                if (cmpLesson !== 0) return cmpLesson;
+                return (a.studentId || '').toString().localeCompare((b.studentId || '').toString(), undefined, { numeric: true });
+            });
+
+            const formattedCombined = sortedCombined.map((item, idx) => {
+                const qVal = item.quizScore !== null ? item.quizScore : 0;
+                const hVal = item.hwScore !== null ? item.hwScore : 0;
+                return {
+                    "ល.រ": idx + 1,
+                    "ថ្នាក់": item.className,
+                    "មេរៀន": item.lesson,
+                    "អត្តលេខសិស្ស": item.studentId,
+                    "ឈ្មោះសិស្ស": item.studentName,
+                    "ពិន្ទុតេស្ត (១០០សំណួរ)": item.quizScore !== null ? item.quizScore : "មិនទាន់ធ្វើតេស្ត",
+                    "ពិន្ទុកិច្ចការផ្ទះ/ស្រាវជ្រាវ": item.hwScore !== null ? item.hwScore : "មិនទាន់មានពិន្ទុ",
+                    "ពិន្ទុសរុបរួម": Number((qVal + hVal).toFixed(2)),
+                    "មតិគ្រូ": item.teacherNote
+                };
+            });
+
+            const ws = XLSX.utils.json_to_sheet(formattedCombined);
+            ws['!cols'] = [
+                { wch: 6 }, { wch: 10 }, { wch: 35 }, { wch: 14 }, { wch: 24 },
+                { wch: 22 }, { wch: 24 }, { wch: 15 }, { wch: 25 }
+            ];
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "ពិន្ទុរួម_តេស្តនិងកិច្ចការ");
+
+            const classPart = selectedClass === 'ALL' ? 'គ្រប់ថ្នាក់' : `ថ្នាក់_${sanitizeExcelFilenamePart(selectedClass)}`;
+            const lessonPart = selectedLesson === 'ALL' ? 'គ្រប់មេរៀន' : sanitizeExcelFilenamePart(selectedLesson).substring(0, 40);
+            XLSX.writeFile(wb, `ពិន្ទុរួម_តេស្តនិងកិច្ចការ_${classPart}_${lessonPart}.xlsx`);
+        }
 
         window.addEventListener('DOMContentLoaded', async () => {
             const saved = localStorage.getItem('ngspad_user');
