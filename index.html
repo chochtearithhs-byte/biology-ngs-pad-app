@@ -58,11 +58,10 @@
             padding: 2px 6px; border-radius: 999px; min-width: 20px; text-align: center;
         }
 
-    /* --- LOGIN SCREEN --- */
+        /* --- LOGIN SCREEN --- */
         .login-wrapper {
             margin-top: 34px;
             min-height: calc(100vh - 34px);
-    /* ដាក់រូបភាពពេញផ្ទៃខាងក្រោយពី Google Drive */
             background-color: #1e3a8a;
             background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), 
                       url('https://lh3.googleusercontent.com/d/1X1-k4jsX2F3CkNUUyPcUtgXowIdRC6Um=w1920');
@@ -150,10 +149,11 @@
         .side-btn.active { background: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8; }
         .side-btn.hw-btn { background: #dbeafe; color: #000000; border: 1px solid #1d4ed8; }
         .side-btn.hw-btn.active { background: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8; }
+
         /* MAIN CONTENT AREA */
         .main-content { flex: 1; padding: 24px; overflow-x: auto; }
 
-        /* --- HOME DASHBOARD STYLES (ផ្ទាំងទំព័រដើម) --- */
+        /* --- HOME DASHBOARD STYLES --- */
         .home-hero-card {
             position: relative; border-radius: 18px; overflow: hidden;
             box-shadow: 0 10px 25px rgba(0,0,0,0.12); margin-bottom: 22px;
@@ -202,7 +202,7 @@
             padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; width: 100%;
         }
 
-        /* --- COURSE CLASS FILTER CHIPS (ផ្ទាំងវគ្គសិក្សា) --- */
+        /* --- COURSE CLASS FILTER CHIPS --- */
         .course-class-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
             gap: 16px; margin-bottom: 22px;
@@ -243,6 +243,7 @@
             background: transparent; color: #000000; padding: 0; border-radius: 0;
             font-size: 0.85rem; font-weight: 700; margin-left: 8px;
         }
+
         /* HOMEWORK PROMPTS / QUESTIONS BOARD */
         .hw-prompt-section {
             background: #ffffff; border: 1px solid #1d4ed8; border-radius: 14px;
@@ -320,6 +321,12 @@
         .btn-excel:hover { background: #166534; color: #ffffff; }
         .btn-edit-lesson { background: #cbd5e1; color: #000000; }
 
+        .btn-fullscreen {
+            background: #1d4ed8; color: #ffffff; border: 1px solid #1e40af;
+            display: inline-flex; align-items: center; gap: 5px; transition: 0.2s;
+        }
+        .btn-fullscreen:hover { background: #1e40af; }
+
         .action-btn-group { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
         .media-btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
         .btn-media-view {
@@ -333,7 +340,60 @@
         .btn-media-text { background: #cbd5e1; color: #000000; border: 1px solid #1d4ed8; }
 
         .study-panel { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        #viewer-frame { width: 100%; height: 480px; border: none; border-radius: 12px; background: #0f172a; }
+        #viewer-frame { width: 100%; height: 520px; border: none; border-radius: 12px; background: #0f172a; }
+
+        /* --- FULL SCREEN MODE STYLES (សម្រាប់វីដេអូ ឯកសារមេរៀន និងតេស្ត) --- */
+        #lessonStudyView.is-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 9999 !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            padding: 12px 18px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            overflow-y: auto !important;
+            background: #ffffff !important;
+        }
+        #lessonStudyView.is-fullscreen #viewer-frame {
+            flex: 1 !important;
+            height: calc(100vh - 145px) !important;
+            min-height: 400px !important;
+        }
+        #lessonStudyView.is-fullscreen #quiz-section,
+        #lessonStudyView.is-fullscreen #single-student-score-section {
+            flex: 1 !important;
+            overflow-y: auto !important;
+            padding-right: 4px;
+        }
+        #lessonStudyView.is-fullscreen .menu-grid {
+            margin-top: 10px !important;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+            gap: 6px !important;
+        }
+        #lessonStudyView.is-fullscreen .btn-menu {
+            padding: 7px 6px !important;
+            font-size: 0.8rem !important;
+        }
+
+        .media-modal-box.is-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+            height: 100vh !important;
+            max-height: 100vh !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            padding: 14px 18px !important;
+        }
+        .media-modal-box.is-fullscreen .media-iframe-container {
+            flex: 1 !important;
+            height: calc(100vh - 80px) !important;
+        }
+
         .menu-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 10px; margin-top: 18px;
@@ -638,14 +698,17 @@
 
                     <div id="lessonListView"></div>
 
-                    <!-- ផ្ទាំងសិក្សាមេរៀនលម្អិត -->
+                    <!-- ផ្ទាំងសិក្សាមេរៀនលម្អិត (មានប៊ូតុង Full Screen ងាយស្រួលមើលវីដេអូ មេរៀន និងតេស្ត) -->
                     <div id="lessonStudyView" class="study-panel hidden">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                             <button class="btn-sm" style="background:#e2e8f0;" onclick="closeLessonStudy()">← ត្រឡប់ទៅបញ្ជីមេរៀន</button>
                             <h3 id="studyLessonTitle" style="margin:0; color:#000000;"></h3>
-                            <span id="step-info" style="font-weight:bold; color:#000000;">ជំហានទី ១</span>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span id="step-info" style="font-weight:bold; color:#000000;">ជំហានទី ១</span>
+                                <button type="button" id="btnToggleStudyFullscreen" class="btn-sm btn-fullscreen" onclick="toggleStudyFullscreen()">⛶ ពេញអេក្រង់ (Full Screen)</button>
+                            </div>
                         </div>
-                        <iframe id="viewer-frame" src=""></iframe>
+                        <iframe id="viewer-frame" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 
                         <!-- តេស្ត ១០០ សំណួរ រយៈពេល ៩០ នាទី -->
                         <div id="quiz-section" class="hidden">
@@ -1054,21 +1117,22 @@
         </div>
     </div>
 
-    <!-- MODAL ផ្ទាំង VIEW PDF / PLAY VIDEO ផ្ទាល់លើអេក្រង់ -->
+    <!-- MODAL ផ្ទាំង VIEW PDF / PLAY VIDEO ផ្ទាល់លើអេក្រង់ (មានប៊ូតុង Full Screen) -->
     <div class="modal-overlay" id="mediaViewerModal" onclick="if(event.target === this) closeMediaViewerModal()">
-        <div class="modal-box media-modal-box">
+        <div class="modal-box media-modal-box" id="mediaViewerModalBox">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
                 <div>
                     <h3 id="mediaModalTitle" style="margin:0; color:var(--primary); font-size:1.15rem;">មើលឯកសារ/វីដេអូ</h3>
                     <div id="mediaModalSubtitle" style="font-size:0.85rem; color:#64748b; margin-top:2px;"></div>
                 </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <a id="mediaExternalLink" href="#" target="_blank" class="btn-sm" style="background:#64748b; color:#000000; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">↗ បើកក្នុង Tab ថ្មី</a>
-                    <button type="button" class="btn-sm" style="background:#dc2626; color:#000000;" onclick="closeMediaViewerModal()">ចុចបិទ</button>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" id="btnToggleMediaModalFullscreen" class="btn-sm btn-fullscreen" onclick="toggleMediaModalFullscreen()">⛶ ពេញអេក្រង់ (Full Screen)</button>
+                    <a id="mediaExternalLink" href="#" target="_blank" class="btn-sm" style="background:#cbd5e1; color:#000000; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">↗ បើកក្នុង Tab ថ្មី</a>
+                    <button type="button" class="btn-sm" style="background:#dc2626; color:#ffffff;" onclick="closeMediaViewerModal()">ចុចបិទ</button>
                 </div>
             </div>
             <div class="media-iframe-container">
-                <iframe id="mediaModalIframe" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                <iframe id="mediaModalIframe" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
@@ -1153,6 +1217,99 @@
         const DEFAULT_LOGO_ID = "1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN";
         const DEFAULT_LOGO_URL = `https://lh3.googleusercontent.com/d/${DEFAULT_LOGO_ID}=w400`;
         const driveBase64MemoryCache = {};
+
+        // =========================================================================
+        // FULL SCREEN CONTROLS (សម្រាប់មើលវីដេអូ មើលមេរៀន និងធ្វើតេស្ត)
+        // =========================================================================
+        function toggleStudyFullscreen() {
+            const studyView = document.getElementById('lessonStudyView');
+            const btn = document.getElementById('btnToggleStudyFullscreen');
+            const isFs = studyView.classList.toggle('is-fullscreen');
+
+            if (isFs) {
+                btn.innerHTML = '✕ បិទពេញអេក្រង់ (Exit Full Screen)';
+                btn.style.background = '#dc2626';
+                btn.style.borderColor = '#b91c1c';
+                document.body.style.overflow = 'hidden';
+                if (studyView.requestFullscreen && !document.fullscreenElement) {
+                    studyView.requestFullscreen().catch(() => {});
+                }
+            } else {
+                btn.innerHTML = '⛶ ពេញអេក្រង់ (Full Screen)';
+                btn.style.background = '#1d4ed8';
+                btn.style.borderColor = '#1e40af';
+                document.body.style.overflow = '';
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+        }
+
+        function exitStudyFullscreenIfActive() {
+            const studyView = document.getElementById('lessonStudyView');
+            const btn = document.getElementById('btnToggleStudyFullscreen');
+            if (studyView && studyView.classList.contains('is-fullscreen')) {
+                studyView.classList.remove('is-fullscreen');
+                if (btn) {
+                    btn.innerHTML = '⛶ ពេញអេក្រង់ (Full Screen)';
+                    btn.style.background = '#1d4ed8';
+                    btn.style.borderColor = '#1e40af';
+                }
+                document.body.style.overflow = '';
+            }
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function toggleMediaModalFullscreen() {
+            const box = document.getElementById('mediaViewerModalBox');
+            const btn = document.getElementById('btnToggleMediaModalFullscreen');
+            const isFs = box.classList.toggle('is-fullscreen');
+
+            if (isFs) {
+                btn.innerHTML = '✕ បិទពេញអេក្រង់ (Exit Full Screen)';
+                btn.style.background = '#dc2626';
+                btn.style.borderColor = '#b91c1c';
+                if (box.requestFullscreen && !document.fullscreenElement) {
+                    box.requestFullscreen().catch(() => {});
+                }
+            } else {
+                btn.innerHTML = '⛶ ពេញអេក្រង់ (Full Screen)';
+                btn.style.background = '#1d4ed8';
+                btn.style.borderColor = '#1e40af';
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+        }
+
+        // សម្របតាមពេលអ្នកប្រើប្រាស់ចុច ESC ដើម្បីចាកចេញពី Native Fullscreen
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                const studyView = document.getElementById('lessonStudyView');
+                const studyBtn = document.getElementById('btnToggleStudyFullscreen');
+                if (studyView && studyView.classList.contains('is-fullscreen')) {
+                    studyView.classList.remove('is-fullscreen');
+                    if (studyBtn) {
+                        studyBtn.innerHTML = '⛶ ពេញអេក្រង់ (Full Screen)';
+                        studyBtn.style.background = '#1d4ed8';
+                        studyBtn.style.borderColor = '#1e40af';
+                    }
+                    document.body.style.overflow = '';
+                }
+                const mediaBox = document.getElementById('mediaViewerModalBox');
+                const mediaBtn = document.getElementById('btnToggleMediaModalFullscreen');
+                if (mediaBox && mediaBox.classList.contains('is-fullscreen')) {
+                    mediaBox.classList.remove('is-fullscreen');
+                    if (mediaBtn) {
+                        mediaBtn.innerHTML = '⛶ ពេញអេក្រង់ (Full Screen)';
+                        mediaBtn.style.background = '#1d4ed8';
+                        mediaBtn.style.borderColor = '#1e40af';
+                    }
+                }
+            }
+        });
 
         function extractDriveIdClient(rawUrl) {
             if (!rawUrl) return "";
@@ -1500,6 +1657,17 @@
             document.getElementById('mediaViewerModal').style.display = 'flex';
         }
         function closeMediaViewerModal() {
+            const box = document.getElementById('mediaViewerModalBox');
+            const btn = document.getElementById('btnToggleMediaModalFullscreen');
+            if (box) box.classList.remove('is-fullscreen');
+            if (btn) {
+                btn.innerHTML = '⛶ ពេញអេក្រង់ (Full Screen)';
+                btn.style.background = '#1d4ed8';
+                btn.style.borderColor = '#1e40af';
+            }
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
             document.getElementById('mediaModalIframe').src = '';
             document.getElementById('mediaViewerModal').style.display = 'none';
         }
@@ -1596,6 +1764,7 @@
             '១១': [{ title: "ជំពូកទី១ មេរៀនទី១ សមាសធាតុគីមីក្នុងកោសិកា", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/ZhU1FLlFLP8?si=tER5hASUGDt3FvC_", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/15pLpZ402jyWSO5zDHA9jpHQcyfHXC6SP/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1rHxQpyEtZ2BNfiHqZCkLwjluYqtuOzT2XJNVOcx4Dl0/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
             '១២': [{ title: "មេរៀនទី ១", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-biology-ngspad-g12-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g12-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }]
         };
+
         async function loadLessonsFromGoogleSheet(silent = false) {
             const statusEl = document.getElementById('lessonSyncStatus');
             if (statusEl && !silent) statusEl.innerText = "កំពុងស្វែរកមេរៀន...";
@@ -2192,6 +2361,7 @@
 
         function closeLessonStudy() {
             clearInterval(timerInterval);
+            exitStudyFullscreenIfActive();
             document.getElementById('lessonStudyView').classList.add('hidden');
             document.getElementById('lessonListView').classList.remove('hidden');
         }
@@ -2282,6 +2452,7 @@
 
         // --- TAB NAVIGATION ---
         function switchTab(tabName) {
+            exitStudyFullscreenIfActive();
             ['home', 'lessons', 'homework', 'scores', 'profile', 'statistics', 'notifications', 'admin'].forEach(t => {
                 const sec = document.getElementById('tab-' + t);
                 if (sec) sec.classList.add('hidden');
@@ -2578,7 +2749,6 @@
             renderHomeworkFiltered();
         }
 
-        // អនុគមន៍ជំនួយសម្រាប់ច្រោះទិន្នន័យកិច្ចការតាមថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
         function getFilteredHomeworkRows() {
             let rows = cachedHomeworkData;
             if (currentUser.role === 'student') {
@@ -2871,7 +3041,6 @@
             renderQuizScoresFiltered();
         }
 
-        // អនុគមន៍ជំនួយសម្រាប់ច្រោះលទ្ធផលពិន្ទុតេស្តតាមថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
         function getFilteredQuizScoreRows() {
             let rows = cachedQuizScoresData;
             if (currentUser.role === 'student') {
@@ -3102,7 +3271,6 @@
             XLSX.writeFile(wb, `ស្ថិតិសិស្ស_បានធ្វើនិងមិនបានធ្វើ.xlsx`);
         }
 
-        // ១. ទាញយកពិន្ទុកិច្ចការផ្ទះ/ស្រាវជ្រាវ តាមកម្រិតថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
         function exportHomeworkToExcel() {
             const filteredRows = getFilteredHomeworkRows();
             if (!filteredRows.length) {
@@ -3149,7 +3317,6 @@
             XLSX.writeFile(wb, `ពិន្ទុកិច្ចការ_${classPart}_${lessonPart}.xlsx`);
         }
 
-        // ២. ទាញយកលទ្ធផលពិន្ទុតេស្ត ១០០ សំណួរ តាមកម្រិតថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
         function exportQuizToExcel() {
             const filteredRows = getFilteredQuizScoreRows();
             if (!filteredRows.length) {
@@ -3192,7 +3359,6 @@
             XLSX.writeFile(wb, `លទ្ធផលពិន្ទុតេស្ត_${classPart}_${lessonPart}.xlsx`);
         }
 
-        // ៣. ទាញយកពិន្ទុរួម (ពិន្ទុតេស្ត + ពិន្ទុកិច្ចការ) តាមកម្រិតថ្នាក់ និងមេរៀនដែលបានជ្រើសរើស
         async function exportCombinedClassReport() {
             const selectedClass = document.getElementById('scoreClassFilter')?.value || 'ALL';
             const selectedLesson = document.getElementById('scoreLessonFilter')?.value || 'ALL';
