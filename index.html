@@ -759,13 +759,13 @@
                             <div class="filter-group">
                                 <label><strong>ជ្រើសរើសថ្នាក់៖</strong></label>
                                 <select id="hwClassFilter" onchange="onHwClassFilterChange(this.value)">
-                                    <option value="ALL">គ្រប់ថ្នាក់ទាំងអស់</option>
+                                    <option value="">— សូមជ្រើសរើសថ្នាក់ —</option>
                                 </select>
                             </div>
                             <div class="filter-group">
                                 <label><strong>ជ្រើសរើសមេរៀន៖</strong></label>
-                                <select id="hwLessonFilter" onchange="renderHomeworkFiltered()">
-                                    <option value="ALL">គ្រប់មេរៀនទាំងអស់</option>
+                                <select id="hwLessonFilter" onchange="onHwLessonFilterChange()">
+                                    <option value="">— សូមជ្រើសរើសមេរៀន —</option>
                                 </select>
                             </div>
                         </div>
@@ -775,7 +775,7 @@
                                 <h3 style="margin:0; font-size:1.05rem; color:#1e3a8a;">ប្រធានបទ / សំណួរកិច្ចការផ្ទះ និងការស្រាវជ្រាវពីគ្រូ</h3>
                                 <span style="font-size:0.8rem; color:#475569;">សិស្សអាចចុច «សរសេរចម្លើយឆ្លើយតប» លើសំណួរនីមួយៗ</span>
                             </div>
-                            <div id="hwPromptsContainer">កំពុងស្វែងរក...</div>
+                            <div id="hwPromptsContainer">សូមជ្រើសរើសថ្នាក់ និងមេរៀនជាមុនសិន ដើម្បីទាញយកទិន្នន័យ...</div>
                         </div>
 
                         <h3 style="margin:10px 0 6px; font-size:1.05rem; color:#000000;">តារាងចម្លើយ និងកិច្ចការដែលសិស្សបានរក្សាទុករួចរាល់</h3>
@@ -794,7 +794,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="homeworkTableBody">
-                                    <tr><td colspan="8" style="text-align:center;">កំពុងស្វែងរក...</td></tr>
+                                    <tr><td colspan="8" style="text-align:center;">សូមជ្រើសរើសថ្នាក់ និងមេរៀនជាមុនសិន ដើម្បីទាញយកទិន្នន័យ...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -2464,7 +2464,7 @@
             if (activeNav) activeNav.classList.add('active');
 
             if (tabName === 'home') loadHomeDashboardData();
-            if (tabName === 'homework') { loadHwPrompts(); loadHomeworkTable(); }
+            if (tabName === 'homework') { initHomeworkTab(); }
             if (tabName === 'scores') loadAllQuizScores();
             if (tabName === 'profile') populateProfileTab();
             if (tabName === 'statistics') loadStatisticsData();
@@ -2481,7 +2481,7 @@
 
             if (hwSel && [...hwSel.options].some(o => o.value === selectedVal)) {
                 hwSel.value = selectedVal;
-                updateLessonDropdownBySelectedClass('hwClassFilter', 'hwLessonFilter', cachedHomeworkData);
+                updateHwLessonDropdownByClass(selectedVal);
             }
             if (scoreSel && [...scoreSel.options].some(o => o.value === selectedVal)) {
                 scoreSel.value = selectedVal;
@@ -2498,7 +2498,9 @@
                 renderCourseClassesAndLessons(gradeOfClass);
             }
 
-            if (!document.getElementById('tab-homework').classList.contains('hidden')) { renderHwPromptsFiltered(); renderHomeworkFiltered(); }
+            if (!document.getElementById('tab-homework').classList.contains('hidden')) {
+                fetchHomeworkDataIfReady();
+            }
             if (!document.getElementById('tab-scores').classList.contains('hidden')) renderQuizScoresFiltered();
             if (!document.getElementById('tab-statistics').classList.contains('hidden')) renderStatisticsView();
         }
@@ -2561,13 +2563,110 @@
             updateLessonDropdownBySelectedClass(classSelectId, lessonSelectId, dataList, defaultAllLessonLabel);
         }
 
-        // --- HOMEWORK PROMPTS & SUBMISSIONS ---
-        async function loadHwPrompts() {
+        // --- HOMEWORK PROMPTS & SUBMISSIONS (ទាញទិន្នន័យលុះត្រាតែជ្រើសរើសថ្នាក់ និងមេរៀនរួច) ---
+        function initHomeworkTab() {
+            if (currentUser.role === 'student') {
+                loadHwPrompts();
+                loadHomeworkTable();
+                return;
+            }
+
+            const classSel = document.getElementById('hwClassFilter');
+            const lessonSel = document.getElementById('hwLessonFilter');
+            const prevClass = classSel.value;
+
+            classSel.innerHTML = `<option value="">— សូមជ្រើសរើសថ្នាក់ —</option>`;
+            if (currentUser.role === 'teacher') {
+                const assignedClasses = getAssignedClassesForUser(currentUser);
+                assignedClasses.forEach(c => {
+                    if (normalizeClass(c) !== 'ALL') {
+                        classSel.innerHTML += `<option value="${c}">ថ្នាក់ ${c}</option>`;
+                    }
+                });
+            } else {
+                const classSet = new Set();
+                allSystemUsersList
+                    .filter(u => u.role === 'student' && u.className)
+                    .forEach(u => classSet.add(u.className.trim()));
+                ['៧', '៨', '៩', '១០', '១១', '១២'].forEach(g => {
+                    ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].forEach(sec => classSet.add(`${g}${sec}`));
+                });
+                [...classSet].sort().forEach(c => classSel.innerHTML += `<option value="${c}">ថ្នាក់ ${c}</option>`);
+            }
+
+            if (prevClass && [...classSel.options].some(o => o.value === prevClass)) {
+                classSel.value = prevClass;
+                updateHwLessonDropdownByClass(prevClass);
+            } else {
+                lessonSel.innerHTML = `<option value="">— សូមជ្រើសរើសមេរៀន —</option>`;
+            }
+
+            fetchHomeworkDataIfReady();
+        }
+
+        function updateHwLessonDropdownByClass(selectedClass) {
+            const lessonSel = document.getElementById('hwLessonFilter');
+            const prevLesson = lessonSel.value;
+            lessonSel.innerHTML = `<option value="">— សូមជ្រើសរើសមេរៀន —</option>`;
+            if (!selectedClass) return;
+
+            const lessonSet = new Set();
+            const grade = extractGradeFromClassName(selectedClass);
+            if (grade && defaultLessonData[grade]) {
+                defaultLessonData[grade].forEach(l => lessonSet.add(l.title));
+            }
+            lessonSet.forEach(l => {
+                lessonSel.innerHTML += `<option value="${escapeAttr(l)}">${l}</option>`;
+            });
+
+            if (prevLesson && [...lessonSel.options].some(o => o.value === prevLesson)) {
+                lessonSel.value = prevLesson;
+            }
+        }
+
+        function onHwClassFilterChange(selectedVal) {
+            activeTeacherClass = selectedVal || 'ALL';
+            updateHwLessonDropdownByClass(selectedVal);
+            fetchHomeworkDataIfReady();
+        }
+
+        function onHwLessonFilterChange() {
+            fetchHomeworkDataIfReady();
+        }
+
+        function fetchHomeworkDataIfReady() {
+            const selectedClass = document.getElementById('hwClassFilter')?.value || '';
+            const selectedLesson = document.getElementById('hwLessonFilter')?.value || '';
+            const promptsContainer = document.getElementById('hwPromptsContainer');
+            const tbody = document.getElementById('homeworkTableBody');
+
+            if (!selectedClass || !selectedLesson) {
+                cachedHwPromptsData = [];
+                cachedHomeworkData = [];
+                promptsContainer.innerHTML = `<p style="color:#64748b; text-align:center; padding:14px; margin:0;">សូមជ្រើសរើស <strong>ថ្នាក់</strong> និង <strong>មេរៀន</strong> ជាមុនសិន ដើម្បីទាញយកទិន្នន័យ។</p>`;
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b; padding:16px;">សូមជ្រើសរើស <strong>ថ្នាក់</strong> និង <strong>មេរៀន</strong> ជាមុនសិន ដើម្បីទាញយកទិន្នន័យ។</td></tr>`;
+                return;
+            }
+
+            loadHwPrompts(selectedClass, selectedLesson);
+            loadHomeworkTable(selectedClass, selectedLesson);
+        }
+
+        async function loadHwPrompts(filterClass = '', filterLesson = '') {
             const container = document.getElementById('hwPromptsContainer');
+            if (currentUser.role !== 'student' && (!filterClass || !filterLesson)) {
+                filterClass = document.getElementById('hwClassFilter')?.value || '';
+                filterLesson = document.getElementById('hwLessonFilter')?.value || '';
+                if (!filterClass || !filterLesson) {
+                    container.innerHTML = `<p style="color:#64748b; text-align:center; padding:14px; margin:0;">សូមជ្រើសរើស <strong>ថ្នាក់</strong> និង <strong>មេរៀន</strong> ជាមុនសិន ដើម្បីទាញយកទិន្នន័យ។</p>`;
+                    return;
+                }
+            }
+
             container.innerHTML = "កំពុងស្វែងរកកិច្ចការផ្ទះ...";
             try {
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
-                const url = `${MAIN_APPS_SCRIPT_URL}?action=getHwPrompts&className=${encodeURIComponent(currentUser.className)}&gradeLevel=${encodeURIComponent(currentUser.gradeLevel)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&_t=${Date.now()}`;
+                const url = `${MAIN_APPS_SCRIPT_URL}?action=getHwPrompts&className=${encodeURIComponent(currentUser.className)}&gradeLevel=${encodeURIComponent(currentUser.gradeLevel)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&filterClass=${encodeURIComponent(filterClass)}&filterLesson=${encodeURIComponent(filterLesson)}&_t=${Date.now()}`;
                 const res = await fetch(url);
                 const json = await res.json();
                 cachedHwPromptsData = json.data || [];
@@ -2590,13 +2689,17 @@
             if (currentUser.role === 'student') {
                 list = list.filter(p => doesPromptMatchStudent(p, currentUser));
             } else {
-                const selectedClass = document.getElementById('hwClassFilter')?.value || 'ALL';
-                const selectedLesson = document.getElementById('hwLessonFilter')?.value || 'ALL';
-                if (selectedClass !== 'ALL') {
-                    const selNorm = normalizeClass(selectedClass);
-                    list = list.filter(p => (p.targetClasses || '').split(/[,;\/]+/).map(c => normalizeClass(c)).includes(selNorm));
+                const selectedClass = document.getElementById('hwClassFilter')?.value || '';
+                const selectedLesson = document.getElementById('hwLessonFilter')?.value || '';
+                if (!selectedClass || !selectedLesson) {
+                    container.innerHTML = `<p style="color:#64748b; text-align:center; padding:14px; margin:0;">សូមជ្រើសរើស <strong>ថ្នាក់</strong> និង <strong>មេរៀន</strong> ជាមុនសិន ដើម្បីទាញយកទិន្នន័យ។</p>`;
+                    return;
                 }
-                if (selectedLesson !== 'ALL') list = list.filter(p => p.lessonTitle === selectedLesson);
+                const selNorm = normalizeClass(selectedClass);
+                list = list.filter(p => {
+                    const targets = (p.targetClasses || '').split(/[,;\/]+/).map(c => normalizeClass(c));
+                    return (targets.includes('ALL') || targets.includes(selNorm)) && p.lessonTitle === selectedLesson;
+                });
             }
             if (!list.length) {
                 container.innerHTML = `<p style="color:#64748b; font-size:0.9rem; margin:0;">មិនទាន់មានប្រធានបទកិច្ចការផ្ទះនៅឡើយទេ។</p>`;
@@ -2709,7 +2812,7 @@
                 });
                 const result = await res.json();
                 alert(result.message);
-                if (result.status === 'success') { closeHwPromptModal(); loadHwPrompts(); }
+                if (result.status === 'success') { closeHwPromptModal(); fetchHomeworkDataIfReady(); }
             } catch (err) { alert("កំហុស៖ " + err.message); }
             finally { btn.disabled = false; btn.innerText = "ចុចរក្សាទុក"; }
         });
@@ -2722,31 +2825,29 @@
             });
             const result = await res.json();
             alert(result.message);
-            if (result.status === 'success') loadHwPrompts();
+            if (result.status === 'success') fetchHomeworkDataIfReady();
         }
 
-        async function loadHomeworkTable() {
+        async function loadHomeworkTable(filterClass = '', filterLesson = '') {
             const tbody = document.getElementById('homeworkTableBody');
+            if (currentUser.role !== 'student' && (!filterClass || !filterLesson)) {
+                filterClass = document.getElementById('hwClassFilter')?.value || '';
+                filterLesson = document.getElementById('hwLessonFilter')?.value || '';
+                if (!filterClass || !filterLesson) {
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b; padding:16px;">សូមជ្រើសរើស <strong>ថ្នាក់</strong> និង <strong>មេរៀន</strong> ជាមុនសិន ដើម្បីទាញយកទិន្នន័យ។</td></tr>`;
+                    return;
+                }
+            }
+
             tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">កំពុងស្វែងរក...</td></tr>`;
             try {
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
-                const url = `${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&_t=${Date.now()}`;
+                const url = `${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&filterClass=${encodeURIComponent(filterClass)}&filterLesson=${encodeURIComponent(filterLesson)}&_t=${Date.now()}`;
                 const res = await fetch(url);
                 const json = await res.json();
                 cachedHomeworkData = json.data || [];
-                if (currentUser.role === 'teacher' || currentUser.role === 'admin') {
-                    populateTeacherAdminFilters('hwClassFilter', 'hwLessonFilter', cachedHomeworkData);
-                }
-                renderHwPromptsFiltered();
                 renderHomeworkFiltered();
             } catch (err) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:red;">${err.message}</td></tr>`; }
-        }
-
-        function onHwClassFilterChange(selectedVal) {
-            activeTeacherClass = selectedVal;
-            updateLessonDropdownBySelectedClass('hwClassFilter', 'hwLessonFilter', cachedHomeworkData);
-            renderHwPromptsFiltered();
-            renderHomeworkFiltered();
         }
 
         function getFilteredHomeworkRows() {
@@ -2755,8 +2856,9 @@
                 rows = rows.filter(r => r.studentName.toString().trim().toLowerCase() === currentUser.username.trim().toLowerCase() && normalizeClass(r.className) === normalizeClass(currentUser.className));
             } else {
                 if (currentUser.role === 'teacher') rows = rows.filter(r => isClassAllowedForTeacher(r.className, currentUser));
-                const selectedClass = document.getElementById('hwClassFilter')?.value || 'ALL';
-                const selectedLesson = document.getElementById('hwLessonFilter')?.value || 'ALL';
+                const selectedClass = document.getElementById('hwClassFilter')?.value || '';
+                const selectedLesson = document.getElementById('hwLessonFilter')?.value || '';
+                if (!selectedClass || !selectedLesson) return [];
                 if (selectedClass !== 'ALL') rows = rows.filter(r => normalizeClass(r.className) === normalizeClass(selectedClass));
                 if (selectedLesson !== 'ALL') rows = rows.filter(r => r.lessonTitle === selectedLesson);
             }
@@ -2765,6 +2867,14 @@
 
         function renderHomeworkFiltered() {
             const tbody = document.getElementById('homeworkTableBody');
+            if (currentUser.role !== 'student') {
+                const selectedClass = document.getElementById('hwClassFilter')?.value || '';
+                const selectedLesson = document.getElementById('hwLessonFilter')?.value || '';
+                if (!selectedClass || !selectedLesson) {
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b; padding:16px;">សូមជ្រើសរើស <strong>ថ្នាក់</strong> និង <strong>មេរៀន</strong> ជាមុនសិន ដើម្បីទាញយកទិន្នន័យ។</td></tr>`;
+                    return;
+                }
+            }
             const rows = getFilteredHomeworkRows();
             if (!rows.length) {
                 tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">មិនទាន់មានកិច្ចការ ឬចម្លើយនោះទេ។</td></tr>`;
@@ -2904,10 +3014,11 @@
                 });
                 const result = await res.json();
                 alert(result.message);
-                if (result.status === 'success') { closeHwModal(); loadHomeworkTable(); }
+                if (result.status === 'success') { closeHwModal(); fetchHomeworkDataIfReady(); }
             } catch (err) {
                 closeHwModal();
-                await loadHomeworkTable();
+                if (currentUser.role === 'student') await loadHomeworkTable();
+                else fetchHomeworkDataIfReady();
                 alert("បានបញ្ជូនកិច្ចការ និងរក្សាទុកជោគជ័យ!");
             } finally {
                 btn.disabled = false; btn.innerText = "រក្សាទុក&បញ្ជូន";
@@ -2930,7 +3041,7 @@
                 body: JSON.stringify({ action: 'deleteHomeworkStaff', role: currentUser.role, recordId: hw.recordId, teacherUsername: currentUser.username, teacherPassword: currentUser._pass || "", allowedClasses: getAssignedClassesForUser(currentUser) })
             });
             const data = await res.json();
-            alert(data.message); if (data.status === 'success') loadHomeworkTable();
+            alert(data.message); if (data.status === 'success') fetchHomeworkDataIfReady();
         }
 
         function toBase64(file) {
@@ -3131,7 +3242,7 @@
                 const tParam = `_t=${Date.now()}`;
                 const [stuRes, hwRes, quizRes] = await Promise.all([
                     fetch(`${MAIN_APPS_SCRIPT_URL}?action=getStudentsByClasses&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&${tParam}`),
-                    fetch(`${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&${tParam}`),
+                    fetch(`${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&allowAll=true&${tParam}`),
                     fetch(`${MAIN_APPS_SCRIPT_URL}?action=getQuizScores&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&${tParam}`)
                 ]);
                 cachedClassStudentsData = (await stuRes.json()).data || [];
@@ -3366,7 +3477,7 @@
             if (!cachedHomeworkData || cachedHomeworkData.length === 0) {
                 try {
                     const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
-                    const url = `${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&_t=${Date.now()}`;
+                    const url = `${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&role=${currentUser.role}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&allowAll=true&_t=${Date.now()}`;
                     const res = await fetch(url);
                     const json = await res.json();
                     cachedHomeworkData = json.data || [];
