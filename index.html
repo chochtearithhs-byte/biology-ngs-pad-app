@@ -202,7 +202,7 @@
             padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; width: 100%;
         }
 
-        /* --- LIBRARY STYLES (កែប្រែថ្មីតាមរូបភាពគំរូ) --- */
+        /* --- LIBRARY STYLES --- */
         .lib-category-bar {
             display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0;
         }
@@ -1405,14 +1405,14 @@
     </div>
 
     <script>
-        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyihxNIjP9avrIb5knpoBfawYzosC01DV5Ft-lEttW1dfxKkpQf_sA4KrjWEEpR_zQn/exec";
+        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKIyW4TOcjhceJAzBuFY1ZUlRZqgWMwDYZsO0ShQFB7gjCt1mN90IE6GKnH7Tc26p9/exec";
         const ONESIGNAL_APP_ID = "084a07c7-c4fb-494f-8d1e-f2c2d371f003";
         const DEFAULT_LOGO_ID = "1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN";
         const DEFAULT_LOGO_URL = `https://lh3.googleusercontent.com/d/${DEFAULT_LOGO_ID}=w400`;
         const driveBase64MemoryCache = {};
 
         // =========================================================================
-        // MULTI-GMAIL / GRADE-LEVEL STORAGE CONFIG
+        // MULTI-GMAIL / GRADE-LEVEL STORAGE CONFIG (FIXED ROUTING)
         // =========================================================================
         const STORAGE_KEYS = [
             { key: '៧', label: 'ថ្នាក់ទី ៧' },
@@ -1426,7 +1426,9 @@
         let storageConfigMap = {};
 
         function getScriptUrlForKey(key) {
-            const entry = storageConfigMap[key];
+            if (!key) return MAIN_APPS_SCRIPT_URL;
+            const cleanKey = toKhmerDigits(key.toString().trim());
+            const entry = storageConfigMap[cleanKey] || storageConfigMap[key.toString().trim()] || storageConfigMap[normalizeClass(key)];
             if (entry && entry.scriptUrl && entry.scriptUrl.trim().startsWith('http')) {
                 return entry.scriptUrl.trim();
             }
@@ -1434,8 +1436,21 @@
         }
 
         function getScriptUrlForGrade(grade) {
-            const gKey = toKhmerDigits((grade || '').toString().trim());
+            if (!grade || grade === 'ALL') return MAIN_APPS_SCRIPT_URL;
+            const gKey = toKhmerDigits(grade.toString().trim());
             return getScriptUrlForKey(gKey);
+        }
+
+        function getCustomFolderIdForGrade(grade) {
+            if (!grade) return '';
+            const gKey = toKhmerDigits(grade.toString().trim());
+            const entry = storageConfigMap[gKey] || storageConfigMap[grade.toString().trim()] || storageConfigMap[normalizeClass(grade)];
+            return (entry && entry.driveFolderId) ? entry.driveFolderId.trim() : '';
+        }
+
+        function getTargetScriptUrlByClass(className, fallbackGrade) {
+            const g = extractGradeFromClassName(className) || fallbackGrade;
+            return getScriptUrlForGrade(g);
         }
 
         async function loadStorageConfig() {
@@ -1445,7 +1460,12 @@
                 if (json.status === 'success' && Array.isArray(json.data)) {
                     storageConfigMap = {};
                     json.data.forEach(item => {
-                        if (item.key) storageConfigMap[item.key] = item;
+                        if (item.key) {
+                            const k = item.key.toString().trim();
+                            storageConfigMap[k] = item;
+                            const kKh = toKhmerDigits(k);
+                            storageConfigMap[kKh] = item;
+                        }
                     });
                 }
             } catch (e) {}
@@ -1484,12 +1504,13 @@
                 alert(json.message || 'បានរក្សាទុក!');
                 if (json.status === 'success') {
                     storageConfigMap[key] = { key, gmailLabel, scriptUrl, driveFolderId };
+                    storageConfigMap[toKhmerDigits(key)] = { key, gmailLabel, scriptUrl, driveFolderId };
                 }
             } catch (err) { alert('កំហុស៖ ' + err.message); }
         }
 
         // =========================================================================
-        // RESEARCH LIBRARY (បណ្ណាល័យស្រាវជ្រាវ - បង្ហាញ Preview ដូចរូបភាពគំរូ)
+        // RESEARCH LIBRARY (បណ្ណាល័យស្រាវជ្រាវ)
         // =========================================================================
         const DEFAULT_LIB_CATEGORIES = [
             "សៀវភៅពុម្ភ",
@@ -1506,7 +1527,8 @@
             const container = document.getElementById('libItemsContainer');
             if (container) container.innerHTML = `<p style="color:#475569;">កំពុងទាញទិន្នន័យបណ្ណាល័យ...</p>`;
             try {
-                const res = await fetch(`${MAIN_APPS_SCRIPT_URL}?action=getLibraryData&_t=${Date.now()}`);
+                const targetUrl = getScriptUrlForKey('LIBRARY');
+                const res = await fetch(`${targetUrl}?action=getLibraryData&_t=${Date.now()}`);
                 const json = await res.json();
                 if (json.status === 'success') {
                     libCategories = (Array.isArray(json.categories) && json.categories.length > 0)
@@ -1673,7 +1695,8 @@
                     title: document.getElementById('libItemTitle').value.trim(),
                     author: document.getElementById('libItemAuthor').value.trim(),
                     description: document.getElementById('libItemDesc').value.trim(),
-                    url: document.getElementById('libItemUrl').value.trim()
+                    url: document.getElementById('libItemUrl').value.trim(),
+                    customFolderId: getCustomFolderIdForGrade('LIBRARY') || getCustomFolderIdForGrade(grade)
                 };
                 const fileInput = document.getElementById('libItemFile');
                 if (fileInput && fileInput.files.length > 0) {
@@ -1684,7 +1707,8 @@
                         ? await compressImageToBase64(file, 1000, 0.85)
                         : await toBase64(file);
                 }
-                const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+                const targetUrl = getScriptUrlForKey('LIBRARY');
+                const res = await fetch(targetUrl, {
                     method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
@@ -1701,7 +1725,8 @@
         async function deleteLibItem(itemId) {
             if (!currentUser || currentUser.role !== 'admin') return alert('មានតែ Admin ប៉ុណ្ណោះដែលអាចលុបបាន!');
             if (!confirm('តើអ្នកពិតជាចង់លុបឯកសារនេះចេញពីបណ្ណាល័យមែនទេ?')) return;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getScriptUrlForKey('LIBRARY');
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'deleteLibraryItem', role: currentUser.role, itemId })
             });
@@ -1732,7 +1757,8 @@
             if (!currentUser || currentUser.role !== 'admin') return;
             const name = document.getElementById('newLibCatName').value.trim();
             if (!name) return;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getScriptUrlForKey('LIBRARY');
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'addLibraryCategory', role: currentUser.role, categoryName: name })
             });
@@ -1749,7 +1775,8 @@
         async function deleteLibCategory(catName) {
             if (!currentUser || currentUser.role !== 'admin') return;
             if (!confirm(`តើអ្នកចង់លុបប្រភេទ «${catName}» មែនទេ?`)) return;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getScriptUrlForKey('LIBRARY');
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'deleteLibraryCategory', role: currentUser.role, categoryName: catName })
             });
@@ -2252,31 +2279,55 @@
             const statusEl = document.getElementById('lessonSyncStatus');
             if (statusEl && !silent) statusEl.innerText = "កំពុងស្វែរកមេរៀន...";
             try {
-                const res = await fetch(`${MAIN_APPS_SCRIPT_URL}?action=getLessons&_t=${Date.now()}`);
-                const json = await res.json();
-                if (json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
-                    const groupedByGrade = { '៧': [], '៨': [], '៩': [], '១០': [], '១១': [], '១២': [] };
-                    json.data.forEach(row => {
-                        if (!row[0] && !row[2]) return;
-                        const gradeKey = toKhmerDigits(row[0].toString().trim());
-                        const lessonIdx = row[1] !== "" && row[1] !== null ? Number(row[1]) : 999;
-                        if (!groupedByGrade[gradeKey]) groupedByGrade[gradeKey] = [];
-                        groupedByGrade[gradeKey].push({
-                            grade: gradeKey, lessonIndex: lessonIdx,
-                            title: (row[2] || "").toString(), lessonVideo: (row[3] || "").toString(),
-                            lessonVideo2: (row[4] || "").toString(), expVideo: (row[5] || "").toString(),
-                            pdfDoc: (row[6] || "").toString(), resDoc: (row[7] || "").toString(),
-                            exerciseVideo: (row[8] || "").toString(), resExercise: (row[9] || "").toString(),
-                            workUrl: (row[10] || "").toString(), quizScriptUrl: (row[11] || "").toString()
-                        });
-                    });
+                // ទាញមេរៀនពី MAIN_APPS_SCRIPT_URL និងពី Script URLs តាមកម្រិតថ្នាក់ផ្សេងៗដែលបានកំណត់ (ដូចជា ថ្នាក់ទី៩)
+                const urlsToFetch = new Set([MAIN_APPS_SCRIPT_URL]);
+                Object.keys(storageConfigMap).forEach(k => {
+                    const u = storageConfigMap[k]?.scriptUrl;
+                    if (u && u.trim().startsWith('http')) urlsToFetch.add(u.trim());
+                });
+
+                const groupedByGrade = { '៧': [], '៨': [], '៩': [], '១០': [], '១១': [], '១២': [] };
+                let totalCount = 0;
+
+                const fetchPromises = [...urlsToFetch].map(async (url) => {
+                    try {
+                        const res = await fetch(`${url}?action=getLessons&_t=${Date.now()}`);
+                        const json = await res.json();
+                        if (json.status === 'success' && Array.isArray(json.data)) {
+                            json.data.forEach(row => {
+                                if (!row[0] && !row[2]) return;
+                                const gradeKey = toKhmerDigits(row[0].toString().trim());
+                                const lessonIdx = row[1] !== "" && row[1] !== null ? Number(row[1]) : 999;
+                                if (!groupedByGrade[gradeKey]) groupedByGrade[gradeKey] = [];
+                                const titleStr = (row[2] || "").toString();
+                                // ការពារកុំឱ្យស្ទួនមេរៀន
+                                const exists = groupedByGrade[gradeKey].some(x => x.lessonIndex === lessonIdx && x.title === titleStr);
+                                if (!exists) {
+                                    groupedByGrade[gradeKey].push({
+                                        grade: gradeKey, lessonIndex: lessonIdx,
+                                        title: titleStr, lessonVideo: (row[3] || "").toString(),
+                                        lessonVideo2: (row[4] || "").toString(), expVideo: (row[5] || "").toString(),
+                                        pdfDoc: (row[6] || "").toString(), resDoc: (row[7] || "").toString(),
+                                        exerciseVideo: (row[8] || "").toString(), resExercise: (row[9] || "").toString(),
+                                        workUrl: (row[10] || "").toString(), quizScriptUrl: (row[11] || "").toString()
+                                    });
+                                    totalCount++;
+                                }
+                            });
+                        }
+                    } catch (err) {}
+                });
+
+                await Promise.all(fetchPromises);
+
+                if (totalCount > 0) {
                     Object.keys(groupedByGrade).forEach(g => {
                         if (groupedByGrade[g].length > 0) {
                             groupedByGrade[g].sort((a, b) => a.lessonIndex - b.lessonIndex);
                             defaultLessonData[g] = groupedByGrade[g];
                         }
                     });
-                    if (statusEl) statusEl.innerText = `ទាញស្វែងរកឃើញ (${json.data.length} មេរៀន)`;
+                    if (statusEl) statusEl.innerText = `ទាញស្វែងរកឃើញ (${totalCount} មេរៀន)`;
                     return true;
                 }
             } catch (err) {
@@ -2287,6 +2338,7 @@
 
         async function refreshLessonsFromSheet() {
             const currentGrade = document.getElementById('adminGradeSelect')?.value || getAssignedGradesForUser(currentUser)[0] || '១០';
+            await loadStorageConfig();
             await loadLessonsFromGoogleSheet(false);
             renderCourseClassesAndLessons(currentGrade);
         }
@@ -2474,9 +2526,10 @@
             const initialGrade = currentUser.role === 'admin' ? '១០' : (extractGradeFromClassName(activeTeacherClass) || assignedGrades[0] || '១០');
             if (document.getElementById('adminGradeSelect')) document.getElementById('adminGradeSelect').value = initialGrade;
 
+            // ** សំខាន់៖ ត្រូវទាញ storageConfig មុនគេ ដើម្បីឱ្យប្រព័ន្ធស្គាល់ Script URL ថ្នាក់ទី៩ ភ្លាមៗ **
+            await loadStorageConfig();
             await loadLessonsFromGoogleSheet(false);
             await loadHomeDashboardData();
-            await loadStorageConfig();
             renderCourseClassesAndLessons(initialGrade);
             if (!currentUser.photoId && currentUser._pass) syncLatestUserProfileFromServer();
 
@@ -2813,7 +2866,8 @@
             }
             alert(`សិស្ស៖ ${currentUser.username}\nពិន្ទុតេស្តរបស់អ្នកគឺ៖ ${score} / ${totalQuestions}`);
             const saveClass = (selectedCourseClass && selectedCourseClass !== 'ALL') ? selectedCourseClass : (getAssignedClassesForUser(currentUser)[0] || currentUser.className);
-            await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getTargetScriptUrlByClass(saveClass, currentLesson?.grade);
+            await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     action: 'saveQuizScore', className: saveClass, lessonTitle: currentLesson.title,
@@ -2828,7 +2882,8 @@
             const display = document.getElementById('singleScoreDisplay');
             display.innerHTML = "កំពុងស្វែងរកពិន្ទុរបស់អ្នក...";
             const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
-            const url = `${MAIN_APPS_SCRIPT_URL}?action=getQuizScores&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&role=${currentUser.role}&_t=${Date.now()}`;
+            const targetUrl = getTargetScriptUrlByClass(currentUser.className, currentUser.gradeLevel);
+            const url = `${targetUrl}?action=getQuizScores&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&role=${currentUser.role}&_t=${Date.now()}`;
             const res = await fetch(url);
             const data = await res.json();
             if (!data.data || data.data.length === 0) { display.innerHTML = "<p>មិនទាន់មានពិន្ទុតេស្តរបស់អ្នកនៅឡើយទេ។</p>"; return; }
@@ -3018,7 +3073,8 @@
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
                 const selClass = currentUser.role === 'student' ? currentUser.className : (document.getElementById('hwClassFilter')?.value || 'ALL');
                 const selLesson = currentUser.role === 'student' ? 'ALL' : (document.getElementById('hwLessonFilter')?.value || 'ALL');
-                const url = `${MAIN_APPS_SCRIPT_URL}?action=getHwPrompts&className=${encodeURIComponent(currentUser.className)}&gradeLevel=${encodeURIComponent(currentUser.gradeLevel)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selClass)}&selectedLesson=${encodeURIComponent(selLesson)}&role=${currentUser.role}&_t=${Date.now()}`;
+                const targetUrl = getTargetScriptUrlByClass(selClass, currentUser.gradeLevel);
+                const url = `${targetUrl}?action=getHwPrompts&className=${encodeURIComponent(currentUser.className)}&gradeLevel=${encodeURIComponent(currentUser.gradeLevel)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selClass)}&selectedLesson=${encodeURIComponent(selLesson)}&role=${currentUser.role}&_t=${Date.now()}`;
                 const res = await fetch(url);
                 const json = await res.json();
                 cachedHwPromptsData = json.data || [];
@@ -3061,7 +3117,7 @@
                 const refBtn = p.refLink ? `<button type="button" class="btn-media-view btn-media-pdf" onclick="openMediaViewerModal('${escapeAttr(p.refLink)}', 'ឯកសារជំនួយ', '${escapeAttr(p.createdBy || 'គ្រូ')}', '${escapeAttr(p.lessonTitle)}')">មើលឯកសារជំនួយ</button>` : '';
                 let actionArea = currentUser.role === 'student'
                     ? `<button type="button" class="btn-sm btn-study" onclick='openReplyToPromptModal(${pStr})'>ចុចសរសេរចម្លើយឆ្លើយតប & Upload</button>`
-                    : `<button type="button" class="btn-sm btn-edit-lesson" onclick='openEditHwPromptModal(${pStr})'>ចុចកែសំណួរ</button><button type="button" class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwPrompt('${p.promptId}')">លុបសំណួរ</button>`;
+                    : `<button type="button" class="btn-sm btn-edit-lesson" onclick='openEditHwPromptModal(${pStr})'>ចុចកែសំណួរ</button><button type="button" class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwPrompt('${p.promptId}', '${escapeAttr(p.gradeLevel)}')">លុបសំណួរ</button>`;
                 html += `<div class="hw-prompt-card">
                     <div class="hw-prompt-header">
                         <div>
@@ -3135,13 +3191,15 @@
             const btn = document.getElementById('btnSaveHwPrompt');
             btn.disabled = true; btn.innerText = "កំពុងរក្សាទុក...";
             try {
-                const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+                const gradeLevel = document.getElementById('hpGradeSelect').value;
+                const targetUrl = getScriptUrlForGrade(gradeLevel);
+                const res = await fetch(targetUrl, {
                     method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
                         action: 'saveHwPrompt', promptId: document.getElementById('hpPromptId').value,
                         role: currentUser.role, teacherUsername: currentUser.username, teacherPassword: currentUser._pass || "",
                         allowedClasses: getAssignedClassesForUser(currentUser),
-                        taskType: document.getElementById('hpTaskType').value, gradeLevel: document.getElementById('hpGradeSelect').value,
+                        taskType: document.getElementById('hpTaskType').value, gradeLevel: gradeLevel,
                         targetClasses: allTargetClasses.join(', '), lessonTitle: document.getElementById('hpLessonSelect').value,
                         title: document.getElementById('hpTitle').value.trim(), questionText: document.getElementById('hpQuestionText').value.trim(),
                         dueDate: document.getElementById('hpDueDate').value, refLink: document.getElementById('hpRefLink').value.trim()
@@ -3154,9 +3212,10 @@
             finally { btn.disabled = false; btn.innerText = "ចុចរក្សាទុក"; }
         });
 
-        async function deleteHwPrompt(promptId) {
+        async function deleteHwPrompt(promptId, gradeLevel) {
             if (!confirm("តើអ្នកពិតជាចង់លុបប្រធានបទ/សំណួរកិច្ចការផ្ទះនេះមែនទេ?")) return;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getScriptUrlForGrade(gradeLevel);
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'deleteHwPrompt', promptId, role: currentUser.role, teacherUsername: currentUser.username, teacherPassword: currentUser._pass || "" })
             });
@@ -3172,7 +3231,8 @@
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
                 const selClass = currentUser.role === 'student' ? currentUser.className : (document.getElementById('hwClassFilter')?.value || 'ALL');
                 const selLesson = currentUser.role === 'student' ? 'ALL' : (document.getElementById('hwLessonFilter')?.value || 'ALL');
-                const url = `${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selClass)}&selectedLesson=${encodeURIComponent(selLesson)}&role=${currentUser.role}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&_t=${Date.now()}`;
+                const targetUrl = getTargetScriptUrlByClass(selClass, currentUser.gradeLevel);
+                const url = `${targetUrl}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selClass)}&selectedLesson=${encodeURIComponent(selLesson)}&role=${currentUser.role}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&_t=${Date.now()}`;
                 const res = await fetch(url);
                 const json = await res.json();
                 cachedHomeworkData = json.data || [];
@@ -3203,7 +3263,7 @@
                 const isOwner = (currentUser.role === 'student' && hw.studentName.toString().trim().toLowerCase() === currentUser.username.trim().toLowerCase());
                 const hwStr = escapeAttr(JSON.stringify(hw));
                 let actionBtns = isOwner
-                    ? `<div class="action-btn-group"><button class="btn-sm btn-edit-lesson" onclick='openEditHwStudent(${hwStr})'>ចុចកែសម្រួល</button><button class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwStudent('${hw.recordId}')">ចុចលុបចេញ</button></div>`
+                    ? `<div class="action-btn-group"><button class="btn-sm btn-edit-lesson" onclick='openEditHwStudent(${hwStr})'>ចុចកែសម្រួល</button><button class="btn-sm" style="background:var(--danger); color:white;" onclick="deleteHwStudent('${hw.recordId}', '${escapeAttr(hw.className)}')">ចុចលុបចេញ</button></div>`
                     : `<div class="action-btn-group"><button class="btn-sm btn-study" onclick='openGradeHwTeacher(${hwStr})'>ចុចដាក់ពិន្ទុ/កែ</button><button class="btn-sm" style="background:var(--danger); color:white;" onclick='deleteHwTeacherOrAdmin(${hwStr})'>ចុចលុបចេញ</button></div>`;
                 let mediaButtons = '<div class="media-btn-group">';
                 if (hw.answerText) {
@@ -3283,13 +3343,15 @@
             btn.disabled = true; btn.innerText = "កំពុងរក្សាទុក...";
             try {
                 const submitClass = (selectedCourseClass && selectedCourseClass !== 'ALL') ? selectedCourseClass : (getAssignedClassesForUser(currentUser)[0] || currentUser.className);
+                const submitGrade = extractGradeFromClassName(submitClass);
                 let payload = {
                     recordId, promptId: document.getElementById('hwPromptIdRef').value, role: currentUser.role,
                     className: submitClass, lessonTitle: document.getElementById('hwLessonSelect').value,
                     studentId: currentUser.studentId, studentName: currentUser.username,
                     answerText: document.getElementById('hwAnswerText').value.trim(),
                     videoLink: document.getElementById('hwVideoLink').value.trim(),
-                    pdfLink: document.getElementById('hwPdfLink').value.trim()
+                    pdfLink: document.getElementById('hwPdfLink').value.trim(),
+                    customFolderId: getCustomFolderIdForGrade(submitGrade)
                 };
                 const fileInput = document.getElementById('hwFileUpload');
                 if (fileInput && fileInput.files.length > 0) {
@@ -3305,7 +3367,7 @@
                     payload.score = document.getElementById('hwScoreInput').value;
                     payload.teacherNote = document.getElementById('hwTeacherNoteInput').value.trim();
                 }
-                const targetUrl = getScriptUrlForGrade(extractGradeFromClassName(submitClass));
+                const targetUrl = getScriptUrlForGrade(submitGrade);
                 const res = await fetch(targetUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
                 const result = await res.json();
                 alert(result.message);
@@ -3315,9 +3377,10 @@
             } finally { btn.disabled = false; btn.innerText = "រក្សាទុក&បញ្ជូន"; }
         });
 
-        async function deleteHwStudent(recordId) {
+        async function deleteHwStudent(recordId, className) {
             if (!confirm("តើអ្នកពិតជាចង់លុបកិច្ចការនេះមែនទេ?")) return;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getTargetScriptUrlByClass(className, currentUser.gradeLevel);
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'deleteHomework', role: 'student', recordId, studentName: currentUser.username, studentId: currentUser.studentId })
             });
@@ -3326,7 +3389,8 @@
 
         async function deleteHwTeacherOrAdmin(hw) {
             if (!confirm(`តើអ្នកពិតជាចង់លុបកិច្ចការរបស់ ${hw.studentName} មែនទេ?`)) return;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getTargetScriptUrlByClass(hw.className, currentUser.gradeLevel);
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: 'deleteHomeworkStaff', role: currentUser.role, recordId: hw.recordId, teacherUsername: currentUser.username, teacherPassword: currentUser._pass || "", allowedClasses: getAssignedClassesForUser(currentUser) })
             });
@@ -3366,7 +3430,8 @@
         document.getElementById('editLessonForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const grade = document.getElementById('elGrade').value;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getScriptUrlForGrade(grade);
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     action: 'saveLesson', grade, lessonIndex: document.getElementById('elIndex').value,
@@ -3433,7 +3498,8 @@
             const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
             const selClass = currentUser.role === 'student' ? currentUser.className : (document.getElementById('scoreClassFilter')?.value || 'ALL');
             const selLesson = currentUser.role === 'student' ? 'ALL' : (document.getElementById('scoreLessonFilter')?.value || 'ALL');
-            const url = `${MAIN_APPS_SCRIPT_URL}?action=getQuizScores&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selClass)}&selectedLesson=${encodeURIComponent(selLesson)}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&role=${currentUser.role}&_t=${Date.now()}`;
+            const targetUrl = getTargetScriptUrlByClass(selClass, currentUser.gradeLevel);
+            const url = `${targetUrl}?action=getQuizScores&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selClass)}&selectedLesson=${encodeURIComponent(selLesson)}&studentName=${encodeURIComponent(currentUser.username)}&studentId=${encodeURIComponent(currentUser.studentId)}&role=${currentUser.role}&_t=${Date.now()}`;
             const res = await fetch(url);
             cachedQuizScoresData = (await res.json()).data || [];
             renderQuizScoresFiltered();
@@ -3486,14 +3552,16 @@
 
         document.getElementById('editQuizScoreForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const cls = document.getElementById('eqClassName').value.trim();
+            const targetUrl = getTargetScriptUrlByClass(cls, currentUser.gradeLevel);
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     action: 'editQuizScore', role: currentUser.role, teacherUsername: currentUser.username, teacherPassword: currentUser._pass || "",
                     allowedClasses: getAssignedClassesForUser(currentUser), rowIndex: document.getElementById('eqRowIndex').value,
                     origClassName: document.getElementById('eqOrigClassName').value, origStudentName: document.getElementById('eqOrigStudentName').value,
                     origLesson: document.getElementById('eqOrigLesson').value, origScore: document.getElementById('eqOrigScore').value,
-                    className: document.getElementById('eqClassName').value.trim(), studentId: document.getElementById('eqStudentId').value.trim(),
+                    className: cls, studentId: document.getElementById('eqStudentId').value.trim(),
                     studentName: document.getElementById('eqStudentName').value.trim(), lesson: document.getElementById('eqLesson').value.trim(),
                     score: document.getElementById('eqScore').value, total: document.getElementById('eqTotal').value
                 })
@@ -3503,7 +3571,8 @@
 
         async function deleteQuizScoreRow(row) {
             if (!confirm(`តើអ្នកពិតជាចង់លុបលទ្ធផលពិន្ទុតេស្តរបស់ ${row.studentName} មែនទេ?`)) return;
-            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+            const targetUrl = getTargetScriptUrlByClass(row.className, currentUser.gradeLevel);
+            const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     action: 'deleteQuizScore', role: currentUser.role, teacherUsername: currentUser.username, teacherPassword: currentUser._pass || "",
@@ -3539,7 +3608,7 @@
             const selectedClass = document.getElementById('statClassFilter').value;
             const selectedLesson = document.getElementById('statLessonFilter').value;
 
-            container.innerHTML = "<p style='text-align:center; padding:20px;'>កំពុងស្វែងរកឈ្មោះសិស្ស និងទិន្នន័យ...</p>";
+            container.innerHTML = "<p style='text-align:center; padding:20px;'>កំពុងស្វែងរកទិន្នន័យ...</p>";
             summaryBox.innerHTML = "";
             try {
                 const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
@@ -3547,9 +3616,10 @@
                 const filterParams = `selectedClass=${encodeURIComponent(selectedClass)}&selectedLesson=${encodeURIComponent(selectedLesson)}`;
 
                 const activityAction = statType === 'HOMEWORK' ? 'getHomework' : 'getQuizScores';
+                const targetUrl = getTargetScriptUrlByClass(selectedClass, currentUser.gradeLevel);
                 const [stuRes, actRes] = await Promise.all([
                     fetch(`${MAIN_APPS_SCRIPT_URL}?action=getStudentsByClasses&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selectedClass)}&role=${currentUser.role}&${tParam}`),
-                    fetch(`${MAIN_APPS_SCRIPT_URL}?action=${activityAction}&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&${filterParams}&role=${currentUser.role}&${tParam}`)
+                    fetch(`${targetUrl}?action=${activityAction}&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&${filterParams}&role=${currentUser.role}&${tParam}`)
                 ]);
 
                 cachedClassStudentsData = (await stuRes.json()).data || [];
@@ -3728,7 +3798,8 @@
             if (!cachedHomeworkData || cachedHomeworkData.length === 0) {
                 try {
                     const allowedClassesParam = getAssignedClassesForUser(currentUser).join(',');
-                    const url = `${MAIN_APPS_SCRIPT_URL}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selectedClass)}&selectedLesson=${encodeURIComponent(selectedLesson)}&role=${currentUser.role}&_t=${Date.now()}`;
+                    const targetUrl = getTargetScriptUrlByClass(selectedClass, currentUser.gradeLevel);
+                    const url = `${targetUrl}?action=getHomework&className=${encodeURIComponent(currentUser.className)}&allowedClasses=${encodeURIComponent(allowedClassesParam)}&selectedClass=${encodeURIComponent(selectedClass)}&selectedLesson=${encodeURIComponent(selectedLesson)}&role=${currentUser.role}&_t=${Date.now()}`;
                     cachedHomeworkData = (await (await fetch(url)).json()).data || [];
                 } catch (e) {}
             }
