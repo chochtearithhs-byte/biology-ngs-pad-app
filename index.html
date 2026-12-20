@@ -202,6 +202,68 @@
             padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; width: 100%;
         }
 
+        /* --- LIBRARY STYLES (កែប្រែថ្មីតាមរូបភាពគំរូ) --- */
+        .lib-category-bar {
+            display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0;
+        }
+        .lib-cat-chip {
+            padding: 8px 14px; border-radius: 20px; border: 1px solid #bfdbfe;
+            background: #eff6ff; color: #000000; font-weight: 600; font-size: 0.88rem;
+            cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .lib-cat-chip:hover { background: #dbeafe; }
+        .lib-cat-chip.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+        .lib-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px; margin-top: 16px;
+        }
+        .lib-card {
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;
+            overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05); transition: 0.2s;
+        }
+        .lib-card:hover { transform: translateY(-3px); border-color: #1d4ed8; box-shadow: 0 10px 20px rgba(29,78,216,0.14); }
+        .lib-card-preview {
+            position: relative; width: 100%; height: 210px; background: #0f172a;
+            overflow: hidden; border-bottom: 1px solid #e2e8f0;
+        }
+        .lib-card-preview iframe {
+            width: 100%; height: 100%; border: none; background: #0f172a; display: block;
+        }
+        .lib-card-preview-empty {
+            width: 100%; height: 100%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; color: #94a3b8;
+            font-size: 0.85rem; gap: 6px; background: #1e293b;
+        }
+        .lib-card-open-corner {
+            position: absolute; top: 8px; right: 8px; z-index: 5;
+            background: rgba(15, 23, 42, 0.78); color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.35); border-radius: 6px;
+            width: 30px; height: 30px; display: inline-flex; align-items: center;
+            justify-content: center; cursor: pointer; font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .lib-card-open-corner:hover { background: #1d4ed8; border-color: #1d4ed8; }
+        .lib-card-meta-row {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 6px; margin-bottom: 4px;
+        }
+        .lib-card-badge {
+            background: #22c55e; color: #ffffff; padding: 3px 10px;
+            border-radius: 6px; font-size: 0.76rem; font-weight: 700;
+            display: inline-block;
+        }
+        .lib-card-grade {
+            font-size: 0.78rem; font-weight: 700; color: #1e3a8a;
+        }
+        .lib-card-body { padding: 14px 14px 10px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .lib-card-title { font-weight: 700; font-size: 1rem; color: #0f172a; margin: 0; line-height: 1.4; }
+        .lib-card-desc { font-size: 0.84rem; color: #475569; margin: 0; line-height: 1.5; }
+        .lib-card-footer {
+            padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+        }
+
         /* --- COURSE CLASS FILTER CHIPS --- */
         .course-class-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -481,7 +543,7 @@
             background: #f8fafc; padding: 12px 16px; border-radius: 10px; margin-top: 12px; border: 1px solid #cbd5e1;
         }
         .filter-group { display: flex; align-items: center; gap: 8px; }
-        .filter-group select { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-weight: 600; }
+        .filter-group select, .filter-group input { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-weight: 600; }
 
         @media (max-width: 768px) {
             .workspace { flex-direction: column; }
@@ -564,6 +626,9 @@
                 <button class="side-btn" id="nav-lessons" onclick="switchTab('lessons')">
                     <span>វគ្គសិក្សា/មេរៀន(ថ្នាក់ទី<span id="sideGradeLabel"></span>)</span>
                 </button>
+                <button class="side-btn" id="nav-library" onclick="switchTab('library')">
+                    <span>បណ្ណាល័យស្រាវជ្រាវ</span>
+                </button>
                 <button class="side-btn hw-btn" id="nav-homework" onclick="switchTab('homework')">
                     <span>កិច្ចការផ្ទះ/ស្រាវជ្រាវ</span>
                 </button>
@@ -585,6 +650,9 @@
                     <div class="sidebar-title">ការគ្រប់គ្រង ADMIN</div>
                     <button class="side-btn" id="nav-admin" onclick="switchTab('admin')">
                         <span>កំណត់សិទ្ធិគ្រូ និងសិស្ស</span>
+                    </button>
+                    <button class="side-btn" id="nav-storage" onclick="switchTab('storage')">
+                        <span>កំណត់ Gmail/Script តាមថ្នាក់</span>
                     </button>
                 </div>
 
@@ -731,6 +799,48 @@
                             <button class="btn-menu" id="m6" onclick="loadStep(6)">លំហាត់ស្រាវជ្រាវ</button>
                             <button class="btn-menu btn-quiz" id="m7" onclick="loadStep(7)">តេស្ត 100 សំណួរ (90នាទី)</button>
                             <button class="btn-menu btn-score" id="m8" onclick="loadStep(8)">ពិនិត្យពិន្ទុតេស្ត</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ផ្នែកទី ១.៥៖ បណ្ណាល័យស្រាវជ្រាវ (RESEARCH LIBRARY) -->
+                <section id="tab-library" class="hidden">
+                    <div class="study-panel">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <h2 style="margin:0; color:#000000;">បណ្ណាល័យស្រាវជ្រាវ</h2>
+                                <span style="font-size:0.85rem; color:#475569;">សៀវភៅពុម្ភ សៀវភៅកិច្ចការ សៀវភៅលំហាត់ស្រាវជ្រាវ សៀវភៅពិសោធន៍ វីដេអូ និងឯកសារផ្សេងៗ</span>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <button type="button" class="btn-sm hidden" id="btnManageLibCategories" style="background:#eab308; color:#0f172a;" onclick="openLibCategoryModal()">+ គ្រប់គ្រងប្រភេទសៀវភៅ</button>
+                                <button type="button" class="btn-sm btn-study hidden" id="btnAddLibItem" onclick="openAddLibItemModal()">+ បញ្ចូលសៀវភៅ / វីដេអូ</button>
+                                <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="loadLibraryData()">ធ្វើបច្ចុប្បន្នភាព</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-bar">
+                            <div class="filter-group">
+                                <label><strong>កម្រិតថ្នាក់៖</strong></label>
+                                <select id="libGradeFilter" onchange="renderLibraryItems()">
+                                    <option value="ALL">គ្រប់កម្រិតថ្នាក់</option>
+                                    <option value="៧">ថ្នាក់ទី ៧</option>
+                                    <option value="៨">ថ្នាក់ទី ៨</option>
+                                    <option value="៩">ថ្នាក់ទី ៩</option>
+                                    <option value="១០">ថ្នាក់ទី ១០</option>
+                                    <option value="១១">ថ្នាក់ទី ១១</option>
+                                    <option value="១២">ថ្នាក់ទី ១២</option>
+                                    <option value="ទូទៅ">ទូទៅ</option>
+                                </select>
+                            </div>
+                            <div class="filter-group" style="flex:1; min-width:200px;">
+                                <label><strong>ស្វែងរក៖</strong></label>
+                                <input type="text" id="libSearchInput" placeholder="វាយឈ្មោះសៀវភៅ ឬវីដេអូ..." oninput="renderLibraryItems()" style="width:100%;">
+                            </div>
+                        </div>
+
+                        <div class="lib-category-bar" id="libCategoryChips"></div>
+                        <div id="libItemsContainer" class="lib-grid">
+                            <p style="color:#475569;">កំពុងទាញទិន្នន័យបណ្ណាល័យ...</p>
                         </div>
                     </div>
                 </section>
@@ -959,7 +1069,105 @@
                         <div id="adminUsersList" style="margin-top:15px;"></div>
                     </div>
                 </section>
+
+                <!-- ផ្នែកទី ៧៖ គ្រប់គ្រង Gmail / Google Apps Script តាមកម្រិតថ្នាក់ (ADMIN) -->
+                <section id="tab-storage" class="hidden">
+                    <div class="study-panel">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <h2 style="margin:0; color:#000000;">☁️ គ្រប់គ្រង Gmail / Google Apps Script តាមកម្រិតថ្នាក់</h2>
+                                <span style="font-size:0.85rem; color:#475569;">ដោយសារ Google Drive អាចពេញ សូមកំណត់ Web App URL នៃគណនី Gmail ផ្សេងៗគ្នាសម្រាប់ថ្នាក់នីមួយៗ និងបណ្ណាល័យស្រាវជ្រាវ</span>
+                            </div>
+                            <button type="button" class="btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="loadStorageConfig()">ធ្វើបច្ចុប្បន្នភាព</button>
+                        </div>
+
+                        <div style="overflow-x:auto; margin-top:12px;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>កម្រិតថ្នាក់ / ផ្នែក</th>
+                                        <th>ឈ្មោះគណនី Gmail (សម្គាល់)</th>
+                                        <th>Google Apps Script Web App URL</th>
+                                        <th>Drive Folder ID</th>
+                                        <th>សកម្មភាព</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="storageConfigTableBody"></tbody>
+                            </table>
+                        </div>
+                        <p style="font-size:0.82rem; color:#475569; margin-top:12px;">
+                            * <strong>ចំណាំ៖</strong> ប្រសិនបើប្រអប់ URL ទទេ ប្រព័ន្ធនឹងប្រើប្រាស់ <code>MAIN_APPS_SCRIPT_URL</code> ដើមដោយស្វ័យប្រវត្តិ។
+                        </p>
+                    </div>
+                </section>
             </main>
+        </div>
+    </div>
+
+    <!-- MODAL បញ្ចូល/កែប្រែ សៀវភៅ ឬវីដេអូ ក្នុងបណ្ណាល័យស្រាវជ្រាវ -->
+    <div class="modal-overlay" id="libraryItemModal" onclick="if(event.target === this) closeLibItemModal()">
+        <div class="modal-box">
+            <h3 id="libItemModalTitle" style="margin-top:0; color:var(--primary);">បញ្ចូលសៀវភៅ / វីដេអូថ្មី</h3>
+            <form id="libraryItemForm">
+                <input type="hidden" id="libItemId">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                    <div class="form-group">
+                        <label>ប្រភេទសៀវភៅ / ឯកសារ</label>
+                        <select id="libItemCategory" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>កម្រិតថ្នាក់</label>
+                        <select id="libItemGrade" required>
+                            <option value="៧">ថ្នាក់ទី ៧</option>
+                            <option value="៨">ថ្នាក់ទី ៨</option>
+                            <option value="៩">ថ្នាក់ទី ៩</option>
+                            <option value="១០">ថ្នាក់ទី ១០</option>
+                            <option value="១១">ថ្នាក់ទី ១១</option>
+                            <option value="១២">ថ្នាក់ទី ១២</option>
+                            <option value="ទូទៅ">ទូទៅ</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ចំណងជើងសៀវភៅ / វីដេអូ</label>
+                    <input type="text" id="libItemTitle" placeholder="ឧ. សៀវភៅពុម្ភជីវវិទ្យា ថ្នាក់ទី១២" required>
+                </div>
+                <div class="form-group">
+                    <label>អ្នកនិពន្ធ / ប្រភព (ស្រេចចិត្ត)</label>
+                    <input type="text" id="libItemAuthor" placeholder="ឧ. ក្រសួងអប់រំ យុវជន និងកីឡា">
+                </div>
+                <div class="form-group">
+                    <label>សេចក្តីពិពណ៌នាខ្លី</label>
+                    <textarea id="libItemDesc" rows="3" placeholder="ព័ត៌មានបន្ថែមអំពីឯកសារ..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Link ឯកសារ PDF / YouTube / Google Drive</label>
+                    <input type="url" id="libItemUrl" placeholder="https://...">
+                </div>
+                <div class="form-group" id="libItemFileGroup">
+                    <label>ឬ Upload ឯកសារផ្ទាល់ (PDF/រូបភាព ទៅ Google Drive តាមកម្រិតថ្នាក់)</label>
+                    <input type="file" id="libItemFile" accept=".pdf,.doc,.docx,.ppt,.pptx,image/*">
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
+                    <button type="button" class="btn-sm" style="background:#dc2626; color:#ffffff;" onclick="closeLibItemModal()">បោះបង់</button>
+                    <button type="submit" class="btn-sm btn-study" id="btnSaveLibItem">រក្សាទុក</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL គ្រប់គ្រងប្រភេទសៀវភៅ (ADMIN ONLY) -->
+    <div class="modal-overlay" id="libraryCategoryModal" onclick="if(event.target === this) document.getElementById('libraryCategoryModal').style.display='none'">
+        <div class="modal-box" style="max-width:520px;">
+            <h3 style="margin-top:0; color:var(--primary);">គ្រប់គ្រងប្រភេទសៀវភៅ (Admin)</h3>
+            <form id="libraryCategoryForm" style="display:flex; gap:8px; margin-bottom:14px;">
+                <input type="text" id="newLibCatName" placeholder="ឈ្មោះប្រភេទថ្មី (ឧ. វិញ្ញាសាបាក់ឌុប)" required style="flex:1; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px;">
+                <button type="submit" class="btn-sm btn-study" id="btnAddLibCat">+ បន្ថែម</button>
+            </form>
+            <div id="libCategoryListManage"></div>
+            <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+                <button type="button" class="btn-sm" style="background:#cbd5e1;" onclick="document.getElementById('libraryCategoryModal').style.display='none'">បិទ</button>
+            </div>
         </div>
     </div>
 
@@ -1197,11 +1405,364 @@
     </div>
 
     <script>
-        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDRl1VHkx4tSGpDYP3bPI318gvaDMbd9AqMhi7djNHqwFS6GKQoHTXWJ2P_stvWT0b/exec";
+        const MAIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyihxNIjP9avrIb5knpoBfawYzosC01DV5Ft-lEttW1dfxKkpQf_sA4KrjWEEpR_zQn/exec";
         const ONESIGNAL_APP_ID = "084a07c7-c4fb-494f-8d1e-f2c2d371f003";
         const DEFAULT_LOGO_ID = "1mGVFFMVNkaM7cyndEQctonpTa6gOvFaN";
         const DEFAULT_LOGO_URL = `https://lh3.googleusercontent.com/d/${DEFAULT_LOGO_ID}=w400`;
         const driveBase64MemoryCache = {};
+
+        // =========================================================================
+        // MULTI-GMAIL / GRADE-LEVEL STORAGE CONFIG
+        // =========================================================================
+        const STORAGE_KEYS = [
+            { key: '៧', label: 'ថ្នាក់ទី ៧' },
+            { key: '៨', label: 'ថ្នាក់ទី ៨' },
+            { key: '៩', label: 'ថ្នាក់ទី ៩' },
+            { key: '១០', label: 'ថ្នាក់ទី ១០' },
+            { key: '១១', label: 'ថ្នាក់ទី ១១' },
+            { key: '១២', label: 'ថ្នាក់ទី ១២' },
+            { key: 'LIBRARY', label: 'បណ្ណាល័យស្រាវជ្រាវ' }
+        ];
+        let storageConfigMap = {};
+
+        function getScriptUrlForKey(key) {
+            const entry = storageConfigMap[key];
+            if (entry && entry.scriptUrl && entry.scriptUrl.trim().startsWith('http')) {
+                return entry.scriptUrl.trim();
+            }
+            return MAIN_APPS_SCRIPT_URL;
+        }
+
+        function getScriptUrlForGrade(grade) {
+            const gKey = toKhmerDigits((grade || '').toString().trim());
+            return getScriptUrlForKey(gKey);
+        }
+
+        async function loadStorageConfig() {
+            try {
+                const res = await fetch(`${MAIN_APPS_SCRIPT_URL}?action=getStorageConfig&_t=${Date.now()}`);
+                const json = await res.json();
+                if (json.status === 'success' && Array.isArray(json.data)) {
+                    storageConfigMap = {};
+                    json.data.forEach(item => {
+                        if (item.key) storageConfigMap[item.key] = item;
+                    });
+                }
+            } catch (e) {}
+            renderStorageConfigTable();
+        }
+
+        function renderStorageConfigTable() {
+            const tbody = document.getElementById('storageConfigTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = STORAGE_KEYS.map(s => {
+                const cfg = storageConfigMap[s.key] || { gmailLabel: '', scriptUrl: '', driveFolderId: '' };
+                const safeKey = s.key;
+                return `<tr>
+                    <td><strong>${s.label}</strong></td>
+                    <td><input type="text" id="stGmail_${safeKey}" value="${escapeAttr(cfg.gmailLabel || '')}" placeholder="example@gmail.com" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px;"></td>
+                    <td><input type="url" id="stUrl_${safeKey}" value="${escapeAttr(cfg.scriptUrl || '')}" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px;"></td>
+                    <td><input type="text" id="stFolder_${safeKey}" value="${escapeAttr(cfg.driveFolderId || '')}" placeholder="Folder ID (ស្រេចចិត្ត)" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px;"></td>
+                    <td><button type="button" class="btn-sm btn-study" onclick="saveStorageConfigRow('${safeKey}')">រក្សាទុក</button></td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function saveStorageConfigRow(key) {
+            const gmailLabel = document.getElementById(`stGmail_${key}`).value.trim();
+            const scriptUrl = document.getElementById(`stUrl_${key}`).value.trim();
+            const driveFolderId = document.getElementById(`stFolder_${key}`).value.trim();
+            try {
+                const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+                    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'saveStorageConfig', role: currentUser.role,
+                        key, gmailLabel, scriptUrl, driveFolderId
+                    })
+                });
+                const json = await res.json();
+                alert(json.message || 'បានរក្សាទុក!');
+                if (json.status === 'success') {
+                    storageConfigMap[key] = { key, gmailLabel, scriptUrl, driveFolderId };
+                }
+            } catch (err) { alert('កំហុស៖ ' + err.message); }
+        }
+
+        // =========================================================================
+        // RESEARCH LIBRARY (បណ្ណាល័យស្រាវជ្រាវ - បង្ហាញ Preview ដូចរូបភាពគំរូ)
+        // =========================================================================
+        const DEFAULT_LIB_CATEGORIES = [
+            "សៀវភៅពុម្ភ",
+            "សៀវភៅកិច្ចការ",
+            "សៀវភៅលំហាត់ស្រាវជ្រាវ",
+            "សៀវភៅពិសោធន៍",
+            "វីដេអូ"
+        ];
+        let libCategories = [...DEFAULT_LIB_CATEGORIES];
+        let libItems = [];
+        let selectedLibCategory = "ALL";
+
+        async function loadLibraryData() {
+            const container = document.getElementById('libItemsContainer');
+            if (container) container.innerHTML = `<p style="color:#475569;">កំពុងទាញទិន្នន័យបណ្ណាល័យ...</p>`;
+            try {
+                const res = await fetch(`${MAIN_APPS_SCRIPT_URL}?action=getLibraryData&_t=${Date.now()}`);
+                const json = await res.json();
+                if (json.status === 'success') {
+                    libCategories = (Array.isArray(json.categories) && json.categories.length > 0)
+                        ? json.categories : [...DEFAULT_LIB_CATEGORIES];
+                    libItems = Array.isArray(json.items) ? json.items : [];
+                }
+            } catch (e) {}
+            renderLibCategoryChips();
+            renderLibraryItems();
+        }
+
+        function renderLibCategoryChips() {
+            const bar = document.getElementById('libCategoryChips');
+            if (!bar) return;
+            let html = `<button type="button" class="lib-cat-chip ${selectedLibCategory === 'ALL' ? 'active' : ''}" onclick="selectLibCategory('ALL')">ទាំងអស់</button>`;
+            libCategories.forEach(cat => {
+                html += `<button type="button" class="lib-cat-chip ${selectedLibCategory === cat ? 'active' : ''}" onclick="selectLibCategory('${escapeAttr(cat)}')">${cat}</button>`;
+            });
+            bar.innerHTML = html;
+
+            const sel = document.getElementById('libItemCategory');
+            if (sel) {
+                const prev = sel.value;
+                sel.innerHTML = libCategories.map(c => `<option value="${escapeAttr(c)}">${c}</option>`).join('');
+                if (prev && libCategories.includes(prev)) sel.value = prev;
+            }
+        }
+
+        function selectLibCategory(cat) {
+            selectedLibCategory = cat;
+            renderLibCategoryChips();
+            renderLibraryItems();
+        }
+
+        function convertToPreviewEmbedUrl(rawUrl) {
+            if (!rawUrl) return '';
+            const url = rawUrl.trim();
+            const ytWatchMatch = url.match(/(?:youtube\.com\/watch\?v=|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+            if (ytWatchMatch) return `https://www.youtube.com/embed/${ytWatchMatch[1]}`;
+            const ytShortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+            if (ytShortMatch) return `https://www.youtube.com/embed/${ytShortMatch[1]}`;
+            const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveFileMatch) return `https://drive.google.com/file/d/${driveFileMatch[1]}/preview`;
+            const driveOpenMatch = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+            if (driveOpenMatch) return `https://drive.google.com/file/d/${driveOpenMatch[1]}/preview`;
+            const googleDocsMatch = url.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([a-zA-Z0-9_-]+)/);
+            if (googleDocsMatch) return `https://docs.google.com/${googleDocsMatch[1]}/d/${googleDocsMatch[2]}/preview`;
+            return url;
+        }
+
+        function renderLibraryItems() {
+            const container = document.getElementById('libItemsContainer');
+            if (!container) return;
+            const gradeFilter = document.getElementById('libGradeFilter')?.value || 'ALL';
+            const q = (document.getElementById('libSearchInput')?.value || '').trim().toLowerCase();
+
+            const filtered = libItems.filter(item => {
+                if (selectedLibCategory !== 'ALL' && item.category !== selectedLibCategory) return false;
+                if (gradeFilter !== 'ALL' && item.gradeLevel !== gradeFilter) return false;
+                if (q && !(item.title || '').toLowerCase().includes(q) && !(item.description || '').toLowerCase().includes(q) && !(item.author || '').toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<p style="color:#64748b; grid-column:1/-1; text-align:center; padding:20px;">មិនទាន់មានសៀវភៅ ឬវីដេអូសម្រាប់លក្ខខណ្ឌនេះនៅឡើយទេ។</p>`;
+                return;
+            }
+
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            const isTeacher = currentUser && currentUser.role === 'teacher';
+
+            container.innerHTML = filtered.map(item => {
+                const itemStr = escapeAttr(JSON.stringify(item));
+                const viewUrl = item.driveFileUrl || item.url || '';
+                const embedPreviewUrl = convertToPreviewEmbedUrl(viewUrl);
+                const isVideo = (item.category || '').includes('វីដេអូ') || /youtube\.com|youtu\.be/i.test(viewUrl);
+
+                const previewHtml = embedPreviewUrl
+                    ? `<div class="lib-card-preview">
+                            <button type="button" class="lib-card-open-corner" title="បើកមើលពេញអេក្រង់" onclick="openMediaViewerModal('${escapeAttr(viewUrl)}', '${escapeAttr(item.category)}', '${escapeAttr(item.author || 'បណ្ណាល័យ')}', '${escapeAttr(item.title)}')">↗</button>
+                            <iframe src="${escapeAttr(embedPreviewUrl)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                       </div>`
+                    : `<div class="lib-card-preview">
+                            <div class="lib-card-preview-empty">
+                                <span style="font-size:2rem;">${isVideo ? '🎬' : '📘'}</span>
+                                <span>មិនទាន់មានឯកសារបង្ហាញ</span>
+                            </div>
+                       </div>`;
+
+                const openBtn = viewUrl
+                    ? `<button type="button" class="btn-media-view ${isVideo ? 'btn-media-video' : 'btn-media-pdf'}" onclick="openMediaViewerModal('${escapeAttr(viewUrl)}', '${escapeAttr(item.category)}', '${escapeAttr(item.author || 'បណ្ណាល័យ')}', '${escapeAttr(item.title)}')">${isVideo ? '▶ មើលវីដេអូ' : '📖 បើកមើលឯកសារ'}</button>`
+                    : `<span style="font-size:0.78rem; color:#94a3b8;">គ្មាន Link</span>`;
+
+                let manageBtns = '';
+                if (isAdmin || isTeacher) {
+                    manageBtns += `<button type="button" class="btn-sm btn-edit-lesson" onclick='openEditLibItemModal(${itemStr})'>កែប្រែ</button>`;
+                }
+                if (isAdmin) {
+                    manageBtns += `<button type="button" class="btn-sm" style="background:var(--danger); color:#fff;" onclick="deleteLibItem('${escapeAttr(item.itemId)}')">លុប</button>`;
+                }
+
+                return `<div class="lib-card">
+                    ${previewHtml}
+                    <div class="lib-card-body">
+                        <div class="lib-card-meta-row">
+                            <span class="lib-card-badge">${item.category}</span>
+                            <span class="lib-card-grade">ថ្នាក់ទី ${item.gradeLevel}</span>
+                        </div>
+                        <h4 class="lib-card-title">${item.title}</h4>
+                        ${item.author ? `<div style="font-size:0.8rem; color:#64748b;">ដោយ៖ ${item.author}</div>` : ''}
+                        <p class="lib-card-desc">${item.description || ''}</p>
+                    </div>
+                    <div class="lib-card-footer">
+                        ${openBtn}
+                        <div style="display:flex; gap:4px;">${manageBtns}</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openAddLibItemModal() {
+            document.getElementById('libItemModalTitle').innerText = 'បញ្ចូលសៀវភៅ / វីដេអូថ្មី';
+            document.getElementById('libItemId').value = '';
+            document.getElementById('libItemTitle').value = '';
+            document.getElementById('libItemAuthor').value = '';
+            document.getElementById('libItemDesc').value = '';
+            document.getElementById('libItemUrl').value = '';
+            document.getElementById('libItemFile').value = '';
+            renderLibCategoryChips();
+            document.getElementById('libraryItemModal').style.display = 'flex';
+        }
+
+        function openEditLibItemModal(item) {
+            document.getElementById('libItemModalTitle').innerText = 'កែប្រែសៀវភៅ / វីដេអូ';
+            renderLibCategoryChips();
+            document.getElementById('libItemId').value = item.itemId || '';
+            document.getElementById('libItemCategory').value = item.category || libCategories[0];
+            document.getElementById('libItemGrade').value = item.gradeLevel || 'ទូទៅ';
+            document.getElementById('libItemTitle').value = item.title || '';
+            document.getElementById('libItemAuthor').value = item.author || '';
+            document.getElementById('libItemDesc').value = item.description || '';
+            document.getElementById('libItemUrl').value = item.url || '';
+            document.getElementById('libItemFile').value = '';
+            document.getElementById('libraryItemModal').style.display = 'flex';
+        }
+
+        function closeLibItemModal() {
+            document.getElementById('libraryItemModal').style.display = 'none';
+        }
+
+        document.getElementById('libraryItemForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSaveLibItem');
+            btn.disabled = true; btn.innerText = 'កំពុងរក្សាទុក...';
+            try {
+                const grade = document.getElementById('libItemGrade').value;
+                const payload = {
+                    action: 'saveLibraryItem',
+                    role: currentUser.role,
+                    username: currentUser.username,
+                    itemId: document.getElementById('libItemId').value,
+                    category: document.getElementById('libItemCategory').value,
+                    gradeLevel: grade,
+                    title: document.getElementById('libItemTitle').value.trim(),
+                    author: document.getElementById('libItemAuthor').value.trim(),
+                    description: document.getElementById('libItemDesc').value.trim(),
+                    url: document.getElementById('libItemUrl').value.trim()
+                };
+                const fileInput = document.getElementById('libItemFile');
+                if (fileInput && fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    payload.fileName = file.name;
+                    payload.mimeType = file.type;
+                    payload.fileBase64 = file.type.startsWith('image/')
+                        ? await compressImageToBase64(file, 1000, 0.85)
+                        : await toBase64(file);
+                }
+                const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+                    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                alert(result.message || 'បានរក្សាទុក!');
+                if (result.status === 'success') {
+                    closeLibItemModal();
+                    loadLibraryData();
+                }
+            } catch (err) { alert('កំហុស៖ ' + err.message); }
+            finally { btn.disabled = false; btn.innerText = 'រក្សាទុក'; }
+        });
+
+        async function deleteLibItem(itemId) {
+            if (!currentUser || currentUser.role !== 'admin') return alert('មានតែ Admin ប៉ុណ្ណោះដែលអាចលុបបាន!');
+            if (!confirm('តើអ្នកពិតជាចង់លុបឯកសារនេះចេញពីបណ្ណាល័យមែនទេ?')) return;
+            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+                method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'deleteLibraryItem', role: currentUser.role, itemId })
+            });
+            const result = await res.json();
+            alert(result.message || 'បានលុប!');
+            if (result.status === 'success') loadLibraryData();
+        }
+
+        function openLibCategoryModal() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            renderLibCategoryManageList();
+            document.getElementById('libraryCategoryModal').style.display = 'flex';
+        }
+
+        function renderLibCategoryManageList() {
+            const box = document.getElementById('libCategoryListManage');
+            if (!box) return;
+            box.innerHTML = libCategories.map(cat => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:6px;">
+                    <strong>${cat}</strong>
+                    <button type="button" class="btn-sm" style="background:var(--danger); color:#fff;" onclick="deleteLibCategory('${escapeAttr(cat)}')">លុប</button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('libraryCategoryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const name = document.getElementById('newLibCatName').value.trim();
+            if (!name) return;
+            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+                method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'addLibraryCategory', role: currentUser.role, categoryName: name })
+            });
+            const result = await res.json();
+            alert(result.message || 'បានបន្ថែម!');
+            if (result.status === 'success') {
+                document.getElementById('newLibCatName').value = '';
+                if (!libCategories.includes(name)) libCategories.push(name);
+                renderLibCategoryChips();
+                renderLibCategoryManageList();
+            }
+        });
+
+        async function deleteLibCategory(catName) {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            if (!confirm(`តើអ្នកចង់លុបប្រភេទ «${catName}» មែនទេ?`)) return;
+            const res = await fetch(MAIN_APPS_SCRIPT_URL, {
+                method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'deleteLibraryCategory', role: currentUser.role, categoryName: catName })
+            });
+            const result = await res.json();
+            alert(result.message || 'បានលុប!');
+            if (result.status === 'success') {
+                libCategories = libCategories.filter(c => c !== catName);
+                if (selectedLibCategory === catName) selectedLibCategory = 'ALL';
+                renderLibCategoryChips();
+                renderLibCategoryManageList();
+                renderLibraryItems();
+            }
+        }
 
         // =========================================================================
         // FULL SCREEN CONTROLS
@@ -1840,6 +2401,14 @@
             const canEditLessons = (currentUser.role === 'admin') || (currentUser.role === 'teacher' && currentUser.canEditLesson);
             if (canEditLessons) document.getElementById('btnAddNewLessonTop')?.classList.remove('hidden');
 
+            // សិទ្ធិបណ្ណាល័យស្រាវជ្រាវ
+            if (currentUser.role === 'admin') {
+                document.getElementById('btnManageLibCategories')?.classList.remove('hidden');
+                document.getElementById('btnAddLibItem')?.classList.remove('hidden');
+            } else if (currentUser.role === 'teacher') {
+                document.getElementById('btnAddLibItem')?.classList.remove('hidden');
+            }
+
             if (currentUser.role === 'student') {
                 document.getElementById('hwClassHeader').innerText = `ថ្នាក់ ${currentUser.className}`;
                 document.getElementById('permissionNotice').innerText = `សិទ្ធិសិស្ស (${currentUser.username})៖ សិក្សា ធ្វើតេស្ត & បញ្ជូនកិច្ចការ`;
@@ -1907,6 +2476,7 @@
 
             await loadLessonsFromGoogleSheet(false);
             await loadHomeDashboardData();
+            await loadStorageConfig();
             renderCourseClassesAndLessons(initialGrade);
             if (!currentUser.photoId && currentUser._pass) syncLatestUserProfileFromServer();
 
@@ -2268,11 +2838,11 @@
         }
 
         // =========================================================================
-        // TAB NAVIGATION (កែតម្រូវ៖ សម្រាប់គ្រូ/Admin មិនទាញទិន្នន័យភ្លាមៗទេ)
+        // TAB NAVIGATION
         // =========================================================================
         function switchTab(tabName) {
             exitStudyFullscreenIfActive();
-            ['home', 'lessons', 'homework', 'scores', 'profile', 'statistics', 'notifications', 'admin'].forEach(t => {
+            ['home', 'lessons', 'library', 'homework', 'scores', 'profile', 'statistics', 'notifications', 'admin', 'storage'].forEach(t => {
                 document.getElementById('tab-' + t)?.classList.add('hidden');
                 document.getElementById('nav-' + t)?.classList.remove('active');
             });
@@ -2281,11 +2851,12 @@
             if (activeNav) activeNav.classList.add('active');
 
             if (tabName === 'home') loadHomeDashboardData();
+            if (tabName === 'library') loadLibraryData();
             if (tabName === 'profile') populateProfileTab();
             if (tabName === 'notifications') checkStudentNotifications(false);
             if (tabName === 'admin') loadAdminUsers();
+            if (tabName === 'storage') loadStorageConfig();
 
-            // កិច្ចការផ្ទះ / ស្រាវជ្រាវ
             if (tabName === 'homework') {
                 if (currentUser.role === 'student') {
                     loadHwPrompts();
@@ -2297,7 +2868,6 @@
                 }
             }
 
-            // លទ្ធផលពិន្ទុតេស្ត
             if (tabName === 'scores') {
                 if (currentUser.role === 'student') {
                     loadAllQuizScores();
@@ -2307,7 +2877,6 @@
                 }
             }
 
-            // ស្ថិតិសិស្ស
             if (tabName === 'statistics') {
                 populateLocalClassDropdownOnly('statClassFilter', 'statLessonFilter', "គ្រប់មេរៀន (បង្ហាញតាមមេរៀននីមួយៗ)");
                 document.getElementById('statisticsSummaryBox').innerHTML = "";
@@ -2736,7 +3305,8 @@
                     payload.score = document.getElementById('hwScoreInput').value;
                     payload.teacherNote = document.getElementById('hwTeacherNoteInput').value.trim();
                 }
-                const res = await fetch(MAIN_APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+                const targetUrl = getScriptUrlForGrade(extractGradeFromClassName(submitClass));
+                const res = await fetch(targetUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
                 const result = await res.json();
                 alert(result.message);
                 if (result.status === 'success') { closeHwModal(); loadHomeworkTable(); }
