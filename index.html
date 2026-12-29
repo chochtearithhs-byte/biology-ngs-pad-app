@@ -352,6 +352,19 @@
             font-size: 0.85rem; font-weight: 600; cursor: pointer;
         }
 
+        /* LESSON OWNER / CLASS BADGE */
+        .lesson-meta-badges {
+            display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+        }
+        .lesson-class-badge {
+            background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd;
+            padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+        }
+        .lesson-teacher-badge {
+            background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+            padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+        }
+
         /* NOTIFICATION CARD STYLES */
         .notif-banner-alert {
             background: #fef9c3; border: 2px solid #eab308; color: #854d0e;
@@ -370,7 +383,7 @@
         /* LESSON LIST & VIEWER */
         .lesson-card {
             background: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 12px;
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
             border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
         .btn-sm {
@@ -1379,13 +1392,18 @@
         </div>
     </div>
 
-    <!-- MODAL សម្រាប់គ្រូកែប្រែ/បន្ថែមមេរៀន -->
+    <!-- MODAL សម្រាប់គ្រូកែប្រែ/បន្ថែមមេរៀន (បានបន្ថែមការជ្រើសរើសថ្នាក់/ផ្នែក) -->
     <div class="modal-overlay" id="editLessonModal">
         <div class="modal-box">
             <h3 id="editLessonModalHeading" style="margin-top:0; color:var(--primary);">កែប្រែ/បន្ថែមខ្លឹមសារមេរៀន</h3>
             <form id="editLessonForm">
                 <input type="hidden" id="elGrade">
                 <input type="hidden" id="elIndex">
+                <div class="form-group" style="background:#eff6ff; padding:12px; border-radius:10px; border:1px solid #93c5fd;">
+                    <label style="color:#1e3a8a;">ជ្រើសរើសប្រភេទថ្នាក់ទទួលមេរៀននេះ (Target Classes)</label>
+                    <div id="elClassCheckboxes" class="class-checkbox-grid"></div>
+                    <input type="text" id="elCustomClassInput" placeholder="ឬវាយបញ្ចូលថ្នាក់បន្ថែម (ឧ. 10A, 10B, 10C)" style="margin-top:6px;">
+                </div>
                 <div class="form-group"><label>ចំណងជើងមេរៀន (Title)</label><input type="text" id="elTitle" required></div>
                 <div class="form-group"><label>វីដេអូសិស្ស ទី១ (LessonVideo)</label><input type="url" id="elVid1"></div>
                 <div class="form-group"><label>វីដេអូសិស្ស ទី២ (LessonVideo2)</label><input type="url" id="elVid2"></div>
@@ -2248,6 +2266,37 @@
             return assigned.some(ac => normalizeClass(ac) === normalizeClass(rowClass));
         }
 
+        // ពិនិត្យថាតើមេរៀនមួយត្រូវគ្នានឹងថ្នាក់/គ្រូ/សិស្សដែរឬទេ
+        function doesLessonMatchContext(lesson, user, activeClass) {
+            const targetRaw = (lesson.targetClasses || 'ALL').toString().trim();
+            const targetList = targetRaw.split(/[,;\/]+/).map(c => normalizeClass(c)).filter(Boolean);
+            const isAllClasses = targetList.length === 0 || targetList.includes('ALL');
+
+            if (user.role === 'admin') {
+                if (activeClass && activeClass !== 'ALL') {
+                    return isAllClasses || targetList.includes(normalizeClass(activeClass));
+                }
+                return true;
+            }
+
+            if (user.role === 'student') {
+                const stuClassNorm = normalizeClass(user.className);
+                return isAllClasses || targetList.includes(stuClassNorm);
+            }
+
+            if (user.role === 'teacher') {
+                // គ្រូឃើញមេរៀនដែលជារបស់ថ្នាក់គាត់បង្រៀន ឬមេរៀនរួម (ALL)
+                if (activeClass && activeClass !== 'ALL') {
+                    return isAllClasses || targetList.includes(normalizeClass(activeClass));
+                }
+                const assigned = getAssignedClassesForUser(user).map(c => normalizeClass(c));
+                if (assigned.includes('ALL')) return true;
+                return isAllClasses || targetList.some(tc => assigned.includes(tc));
+            }
+
+            return true;
+        }
+
         let currentUser = null;
         let selectedLoginRole = 'student';
         let currentLesson = null;
@@ -2267,19 +2316,18 @@
         let latestComputedStatsRows = [];
 
         const defaultLessonData = {
-            '៧': [{ title: "មេរៀនទី ១", lessonVideo: "https://www.youtube.com/embed/5PcP3jR5whM", lessonVideo2: "https://www.youtube.com/embed/5PcP3jR5whM", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-g7-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g7-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
-            '៨': [{ title: "ជំពូកទី១ មេរៀនទី១ សត្វនិងជំងឺរុក្ខជាតិ", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-biology-ngspad-g8-c1-u1/home", resDoc: "https://drive.google.com/file/d/192K5KpwXM0z07xQ73ixih7NS6PG4q3Xl/preview", exerciseVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1XxhYN0m2BR9yfZSbd7yzvpZO8wmcGx3LYIMhLdgVn3c/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbyyO-CZp4GhI6tB4AC0dYgU_csuFvQ6z1yixuz_qOC7xeWCxpEINbeIK4QiITQaHnaK5w/exec" }],
-            '៩': [{ title: "មេរៀនទី ១", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-g9-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g9-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
-            '១០': [{ title: "សេចក្ដីផ្ដើម៖ជីវវិទ្យា", lessonVideo: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", lessonVideo2: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/16SJVlV_G-qxfphef4SFHrFaRNPrx0KUY/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1S2kdeNRsdC29QDH-hyvAjHo5UtFnV6tkflaogfg3tec/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbwqHzLMyxvP8XUxlBb6A13EafOPZM2edWcNpne3RADxboITo2PQJ40RGymwAJZHpY3t/exec" }],
-            '១១': [{ title: "ជំពូកទី១ មេរៀនទី១ សមាសធាតុគីមីក្នុងកោសិកា", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/ZhU1FLlFLP8?si=tER5hASUGDt3FvC_", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/15pLpZ402jyWSO5zDHA9jpHQcyfHXC6SP/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1rHxQpyEtZ2BNfiHqZCkLwjluYqtuOzT2XJNVOcx4Dl0/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
-            '១២': [{ title: "មេរៀនទី ១", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-biology-ngspad-g12-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g12-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }]
+            '៧': [{ title: "មេរៀនទី ១", targetClasses: "ALL", createdBy: "", lessonVideo: "https://www.youtube.com/embed/5PcP3jR5whM", lessonVideo2: "https://www.youtube.com/embed/5PcP3jR5whM", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-g7-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g7-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
+            '៨': [{ title: "ជំពូកទី១ មេរៀនទី១ សត្វនិងជំងឺរុក្ខជាតិ", targetClasses: "ALL", createdBy: "", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-biology-ngspad-g8-c1-u1/home", resDoc: "https://drive.google.com/file/d/192K5KpwXM0z07xQ73ixih7NS6PG4q3Xl/preview", exerciseVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1XxhYN0m2BR9yfZSbd7yzvpZO8wmcGx3LYIMhLdgVn3c/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbyyO-CZp4GhI6tB4AC0dYgU_csuFvQ6z1yixuz_qOC7xeWCxpEINbeIK4QiITQaHnaK5w/exec" }],
+            '៩': [{ title: "មេរៀនទី ១", targetClasses: "ALL", createdBy: "", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-g9-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g9-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
+            '១០': [{ title: "សេចក្ដីផ្ដើម៖ជីវវិទ្យា", targetClasses: "ALL", createdBy: "", lessonVideo: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", lessonVideo2: "https://www.youtube.com/embed/vZgET-1ODSM?si=z4NSIp8ujzyVVkco", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/16SJVlV_G-qxfphef4SFHrFaRNPrx0KUY/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1S2kdeNRsdC29QDH-hyvAjHo5UtFnV6tkflaogfg3tec/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbwqHzLMyxvP8XUxlBb6A13EafOPZM2edWcNpne3RADxboITo2PQJ40RGymwAJZHpY3t/exec" }],
+            '១១': [{ title: "ជំពូកទី១ មេរៀនទី១ សមាសធាតុគីមីក្នុងកោសិកា", targetClasses: "ALL", createdBy: "", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/ZhU1FLlFLP8?si=tER5hASUGDt3FvC_", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://drive.google.com/file/d/15pLpZ402jyWSO5zDHA9jpHQcyfHXC6SP/preview", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://docs.google.com/document/d/1rHxQpyEtZ2BNfiHqZCkLwjluYqtuOzT2XJNVOcx4Dl0/preview", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }],
+            '១២': [{ title: "មេរៀនទី ១", targetClasses: "ALL", createdBy: "", lessonVideo: "https://www.youtube.com/embed/CiOjko4oZe4", lessonVideo2: "https://www.youtube.com/embed/CiOjko4oZe4", expVideo: "https://www.youtube.com/embed/3nS9O_MvPmo", pdfDoc: "https://sites.google.com/moeys.gov.kh/study-biology-ngspad-g12-c1-u1/home", resDoc: "https://drive.google.com/file/d/13bbEg4ARr6ktVGpxpt-w7ML1R3xtovBv/preview", exerciseVideo: "https://www.youtube.com/embed/oY5qcoAu4uQ", resExercise: "https://drive.google.com/file/d/1ArXpvEFqCr-vIJtOvTCjfhx0Q0Giofb6/preview", workUrl: "https://sites.google.com/moeys.gov.kh/homework-g12-c1-u1/home", quizScriptUrl: "https://script.google.com/macros/s/AKfycbx91vtd1dhJn0XTHHIqFizPJ_48iP4SHHwZigmPkoWoks2kCdgY6k2AAkrKdSkoTUNT1Q/exec" }]
         };
 
         async function loadLessonsFromGoogleSheet(silent = false) {
             const statusEl = document.getElementById('lessonSyncStatus');
             if (statusEl && !silent) statusEl.innerText = "កំពុងស្វែរកមេរៀន...";
             try {
-                // ទាញមេរៀនពី MAIN_APPS_SCRIPT_URL និងពី Script URLs តាមកម្រិតថ្នាក់ផ្សេងៗដែលបានកំណត់ (ដូចជា ថ្នាក់ទី៩)
                 const urlsToFetch = new Set([MAIN_APPS_SCRIPT_URL]);
                 Object.keys(storageConfigMap).forEach(k => {
                     const u = storageConfigMap[k]?.scriptUrl;
@@ -2300,8 +2348,9 @@
                                 const lessonIdx = row[1] !== "" && row[1] !== null ? Number(row[1]) : 999;
                                 if (!groupedByGrade[gradeKey]) groupedByGrade[gradeKey] = [];
                                 const titleStr = (row[2] || "").toString();
-                                // ការពារកុំឱ្យស្ទួនមេរៀន
-                                const exists = groupedByGrade[gradeKey].some(x => x.lessonIndex === lessonIdx && x.title === titleStr);
+                                const targetClassesStr = (row[12] || "ALL").toString().trim() || "ALL";
+                                const createdByStr = (row[13] || "").toString().trim();
+                                const exists = groupedByGrade[gradeKey].some(x => x.lessonIndex === lessonIdx && x.title === titleStr && normalizeClass(x.targetClasses) === normalizeClass(targetClassesStr));
                                 if (!exists) {
                                     groupedByGrade[gradeKey].push({
                                         grade: gradeKey, lessonIndex: lessonIdx,
@@ -2309,7 +2358,8 @@
                                         lessonVideo2: (row[4] || "").toString(), expVideo: (row[5] || "").toString(),
                                         pdfDoc: (row[6] || "").toString(), resDoc: (row[7] || "").toString(),
                                         exerciseVideo: (row[8] || "").toString(), resExercise: (row[9] || "").toString(),
-                                        workUrl: (row[10] || "").toString(), quizScriptUrl: (row[11] || "").toString()
+                                        workUrl: (row[10] || "").toString(), quizScriptUrl: (row[11] || "").toString(),
+                                        targetClasses: targetClassesStr, createdBy: createdByStr
                                     });
                                     totalCount++;
                                 }
@@ -2453,7 +2503,6 @@
             const canEditLessons = (currentUser.role === 'admin') || (currentUser.role === 'teacher' && currentUser.canEditLesson);
             if (canEditLessons) document.getElementById('btnAddNewLessonTop')?.classList.remove('hidden');
 
-            // សិទ្ធិបណ្ណាល័យស្រាវជ្រាវ
             if (currentUser.role === 'admin') {
                 document.getElementById('btnManageLibCategories')?.classList.remove('hidden');
                 document.getElementById('btnAddLibItem')?.classList.remove('hidden');
@@ -2526,7 +2575,6 @@
             const initialGrade = currentUser.role === 'admin' ? '១០' : (extractGradeFromClassName(activeTeacherClass) || assignedGrades[0] || '១០');
             if (document.getElementById('adminGradeSelect')) document.getElementById('adminGradeSelect').value = initialGrade;
 
-            // ** សំខាន់៖ ត្រូវទាញ storageConfig មុនគេ ដើម្បីឱ្យប្រព័ន្ធស្គាល់ Script URL ថ្នាក់ទី៩ ភ្លាមៗ **
             await loadStorageConfig();
             await loadLessonsFromGoogleSheet(false);
             await loadHomeDashboardData();
@@ -2570,7 +2618,7 @@
             };
             let html = '';
             allGrades.forEach(g => {
-                const lessonCount = (defaultLessonData[g] || []).length;
+                const lessonCount = (defaultLessonData[g] || []).filter(l => doesLessonMatchContext(l, currentUser, 'ALL')).length;
                 const thumbUrl = gradeImages[g] || DEFAULT_LOGO_URL;
                 html += `<button type="button" class="grade-btn-card" onclick="enterGradeFromHome('${g}')">
                     <img src="${thumbUrl}" class="grade-btn-thumb" alt="ថ្នាក់ទី ${g}">
@@ -2702,15 +2750,34 @@
         function renderLessonList(grade) {
             const container = document.getElementById('lessonListView');
             container.innerHTML = '';
-            const lessons = defaultLessonData[grade] || [];
-            if (!lessons.length) { container.innerHTML = `<p style="color:#64748b;">មិនទាន់មានមេរៀនសម្រាប់ថ្នាក់ទី ${grade} នៅឡើយទេ។</p>`; return; }
-            lessons.forEach((item, idx) => {
+            const rawLessons = defaultLessonData[grade] || [];
+            const activeCls = currentUser.role === 'student' ? currentUser.className : selectedCourseClass;
+            const visibleEntries = rawLessons
+                .map((item, origIdx) => ({ item, origIdx }))
+                .filter(({ item }) => doesLessonMatchContext(item, currentUser, activeCls));
+
+            if (!visibleEntries.length) {
+                container.innerHTML = `<p style="color:#64748b;">មិនទាន់មានមេរៀនសម្រាប់ថ្នាក់ ${activeCls !== 'ALL' ? activeCls : 'ទី ' + grade} នៅឡើយទេ។</p>`;
+                return;
+            }
+
+            visibleEntries.forEach(({ item, origIdx }) => {
                 const canEdit = (currentUser.role === 'admin') || (currentUser.role === 'teacher' && currentUser.canEditLesson);
+                const clsLabel = (!item.targetClasses || normalizeClass(item.targetClasses) === 'ALL')
+                    ? `គ្រប់ថ្នាក់ទី ${grade}`
+                    : item.targetClasses;
+                const teacherBadge = item.createdBy ? `<span class="lesson-teacher-badge">គ្រូ៖ ${item.createdBy}</span>` : '';
                 container.innerHTML += `<div class="lesson-card">
-                    <div><strong>${item.title}</strong></div>
                     <div>
-                        <button class="btn-sm btn-study" onclick="openLessonStudy('${grade}', ${idx})">ចុចចូលសិក្សា/តេស្ត</button>
-                        ${canEdit ? `<button class="btn-sm btn-edit-lesson" onclick="openEditLessonModal('${grade}', ${idx})">ចុចកែប្រែមេរៀន</button>` : ''}
+                        <strong>${item.title}</strong>
+                        <div class="lesson-meta-badges">
+                            <span class="lesson-class-badge">ថ្នាក់៖ ${clsLabel}</span>
+                            ${teacherBadge}
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn-sm btn-study" onclick="openLessonStudy('${grade}', ${origIdx})">ចុចចូលសិក្សា/តេស្ត</button>
+                        ${canEdit ? `<button class="btn-sm btn-edit-lesson" onclick="openEditLessonModal('${grade}', ${origIdx})">ចុចកែប្រែមេរៀន</button>` : ''}
                     </div>
                 </div>`;
             });
@@ -3019,9 +3086,13 @@
 
             if (selectedClass && selectedClass !== 'ALL') {
                 const grade = extractGradeFromClassName(selectedClass);
-                if (grade && defaultLessonData[grade]) defaultLessonData[grade].forEach(l => lessonSet.add(l.title));
+                if (grade && defaultLessonData[grade]) {
+                    defaultLessonData[grade].filter(l => doesLessonMatchContext(l, currentUser, selectedClass)).forEach(l => lessonSet.add(l.title));
+                }
             } else {
-                getAssignedGradesForUser(currentUser).forEach(g => (defaultLessonData[g] || []).forEach(l => lessonSet.add(l.title)));
+                getAssignedGradesForUser(currentUser).forEach(g => {
+                    (defaultLessonData[g] || []).filter(l => doesLessonMatchContext(l, currentUser, 'ALL')).forEach(l => lessonSet.add(l.title));
+                });
             }
 
             (dataList || []).forEach(item => {
@@ -3099,6 +3170,13 @@
             } else {
                 const selectedClass = document.getElementById('hwClassFilter')?.value || 'ALL';
                 const selectedLesson = document.getElementById('hwLessonFilter')?.value || 'ALL';
+                if (currentUser.role === 'teacher') {
+                    const assignedNorm = getAssignedClassesForUser(currentUser).map(c => normalizeClass(c));
+                    list = list.filter(p => {
+                        const targets = (p.targetClasses || '').split(/[,;\/]+/).map(c => normalizeClass(c)).filter(Boolean);
+                        return assignedNorm.includes('ALL') || targets.some(t => assignedNorm.includes(t)) || (p.createdBy && p.createdBy === currentUser.username);
+                    });
+                }
                 if (selectedClass !== 'ALL') {
                     const selNorm = normalizeClass(selectedClass);
                     list = list.filter(p => {
@@ -3151,7 +3229,7 @@
         function onPromptGradeChange(grade) {
             const lessonSel = document.getElementById('hpLessonSelect');
             lessonSel.innerHTML = '';
-            (defaultLessonData[grade] || []).forEach(l => lessonSel.innerHTML += `<option value="${l.title}">${l.title}</option>`);
+            (defaultLessonData[grade] || []).filter(l => doesLessonMatchContext(l, currentUser, 'ALL')).forEach(l => lessonSel.innerHTML += `<option value="${l.title}">${l.title}</option>`);
             populatePromptClassCheckboxes(grade);
         }
 
@@ -3305,8 +3383,9 @@
             document.getElementById('hwFileUploadGroup').classList.remove('hidden');
             document.getElementById('teacherGradingFields').classList.add('hidden');
             const sel = document.getElementById('hwLessonSelect'); sel.innerHTML = "";
-            const g = extractGradeFromClassName(selectedCourseClass) || getAssignedGradesForUser(currentUser)[0] || '១០';
-            (defaultLessonData[g] || []).forEach(l => sel.innerHTML += `<option value="${l.title}">${l.title}</option>`);
+            const activeCls = currentUser.role === 'student' ? currentUser.className : selectedCourseClass;
+            const g = extractGradeFromClassName(activeCls) || getAssignedGradesForUser(currentUser)[0] || '១០';
+            (defaultLessonData[g] || []).filter(l => doesLessonMatchContext(l, currentUser, activeCls)).forEach(l => sel.innerHTML += `<option value="${l.title}">${l.title}</option>`);
             document.getElementById('hwModal').style.display = 'flex';
         }
 
@@ -3405,7 +3484,22 @@
             });
         }
 
-        // --- EDIT LESSONS, ADMIN ---
+        // --- EDIT LESSONS (WITH TARGET CLASSES), ADMIN ---
+        function populateLessonClassCheckboxes(grade, preselectedClasses = []) {
+            const box = document.getElementById('elClassCheckboxes');
+            if (!box) return;
+            box.innerHTML = '';
+            const gKh = toKhmerDigits(grade);
+            const candidates = currentUser.role === 'teacher'
+                ? getAssignedClassesForUser(currentUser)
+                : ['ALL', `${gKh}A`, `${gKh}B`, `${gKh}C`, `${gKh}D`, `${gKh}E`, `${gKh}F`, `${gKh}G`, `${gKh}H`];
+            const preNorm = preselectedClasses.map(c => normalizeClass(c)).filter(Boolean);
+            candidates.forEach(cls => {
+                const checked = preNorm.includes(normalizeClass(cls)) ? 'checked' : '';
+                box.innerHTML += `<label class="class-checkbox-item"><input type="checkbox" name="elTargetClassChk" value="${cls}" ${checked}> ${cls === 'ALL' ? `គ្រប់ថ្នាក់ទី ${grade}` : `ថ្នាក់ ${cls}`}</label>`;
+            });
+        }
+
         async function openEditLessonModal(grade, idx) {
             document.getElementById('editLessonModal').style.display = 'flex';
             await loadLessonsFromGoogleSheet(true);
@@ -3417,19 +3511,30 @@
             document.getElementById('elPdf').value = l.pdfDoc || ""; document.getElementById('elRes').value = l.resDoc || "";
             document.getElementById('elExVid').value = l.exerciseVideo || ""; document.getElementById('elResEx').value = l.resExercise || "";
             document.getElementById('elWorkUrl').value = l.workUrl || ""; document.getElementById('elQuizUrl').value = l.quizScriptUrl || "";
+            document.getElementById('elCustomClassInput').value = "";
+            const preClasses = (l.targetClasses || (selectedCourseClass !== 'ALL' ? selectedCourseClass : 'ALL')).split(/[,;\/]+/).map(c => c.trim()).filter(Boolean);
+            populateLessonClassCheckboxes(grade, preClasses);
         }
 
         function openAddNewLessonModal() {
             const grade = document.getElementById('adminGradeSelect')?.value || getAssignedGradesForUser(currentUser)[0] || '១០';
             document.getElementById('elGrade').value = grade;
             document.getElementById('elIndex').value = (defaultLessonData[grade] || []).length;
-            ['elTitle', 'elVid1', 'elVid2', 'elExp', 'elPdf', 'elRes', 'elExVid', 'elResEx', 'elWorkUrl', 'elQuizUrl'].forEach(id => document.getElementById(id).value = "");
+            ['elTitle', 'elVid1', 'elVid2', 'elExp', 'elPdf', 'elRes', 'elExVid', 'elResEx', 'elWorkUrl', 'elQuizUrl', 'elCustomClassInput'].forEach(id => document.getElementById(id).value = "");
+            const defaultPre = (currentUser.role === 'teacher')
+                ? (selectedCourseClass !== 'ALL' ? [selectedCourseClass] : getAssignedClassesForUser(currentUser))
+                : (selectedCourseClass !== 'ALL' ? [selectedCourseClass] : ['ALL']);
+            populateLessonClassCheckboxes(grade, defaultPre);
             document.getElementById('editLessonModal').style.display = 'flex';
         }
 
         document.getElementById('editLessonForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const grade = document.getElementById('elGrade').value;
+            const checkedBoxes = [...document.querySelectorAll('input[name="elTargetClassChk"]:checked')].map(cb => cb.value);
+            const customClasses = document.getElementById('elCustomClassInput').value.split(/[,;\/]+/).map(c => c.trim()).filter(Boolean);
+            const allTargetClasses = [...new Set([...checkedBoxes, ...customClasses])];
+            if (!allTargetClasses.length) return alert("សូមជ្រើសរើសប្រភេទថ្នាក់យ៉ាងតិច ១ ថ្នាក់!");
             const targetUrl = getScriptUrlForGrade(grade);
             const res = await fetch(targetUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -3439,7 +3544,11 @@
                     lessonVideo2: document.getElementById('elVid2').value.trim(), expVideo: document.getElementById('elExp').value.trim(),
                     pdfDoc: document.getElementById('elPdf').value.trim(), resDoc: document.getElementById('elRes').value.trim(),
                     exerciseVideo: document.getElementById('elExVid').value.trim(), resExercise: document.getElementById('elResEx').value.trim(),
-                    workUrl: document.getElementById('elWorkUrl').value.trim(), quizScriptUrl: document.getElementById('elQuizUrl').value.trim()
+                    workUrl: document.getElementById('elWorkUrl').value.trim(), quizScriptUrl: document.getElementById('elQuizUrl').value.trim(),
+                    targetClasses: allTargetClasses.join(', '),
+                    createdBy: currentUser.username,
+                    role: currentUser.role,
+                    allowedClasses: getAssignedClassesForUser(currentUser)
                 })
             });
             alert((await res.json()).message);
@@ -3685,7 +3794,9 @@
                 if (selectedLesson !== 'ALL') lessonSet.add(selectedLesson);
                 else {
                     const grade = extractGradeFromClassName(displayClass);
-                    if (grade && defaultLessonData[grade]) defaultLessonData[grade].forEach(l => lessonSet.add(l.title));
+                    if (grade && defaultLessonData[grade]) {
+                        defaultLessonData[grade].filter(l => doesLessonMatchContext(l, currentUser, displayClass)).forEach(l => lessonSet.add(l.title));
+                    }
                     recordsPool.forEach(rec => { if (normalizeClass(rec.className) === normC) { const lTitle = isHomework ? rec.lessonTitle : rec.lesson; if (lTitle) lessonSet.add(lTitle); } });
                 }
 
